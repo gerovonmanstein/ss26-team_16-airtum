@@ -3,7 +3,7 @@
 We are reaching out to two independent Heilbronn project spaces for external support.
 
 - **Experimenta Maker Space** — asking for access to their FDM printers and workspace
-- **NxtSpace (Wissensstadt Heilbronn)** — asking for sponsorship of expensive, reusable hardware components
+- **NxtSpace (Wissensstadt Heilbronn)** — asking for access to workspace and generic reusable equipment (3D printer, tools)
 
 Both requests are independent of the TUM CPS module lab. For what is already available through the TUM course lab, see the **Source** column in [`docs/hardware_list.md`](../docs/hardware_list.md).
 
@@ -18,15 +18,15 @@ Both requests are independent of the TUM CPS module lab. For what is already ava
 | **Target audience** | Schools, families, hobbyists | Students, startups, professionals |
 | **3D printing** | Yes (FDM printers available) | Yes (FDM, possibly resin) |
 | **Electronics / soldering** | Yes | Yes |
-| **Hardware purchasing** | Unlikely (public education focus) | **Yes — for reusable project hardware (not consumables)** |
+| **Hardware purchasing** | Unlikely (public education focus) | **Yes — for generic reusable equipment (not consumables)** |
 | **Membership required** | Day pass / workshop booking | Project membership / application |
-| **Best fit for AirTUM** | 3D printing the airframe (LW-PLA / PETG) | Sponsoring reusable hardware: FC, GPS, ESC, motor |
+| **Best fit for AirTUM** | 3D printing the airframe (LW-PLA / PETG) | Access to 3D printer, soldering station, tools, workspace |
 | **Website** | [experimenta.de](https://www.experimenta.de) | [wissensstadt-heilbronn.de](https://www.wissensstadt-heilbronn.de) |
 
 ### Recommendation
 
 - **Experimenta**: Ask for access to their FDM printers for the LW-PLA airframe and PETG nose bay parts.
-- **NxtSpace**: Ask for sponsorship of **reusable hardware** only — flight controller (~50 €), GPS (~50 €), motor (~35 €), ESC (~20 €). These are durable components that could remain with the lab after the project. Do **not** ask for consumables (filament, sensors, cables).
+- **NxtSpace**: Ask for access to **generic reusable infrastructure** — 3D printer, soldering station, hand tools, workspace. These benefit any project, not just AirTUM. Do **not** ask for project-specific consumables or components.
 
 ---
 
