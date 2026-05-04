@@ -1,4 +1,4 @@
-### Flightory Lark — amazon.de Shopping List
+### Flightory Lark — AirTUM Complete Shopping List
 
 > Prices are approximate as of May 2026. Amazon.de search links open a pre-filled search — pick the top relevant result.
 
@@ -8,6 +8,7 @@
 
 - **Airframe (most parts):** LW-PLA filament
 - **High-stress parts** (motor mount, boom mount, wing root, locks, battery pad): PETG
+- **Sensor nose bay:** PETG (dimensional stability required)
 - **Spars \& booms:** Carbon fibre (CFK) round tubes
 - **Bonding:** Thick (high-viscosity) CA glue + CA activator
 
@@ -18,7 +19,9 @@
 | \# | Item | Qty | amazon.de Link | Est. Price |
 | :-- | :-- | :-- | :-- | :-- |
 | 1 | LW-PLA 1.75mm 800g–1kg (e.g. Polymaker PolyLite or eSUN ePLA-LW) | 1 roll | [amazon.de/s?k=LW-PLA+1.75mm](https://www.amazon.de/s?k=LW-PLA+1.75mm) | ~29–35 € |
-| 2 | PETG 1.75mm 1kg (e.g. eSUN PETG) | small amount | [amazon.de/s?k=PETG+Filament+1.75mm+1kg](https://www.amazon.de/s?k=PETG+Filament+1.75mm+1kg) | ~16–20 € |
+| 2 | PETG 1.75mm 1kg (e.g. eSUN PETG) | 1 roll | [amazon.de/s?k=PETG+Filament+1.75mm+1kg](https://www.amazon.de/s?k=PETG+Filament+1.75mm+1kg) | ~16–20 € |
+
+> Note: PETG is now a full roll (not just a small amount) — the sensor nose bay halves and tray require ~80–100 g of PETG.
 
 **Subtotal: ~45–55 €**
 
@@ -64,27 +67,67 @@
 | 16 | Servo extension cables 30cm | 3 | [amazon.de/s?k=Servo+Verlängerungskabel+30cm](https://www.amazon.de/s?k=Servo+Verl%C3%A4ngerungskabel+30cm) | ~4–6 € (3-pack) |
 | 17 | Control horns | 3 | [amazon.de/s?k=Ruderhorn+Modellbau+Set](https://www.amazon.de/s?k=Ruderhorn+Modellbau+Set) | ~3–5 € |
 | 18 | Pushrods / linkage wire 1.2–1.5mm | 3 | [amazon.de/s?k=Gestänge+Stahldraht+1.5mm+Modellbau](https://www.amazon.de/s?k=Gest%C3%A4nge+Stahldraht+1.5mm+Modellbau) | ~3–5 € |
+| 19 | M2 heat-set inserts (OD 3.5mm, H 4mm) — nose bay | 10 | [amazon.de/s?k=M2+Gewindeeinsatz+Messing](https://www.amazon.de/s?k=M2+Gewindeeinsatz+Messing) | ~5–7 € (50-pack) |
+| 20 | M2×8 pan-head screws — nose bay halves | 6 | [amazon.de/s?k=M2+Schrauben+Sortiment](https://www.amazon.de/s?k=M2+Schrauben+Sortiment) | ~4–6 € (kit) |
+| 21 | M2×5 pan-head screws — SPS30 mount | 4 | (included in M2 kit above) | — |
+| 22 | Stainless steel mesh 0.3mm wire / 0.5mm aperture | 1 small sheet | [amazon.de/s?k=Edelstahlgewebe+0.3mm+Filtergewebe](https://www.amazon.de/s?k=Edelstahlgewebe+0.3mm+Filtergewebe) | ~5–8 € |
+| 23 | Silicone grommet Ø8mm OD / Ø5mm ID | 2 | [amazon.de/s?k=Silikon+Tülle+8mm+Kabeldurchführung](https://www.amazon.de/s?k=Silikon+T%C3%BClle+8mm+Kabeldurchf%C3%BChrung) | ~3–5 € (pack) |
+| 24 | 3mm double-sided foam tape | 1 roll | [amazon.de/s?k=doppelseitiges+Schaumklebeband+3mm](https://www.amazon.de/s?k=doppelseitiges+Schaumklebeband+3mm) | ~4–6 € |
+| 25 | AMS1117-3.3 LDO regulator (SOT-223 or module) | 1 | [amazon.de/s?k=AMS1117+3.3V+Spannungsregler+Modul](https://www.amazon.de/s?k=AMS1117+3.3V+Spannungsregler+Modul) | ~3–5 € |
+| 26 | 100µF 16V electrolytic capacitor | 2 | [amazon.de/s?k=Elko+100uF+16V](https://www.amazon.de/s?k=Elko+100uF+16V) | ~2–3 € |
+| 27 | 100nF ceramic capacitor (0805 or through-hole) | 5 | [amazon.de/s?k=Keramikkondensator+100nF](https://www.amazon.de/s?k=Keramikkondensator+100nF) | ~2–3 € |
 
-**Subtotal: ~34–53 €**
+**Subtotal: ~62–90 €**
 
 ***
 
-### Electronics
+### Electronics — Airframe
 
 | \# | Item | Qty | amazon.de Link | Est. Price |
 | :-- | :-- | :-- | :-- | :-- |
-| 19 | T-Motor F90 2806.5 1300KV motor | 1 | [amazon.de/s?k=T-Motor+F90+1300KV](https://www.amazon.de/s?k=T-Motor+F90+1300KV) | ~30–35 € |
-| 20 | 7-inch prop (7×4 / 7×5 / 7×6) | 1–2 sets | [amazon.de/s?k=7+Zoll+Propeller+7x4+FPV](https://www.amazon.de/s?k=7+Zoll+Propeller+7x4+FPV) | ~5–10 € |
-| 21 | SpeedyBee F405 Wing fixed-wing FC | 1 | [amazon.de/s?k=SpeedyBee+F405+Wing](https://www.amazon.de/s?k=SpeedyBee+F405+Wing) | ~40–55 € |
-| 22 | Matek M10Q-5883 GPS + compass | 1 | [amazon.de/s?k=Matek+M10Q+5883+GPS](https://www.amazon.de/s?k=Matek+M10Q+5883+GPS) | ~43–55 € |
-| 23 | EMAX ES08MA II 12g metal-gear servo | 3 | [amazon.de/s?k=EMAX+ES08MA+II+Servo](https://www.amazon.de/s?k=EMAX+ES08MA+II+Servo) | ~8–15 € each → ~24–45 € |
-| 24 | BLHeli-S 40A single ESC | 1 | [amazon.de/s?k=BLHeli-S+40A+ESC+Single](https://www.amazon.de/s?k=BLHeli-S+40A+ESC+Single) | ~15–25 € |
-| 25 | 4S LiPo 5000mAh or 4S Li-Ion pack | 1 | [amazon.de/s?k=4S+LiPo+5000mAh+RC](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) | ~30–65 € |
-| 26 | ExpressLRS receiver (e.g. BetaFPV ELRS Nano or Matek R24-D) | 1 | [amazon.de/s?k=ExpressLRS+Empfänger+2.4GHz](https://www.amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz) | ~12–20 € |
-| 27 | FPV camera 19×19mm (e.g. Runcam Nano, Foxeer Razer) | 1 | [amazon.de/s?k=FPV+Kamera+19x19mm+Nano](https://www.amazon.de/s?k=FPV+Kamera+19x19mm+Nano) | ~15–25 € |
-| 28 | FPV VTX (e.g. Walksnail Avatar Mini or analog VTX) | 1 | [amazon.de/s?k=Walksnail+Avatar+Mini+VTX](https://www.amazon.de/s?k=Walksnail+Avatar+Mini+VTX) | ~35–85 € |
+| 28 | T-Motor F90 2806.5 1300KV motor | 1 | [amazon.de/s?k=T-Motor+F90+1300KV](https://www.amazon.de/s?k=T-Motor+F90+1300KV) | ~30–35 € |
+| 29 | 7-inch prop (7×4 / 7×5 / 7×6) | 1–2 sets | [amazon.de/s?k=7+Zoll+Propeller+7x4+FPV](https://www.amazon.de/s?k=7+Zoll+Propeller+7x4+FPV) | ~5–10 € |
+| 30 | SpeedyBee F405 Wing fixed-wing FC | 1 | [amazon.de/s?k=SpeedyBee+F405+Wing](https://www.amazon.de/s?k=SpeedyBee+F405+Wing) | ~40–55 € |
+| 31 | Matek M10Q-5883 GPS + compass | 1 | [amazon.de/s?k=Matek+M10Q+5883+GPS](https://www.amazon.de/s?k=Matek+M10Q+5883+GPS) | ~43–55 € |
+| 32 | EMAX ES08MA II 12g metal-gear servo | 3 | [amazon.de/s?k=EMAX+ES08MA+II+Servo](https://www.amazon.de/s?k=EMAX+ES08MA+II+Servo) | ~8–15 € each → ~24–45 € |
+| 33 | BLHeli-S 40A single ESC | 1 | [amazon.de/s?k=BLHeli-S+40A+ESC+Single](https://www.amazon.de/s?k=BLHeli-S+40A+ESC+Single) | ~15–25 € |
+| 34 | 4S LiPo 5000mAh or 4S Li-Ion pack | 1 | [amazon.de/s?k=4S+LiPo+5000mAh+RC](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) | ~30–65 € |
+| 35 | ExpressLRS receiver (e.g. BetaFPV ELRS Nano or Matek R24-D) | 1 | [amazon.de/s?k=ExpressLRS+Empfänger+2.4GHz](https://www.amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz) | ~12–20 € |
+| 36 | SiK telemetry radio 915MHz USB pair (e.g. HolyBro SiK V3) | 1 pair | [amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink](https://www.amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink) | ~25–40 € |
 
-**Subtotal: ~249–420 €**
+**Subtotal: ~224–350 €**
+
+***
+
+### Electronics — Sensor Payload (Nose Bay)
+
+> These components form the AirTUM atmospheric sensor payload. All sensors communicate via I²C or UART to the payload MCU, which forwards geo-tagged data to the flight controller via MAVLink.
+
+| \# | Item | Measures | Qty | Link | Est. Price |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| 39 | **Sensirion SPS30** — Particulate Matter Sensor | PM1.0, PM2.5, PM4, PM10 (µg/m³), particle count | 1 | [amazon.de/s?k=Sensirion+SPS30](https://www.amazon.de/s?k=Sensirion+SPS30) | ~35–45 € |
+| 40 | **Sensirion SCD41** — CO₂ + T/RH Sensor | CO₂ (ppm), Temperature (°C), Humidity (%) | 1 | [amazon.de/s?k=Sensirion+SCD41+CO2](https://www.amazon.de/s?k=Sensirion+SCD41+CO2) | ~18–28 € |
+| 41 | **Bosch BME688** — Environmental Sensor | Temperature, Humidity, Pressure (hPa), VOC index | 1 | [amazon.de/s?k=BME688+Breakout](https://www.amazon.de/s?k=BME688+Breakout) | ~12–18 € |
+| 42 | **Sensirion SGP41** — VOC + NOx Sensor | VOC index, NOx index | 1 | [amazon.de/s?k=Sensirion+SGP41](https://www.amazon.de/s?k=Sensirion+SGP41) | ~12–18 € |
+| 43 | **Seeed XIAO ESP32-S3** — Payload MCU | (sensor aggregator + MAVLink encoder) | 1 | [amazon.de/s?k=Seeed+XIAO+ESP32-S3](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) | ~8–12 € |
+| 44 | Small breadboard or custom PCB / perfboard (50×30mm) | (sensor wiring) | 1 | [amazon.de/s?k=Lochrasterplatine+50x30mm](https://www.amazon.de/s?k=Lochrasterplatine+50x30mm) | ~3–5 € |
+| 45 | JST-SH 4-pin cable set (I²C sensor connectors) | (wiring) | 1 set | [amazon.de/s?k=JST+SH+1.0mm+4pin+Kabel](https://www.amazon.de/s?k=JST+SH+1.0mm+4pin+Kabel) | ~5–8 € |
+| 46 | 4.7kΩ resistors (I²C pull-ups, 0805 or through-hole) | (I²C bus) | 4 | [amazon.de/s?k=4.7k+Widerstand+0805](https://www.amazon.de/s?k=4.7k+Widerstand+0805) | ~2–3 € |
+
+**Subtotal: ~95–137 €**
+
+#### Sensor Summary Table
+
+| Sensor | Parameter | Range | Accuracy | Interface | Supply |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| Sensirion SPS30 | PM1.0, PM2.5, PM4, PM10 | 0–1000 µg/m³ | ±10 µg/m³ | UART / I²C | 5 V |
+| Sensirion SCD41 | CO₂ | 400–5000 ppm | ±40 ppm | I²C | 3.3 V |
+| Sensirion SCD41 | Temperature | -10–60 °C | ±0.8 °C | I²C | 3.3 V |
+| Sensirion SCD41 | Humidity | 0–100 % RH | ±6 % RH | I²C | 3.3 V |
+| Bosch BME688 | Pressure | 300–1100 hPa | ±1 hPa | I²C | 3.3 V |
+| Bosch BME688 | VOC index | 0–500 | qualitative | I²C | 3.3 V |
+| Sensirion SGP41 | VOC index | 0–500 | qualitative | I²C | 3.3 V |
+| Sensirion SGP41 | NOx index | 0–500 | qualitative | I²C | 3.3 V |
 
 ***
 
@@ -95,84 +138,21 @@
 | Filaments | 45 € | 55 € |
 | Carbon tubes | 42 € | 64 € |
 | Adhesives | 9 € | 15 € |
-| Hardware | 34 € | 53 € |
-| Electronics | 249 € | 420 € |
-| **TOTAL** | **~379 €** | **~607 €** |
+| Hardware & small parts | 62 € | 90 € |
+| Electronics — Airframe | 224 € | 350 € |
+| Electronics — Sensor Payload | 95 € | 137 € |
+| **TOTAL** | **~477 €** | **~711 €** |
 
-> **Realistic mid-range total: ~460–490 €** with a standard LiPo and analog FPV. The wide range is mostly driven by battery (Li-Ion 21Ah packs are expensive) and FPV system (digital vs. analog).
-<span style="display:none">[^3_1][^3_10][^3_11][^3_12][^3_13][^3_14][^3_15][^3_16][^3_17][^3_18][^3_19][^3_2][^3_20][^3_21][^3_22][^3_23][^3_24][^3_25][^3_26][^3_27][^3_28][^3_29][^3_3][^3_30][^3_31][^3_32][^3_33][^3_34][^3_35][^3_36][^3_4][^3_5][^3_6][^3_7][^3_8][^3_9]</span>
+> **Realistic mid-range total: ~540–580 €** with a standard 4S LiPo and SiK telemetry radio. The sensor payload adds approximately ~120–150 € to the base airframe cost. FPV is not required for this project — autonomous missions are monitored via MAVLink telemetry in Mission Planner.
 
-<div align="center">⁂</div>
+> **Budget tip:** The SiK telemetry radio (~30 €) is strongly recommended for live sensor monitoring — without it you can only analyse data post-flight from the SD card log.
 
-[^3_1]: https://www.youtube.com/watch?v=r23U_CCgzFQ
+***
 
-[^3_2]: https://www.lindinger.at/en/DRONES-HELICOPTERS/MODELS/Drones/DRIVE-FLY-MODELS-SkyWatcher-Lark-4K-V3-GPS/9781177
+### Recommended Purchase Order
 
-[^3_3]: https://flightory.com/product/lark/
-
-[^3_4]: https://www.facebook.com/groups/flightory/posts/1710176789657846/
-
-[^3_5]: https://www.facebook.com/groups/flightory/posts/1447673292574865/
-
-[^3_6]: https://www.facebook.com/groups/flightory/posts/1332948280714034/
-
-[^3_7]: https://www.facebook.com/groups/flightory/posts/1524779678197559/
-
-[^3_8]: https://flightory.com/wp-content/uploads/2024/09/LARK-MANUAL.pdf
-
-[^3_9]: https://flightory.com/wp-content/uploads/2024/09/MINI-PLANK-MANUAL.pdf
-
-[^3_10]: https://www.facebook.com/groups/flightory/posts/1292410871434442/
-
-[^3_11]: https://flightory.com/wp-content/uploads/2024/09/SUPER-STINGRAY-VTOL-MANUAL.pdf
-
-[^3_12]: https://flightory.com/product/pico-talon/
-
-[^3_13]: https://device.report/flightory
-
-[^3_14]: https://flightory.com/product/stork/
-
-[^3_15]: https://flightory.com/wp-content/uploads/2025/07/TALON-1400-MANUAL.pdf
-
-[^3_16]: https://flightory.com/product/mini-plank/
-
-[^3_17]: https://flightory.com/2023/01/23/upcoming-projects/
-
-[^3_18]: https://flightory.com/product/stallion-vtol/
-
-[^3_19]: https://www.youtube.com/watch?v=cUn7WzE2IAM
-
-[^3_20]: https://flightory.com/product/moose/
-
-[^3_21]: https://flightory.com/product/stallion/
-
-[^3_22]: https://de.wikipedia.org/wiki/Amazon
-
-[^3_23]: https://www.facebook.com/Amazon.de/
-
-[^3_24]: https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping\&hl=de
-
-[^3_25]: https://www.youtube.com/watch?v=OYszVTSJUrw
-
-[^3_26]: https://www.idealo.de/preisvergleich/Liste/122770584/esun-lw-pla.html
-
-[^3_27]: https://electronicsforyou.com/de/produkte/emax-es08ma-ii-mini-servo/
-
-[^3_28]: https://www.nextag.de/shopping/products?search=lw_pla-filament
-
-[^3_29]: https://www.readymaderc.com/products/details/85973-emax-es08ma-ii-hv-high-voltage-12g-metal-gear-servo
-
-[^3_30]: https://www.instagram.com/amazonde/
-
-[^3_31]: https://www.premium-modellbau.de/emax-es08ma-ii-hv-metall-hv-servo-12g-2kg-0-12sec-6v-8-4v
-
-[^3_32]: https://de.banggood.com/EMAX-ES08MA-II-12g-Micro-Metal-Gear-PWM-Reverse-Analog-Servo-For-RC-Models-p-1611485.html?akmClientCountry=America
-
-[^3_33]: https://www.getfpv.com/emax-es08ma-ii-12g-mini-metal-gear-analog-servo-for-rc-model.html
-
-[^3_34]: https://funduinoshop.com/elektronische-module/elektromotoren-und-zubehoer/elektromotoren/servomotoren/emax-es08maii-es08ma2-servomotor
-
-[^3_35]: https://www.premium-modellbau.de/emax-es08ma-ii-metall-micro-servo-12g-0-1s-2-0kg-multiplex-alternative
-
-[^3_36]: https://emax-usa.com/products/es08ma-ii-hv-high-voltage-servo
-
+1. **First:** Filaments + carbon tubes → start printing immediately
+2. **Second:** SpeedyBee F405 Wing + Matek GPS → configure ArduPlane on the bench
+3. **Third:** Sensor payload (SPS30, SCD41, BME688, SGP41, XIAO ESP32-S3) → develop firmware in parallel
+4. **Fourth:** Motor + ESC + servos + battery → complete airframe assembly
+5. **Fifth:** SiK radio + ELRS RX → configure telemetry and RC link
