@@ -29,8 +29,7 @@ ss26-team_16-airtum/
 │   ├── hardware_list.md             ← Full BOM with prices & Amazon links
 │   ├── architecture.md              ← Wiring, UART assignments, MAVLink setup
 │   ├── nose_modification.md         ← CAD & print guide for the sensor-bay nose
-│   ├── preflight_checklist.md       ← Pre-flight safety checklist
-│   └── lab_availability.md          ← CPS lab assets cross-referenced against BOM
+│   └── preflight_checklist.md       ← Pre-flight safety checklist
 ├── 3d_models/
 │   ├── STL/                         ← Print-ready STL files (fuselage, wings, tail, nose variants)
 │   └── STEP/                        ← Editable STEP files for CAD modifications
