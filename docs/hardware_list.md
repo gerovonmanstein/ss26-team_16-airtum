@@ -49,8 +49,9 @@
 | :-- | :-- | :-- | :-- | :-- |
 | 8 | Thick CA glue ~20g tube | 1 | [amazon.de/s?k=Sekundenkleber+dickflüssig+20g](https://www.amazon.de/s?k=Sekundenkleber+dickfl%C3%BCssig+20g) | ~4–7 € |
 | 9 | CA activator spray (optional) | 1 | [amazon.de/s?k=CA+Aktivator+Spray](https://www.amazon.de/s?k=CA+Aktivator+Spray) | ~5–8 € |
+| 10 | 5-minute epoxy (tail boom gluing) | 1 | [amazon.de/s?k=5+Minuten+Epoxidharz+Kleber](https://www.amazon.de/s?k=5+Minuten+Epoxidharz+Kleber) | ~4–7 € |
 
-**Subtotal: ~9–15 €**
+**Subtotal: ~13–22 €**
 
 ***
 
@@ -61,7 +62,7 @@
 | 10 | M3 heat-set threaded inserts (OD 5mm, H 5mm) | 13 | [amazon.de/s?k=M3+Gewindeeinsatz+Messing+5mm](https://www.amazon.de/s?k=M3+Gewindeeinsatz+Messing+5mm) | ~7–10 € (50-pack) |
 | 11 | M3 screws assorted | 17 | [amazon.de/s?k=M3+Schrauben+Sortiment](https://www.amazon.de/s?k=M3+Schrauben+Sortiment) | ~6–9 € |
 | 12 | M3 nuts | 4 | (included in M3 kit above) | — |
-| 13 | Polyester hinges 25×20mm | 11 | [amazon.de/s?k=Polyester+Scharnier+25x20+Modellbau](https://www.amazon.de/s?k=Polyester+Scharnier+25x20+Modellbau) | ~5–8 € (pack) |
+| 13 | Polyester hinges 20×30mm | 11 | [amazon.de/s?k=Polyester+Scharnier+20x30+Modellbau](https://www.amazon.de/s?k=Polyester+Scharnier+20x30+Modellbau) | ~5–8 € (pack) |
 | 14 | Pen spring (small compression spring) | 1 | [amazon.de/s?k=Druckfeder+klein+Kugelschreiber](https://www.amazon.de/s?k=Druckfeder+klein+Kugelschreiber) | ~2–4 € |
 | 15 | Velcro battery straps | 2 | [amazon.de/s?k=Klettband+Akku+Straps+RC](https://www.amazon.de/s?k=Klettband+Akku+Straps+RC) | ~4–6 € |
 | 16 | Servo extension cables 30cm | 3 | [amazon.de/s?k=Servo+Verlängerungskabel+30cm](https://www.amazon.de/s?k=Servo+Verl%C3%A4ngerungskabel+30cm) | ~4–6 € (3-pack) |
@@ -76,8 +77,9 @@
 | 25 | AMS1117-3.3 LDO regulator (SOT-223 or module) | 1 | [amazon.de/s?k=AMS1117+3.3V+Spannungsregler+Modul](https://www.amazon.de/s?k=AMS1117+3.3V+Spannungsregler+Modul) | ~3–5 € |
 | 26 | 100µF 16V electrolytic capacitor | 2 | [amazon.de/s?k=Elko+100uF+16V](https://www.amazon.de/s?k=Elko+100uF+16V) | ~2–3 € |
 | 27 | 100nF ceramic capacitor (0805 or through-hole) | 5 | [amazon.de/s?k=Keramikkondensator+100nF](https://www.amazon.de/s?k=Keramikkondensator+100nF) | ~2–3 € |
+| 28 | Neodymium magnet 6×3mm (side hatch) | 2 | [amazon.de/s?k=Neodym+Magnet+6x3mm](https://www.amazon.de/s?k=Neodym+Magnet+6x3mm) | ~3–5 € (pack) |
 
-**Subtotal: ~62–90 €**
+**Subtotal: ~65–95 €**
 
 ***
 

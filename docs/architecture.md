@@ -114,9 +114,9 @@ Full parameter file: [`firmware/ardupilot_params/airtum_lark_v1.param`](../firmw
 | Parameter | Value | Notes |
 |---|---|---|
 | `ARSPD_USE` | 0 | No pitot tube fitted |
-| `ARSPD_FBW_MIN` | 11 | m/s — stall margin |
-| `ARSPD_FBW_MAX` | 22 | m/s |
-| `TECS_CRUISE_SPD` | 14 | m/s |
+| `ARSPD_FBW_MIN` | 13 | m/s (~47 km/h — stall margin) |
+| `ARSPD_FBW_MAX` | 20 | m/s (~72 km/h) |
+| `TECS_CRUISE_SPD` | 15 | m/s (~54 km/h — mid of 50–60 km/h range per manual) |
 | `WP_LOITER_RAD` | 40 | m |
 | `FS_LONG_ACTN` | 1 | RTL on RC loss |
 | `FS_BATT_VOLTAGE` | 14.0 | V (4S cutoff) |
@@ -172,5 +172,7 @@ Firmware source: [`payload/firmware/src/main.cpp`](../payload/firmware/src/main.
 | Sensor payload (nose bay total) | ~47 |
 | Misc wiring + connectors | ~20 |
 | **TOTAL** | **~736 g** |
+
+> Lark manual AUW range: **1100–3000 g**. Our ~736 g build is lightly loaded — good performance and endurance. A larger Li-Ion pack can be added up to ~1300 g without issue. For EU Open Category A1/A3, MTOW must stay below 900 g with the current battery. ✅
 
 Target MTOW ≤ 900 g (Open Category A1/A3). ✅

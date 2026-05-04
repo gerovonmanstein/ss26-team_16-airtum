@@ -1,17 +1,18 @@
 # AirTUM Lark v1 — ArduPlane Parameter File
 # Load via Mission Planner: Full Parameter List → Load from file
 # Last updated: 2026-05
+# Based on Flightory Lark manual: cruise 50-60 km/h, CG 66mm from LE
 
 # --- Frame ---
 FRAME_TYPE,2                # Standard fixed-wing
 
 # --- Airspeed (no pitot tube) ---
 ARSPD_USE,0                 # Disable airspeed sensor
-ARSPD_FBW_MIN,11            # m/s minimum (stall margin)
-ARSPD_FBW_MAX,22            # m/s maximum
+ARSPD_FBW_MIN,13            # m/s minimum (~47 km/h, stall margin)
+ARSPD_FBW_MAX,20            # m/s maximum (~72 km/h)
 
 # --- TECS (Total Energy Control System) ---
-TECS_CRUISE_SPD,14          # m/s cruise speed
+TECS_CRUISE_SPD,15          # m/s cruise speed (~54 km/h, mid of 50-60 km/h range)
 TECS_PITCH_MAX,20           # deg max pitch up
 TECS_PITCH_MIN,-15          # deg max pitch down
 TECS_CLMB_MAX,5             # m/s max climb rate

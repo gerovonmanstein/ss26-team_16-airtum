@@ -30,9 +30,10 @@ AirTUM turns a 3D-printed hobbyist glider into an autonomous atmospheric sensor 
 | Property | Why it matters |
 |---|---|
 | Conventional tractor layout with distinct nose | Easy to modify for a sensor bay without affecting aerodynamics |
-| LW-PLA construction (~180 g airframe) | Large payload margin for sensors + electronics |
-| ~1 m wingspan | Stable in light wind; small enough to hand-launch and transport |
-| Open STL files | Nose can be redesigned in CAD and reprinted |
+| LW-PLA construction | Very low structural weight; large payload margin |
+| 1290 mm wingspan, AUW 1100–3000 g | Stable in light wind; hand-launchable; generous payload range |
+| Cruise at 50–60 km/h, CG at 66 mm from LE | Well-characterised aerodynamics (CFD + real flight tested) |
+| Open STL + STEP files | Nose can be redesigned in CAD and reprinted |
 | Active community | Build logs and ArduPilot configs available |
 
 Alternatives considered and rejected: Flightory Mini Plank (flying wing — no nose), Skywalker X8 (heavy, expensive), custom design (too time-consuming).

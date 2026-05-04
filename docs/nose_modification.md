@@ -191,15 +191,17 @@ The 15° rearward angle of the inlets further reduces the effective dynamic pres
 
 ### Weight and Balance
 
+The Lark manual specifies CG at **66 mm from the wing leading edge** (root chord 210 mm, MAC 195 mm → ~33.8 % MAC).
+
 The sensor payload (~47 g total) is located in the nose, **forward of the CG**. This will shift the CG forward by approximately:
 
 ```
-Δ_CG = (47 g × d_nose_to_CG) / MTOW
-     ≈ (47 × 120 mm) / 722 g
-     ≈ 7.8 mm forward
+Δ_CG = (47 g × d_nose_to_CG) / AUW
+     ≈ (47 × 120 mm) / 1300 g
+     ≈ 4.3 mm forward
 ```
 
-Compensate by moving the battery **7–8 mm rearward** from the stock position. Verify CG at 25–28 % MAC before first flight.
+Compensate by moving the battery **4–5 mm rearward** from the stock position. Verify CG at **66 mm from the leading edge** before first flight.
 
 ---
 

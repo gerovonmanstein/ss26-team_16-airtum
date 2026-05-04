@@ -29,7 +29,8 @@ ss26-team_16-airtum/
 │   ├── hardware_list.md             ← Full BOM with prices & Amazon links
 │   ├── architecture.md              ← Wiring, UART assignments, MAVLink setup
 │   ├── nose_modification.md         ← CAD & print guide for the sensor-bay nose
-│   └── preflight_checklist.md       ← Pre-flight safety checklist
+│   ├── preflight_checklist.md       ← Pre-flight safety checklist
+│   └── lab_availability.md          ← CPS lab assets cross-referenced against BOM
 ├── 3d_models/
 │   ├── STL/                         ← Print-ready STL files (fuselage, wings, tail, nose variants)
 │   └── STEP/                        ← Editable STEP files for CAD modifications
@@ -49,6 +50,8 @@ ss26-team_16-airtum/
 │       └── heatmap.py               ← GPS-overlaid pollution heatmap
 ├── missions/
 │   └── README.md                    ← Mission types & waypoint file guide
+├── outreach/
+│   └── makerspaces.md               ← Makerspace comparison & contact e-mails
 └── cad/
     └── nose_bay/
         └── README.md                ← Sensor-bay nose modification guide
@@ -60,7 +63,10 @@ ss26-team_16-airtum/
 
 | System | Component |
 |---|---|
-| Airframe | Flightory Lark (LW-PLA + PETG, carbon spars) |
+| Airframe | Flightory Lark — 1290 mm wingspan, LW-PLA + PETG, carbon spars |
+| AUW | 1100–3000 g (our target: ~1300 g incl. sensor payload) |
+| CG | 66 mm from wing leading edge |
+| Cruise speed | 50–60 km/h (13.9–16.7 m/s) |
 | Flight Controller | SpeedyBee F405 Wing — ArduPlane |
 | GPS | Matek M10Q-5883 |
 | Motor / ESC | T-Motor F90 1300KV + BLHeli-S 40A |
@@ -82,8 +88,9 @@ Full BOM with prices → [`docs/hardware_list.md`](docs/hardware_list.md)
 ### 1 — Print the Airframe
 
 - Download Lark STLs from [flightory.com/product/lark/](https://flightory.com/product/lark/)
-- Print standard parts in **LW-PLA** (230–240 °C, 0.4 mm nozzle, 3 perimeters, 8 % gyroid infill)
-- Print high-stress parts (motor mount, wing root, boom clamp) in **PETG**
+- Print LW-PLA parts with: **0.25 mm layer, single wall, 3 % gyroid infill, 235 °C, 60 % flow, 0 % fan** (use Flightory Cura profile)
+- Wings use **3 % cubic subdivision** infill (not gyroid)
+- Print PETG parts (motor mount, wing root, boom clamp, locks, battery pad) with: **0.2 mm layer, 20 % grid infill, ~220 °C**
 - Print the **AirTUM sensor-bay nose** from `cad/nose_bay/` in PETG — replaces the stock nose
 
 ### 2 — Wire Electronics
