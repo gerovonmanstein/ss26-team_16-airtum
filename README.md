@@ -2,33 +2,20 @@
 
 **TU München · Cyber-Physical Systems & Robotics · SS 2026 · Team 16**
 
----
-
-## Overview
-
-**AirTUM** is an autonomous fixed-wing UAV platform built on the open-source [Flightory Lark](https://flightory.com/product/lark/) airframe, 3D-printed in LW-PLA, and equipped with a modular nose-mounted **atmospheric sensor payload**. The aircraft flies pre-programmed survey missions using **ArduPlane** (ArduPilot), collecting geo-tagged measurements of particulate matter (PM2.5/PM10), CO₂, VOCs, temperature, humidity, and barometric pressure at varying altitudes.
-
-The project demonstrates a complete cyber-physical system loop:
-
-```
-Mission Planning → Autonomous Flight → In-situ Sensing → Telemetry → Ground-Station Analysis
-```
+AirTUM is a 3D-printed fixed-wing UAV that flies autonomous survey missions while measuring air quality (PM2.5/PM10, CO₂, VOC, NOx, T/RH/pressure). It is built on the open-source [Flightory Lark](https://flightory.com/product/lark/) airframe with a custom sensor-bay nose, running ArduPlane for autonomous flight.
 
 ---
 
-## Key Features
+## How It Works
 
-| Feature | Details |
-|---|---|
-| **Airframe** | Flightory Lark (3D-printed LW-PLA + PETG, carbon spars) |
-| **Autopilot** | ArduPlane on SpeedyBee F405 Wing FC |
-| **Navigation** | Matek M10Q-5883 GPS + compass, barometric altitude |
-| **Sensor Payload** | PM2.5/PM10, CO₂, VOC, T/RH, pressure — nose-mounted bay |
-| **Data Link** | MAVLink telemetry via SiK 915 MHz radio + ExpressLRS 2.4 GHz RC |
-| **Ground Station** | Mission Planner / QGroundControl + Python post-processing |
-| **Power** | 4S LiPo 5000 mAh (~45–60 min endurance) |
-| **Wingspan** | ~1000 mm (Lark standard) |
-| **MTOW** | ~650–750 g (incl. payload) |
+```
+Mission Planning → Autonomous Flight → In-situ Sensing → MAVLink Telemetry → Data Analysis
+```
+
+1. A survey mission (waypoints / loiter pattern) is uploaded via **Mission Planner**
+2. The aircraft flies autonomously; the **sensor MCU** (XIAO ESP32-S3 in the nose) reads all sensors at 1 Hz
+3. Sensor data is forwarded to the **ArduPlane FC** as MAVLink `NAMED_VALUE_FLOAT` messages and logged to SD card
+4. After landing, Python scripts parse the `.bin` log into geo-tagged CSVs and interactive heatmaps
 
 ---
 
@@ -36,138 +23,143 @@ Mission Planning → Autonomous Flight → In-situ Sensing → Telemetry → Gro
 
 ```
 ss26-team_16-airtum/
-├── README.md                    ← This file
-├── hardware_list.md             ← Full BOM with prices & links
-├── project_description.md       ← Detailed project rationale & approach
+├── README.md                        ← You are here
+├── project_description.md           ← Project rationale, goals & timeline
 ├── docs/
-│   ├── architecture.md          ← System architecture & wiring diagram
-│   └── nose_modification.md     ← 3D-print nose bay design guide
+│   ├── hardware_list.md             ← Full BOM with prices & Amazon links
+│   ├── architecture.md              ← Wiring, UART assignments, MAVLink setup
+│   ├── nose_modification.md         ← CAD & print guide for the sensor-bay nose
+│   └── preflight_checklist.md       ← Pre-flight safety checklist
+├── 3d_models/
+│   ├── STL/                         ← Print-ready STL files (fuselage, wings, tail, nose variants)
+│   └── STEP/                        ← Editable STEP files for CAD modifications
+├── finances/
+│   ├── order_tracking.md            ← Who bought what and for how much
+│   └── receipts/                    ← Purchase receipts
 ├── firmware/
-│   └── ardupilot_params/        ← ArduPlane parameter files (.param)
+│   └── ardupilot_params/
+│       └── airtum_lark_v1.param     ← ArduPlane parameter file
 ├── payload/
-│   ├── firmware/                ← Sensor MCU firmware (Arduino/PlatformIO)
-│   └── scripts/                 ← Python data-parsing & visualisation
+│   ├── firmware/
+│   │   ├── platformio.ini           ← PlatformIO project config
+│   │   └── src/main.cpp             ← Sensor MCU firmware (ESP32-S3)
+│   └── scripts/
+│       ├── requirements.txt         ← Python dependencies
+│       ├── parse_log.py             ← .bin → .csv converter
+│       └── heatmap.py               ← GPS-overlaid pollution heatmap
 ├── missions/
-│   └── *.waypoints              ← Mission Planner waypoint files
+│   └── README.md                    ← Mission types & waypoint file guide
 └── cad/
-    └── nose_bay/                ← Modified nose STL / STEP files
+    └── nose_bay/
+        └── README.md                ← Sensor-bay nose modification guide
 ```
 
 ---
 
-## Quick Start
+## Hardware at a Glance
+
+| System | Component |
+|---|---|
+| Airframe | Flightory Lark (LW-PLA + PETG, carbon spars) |
+| Flight Controller | SpeedyBee F405 Wing — ArduPlane |
+| GPS | Matek M10Q-5883 |
+| Motor / ESC | T-Motor F90 1300KV + BLHeli-S 40A |
+| RC Link | ExpressLRS 2.4 GHz |
+| Telemetry | SiK 915 MHz radio (MAVLink) |
+| Sensor MCU | Seeed XIAO ESP32-S3 |
+| PM sensor | Sensirion SPS30 (PM1/2.5/4/10) |
+| CO₂ sensor | Sensirion SCD41 (CO₂, T, RH) |
+| Environmental | Bosch BME688 (T, RH, pressure, VOC) |
+| VOC/NOx | Sensirion SGP41 |
+| Battery | 4S LiPo 5000 mAh (~50 min endurance) |
+
+Full BOM with prices → [`docs/hardware_list.md`](docs/hardware_list.md)
+
+---
+
+## Build Steps
 
 ### 1 — Print the Airframe
 
-1. Download the Flightory Lark STL files from [flightory.com/product/lark/](https://flightory.com/product/lark/).
-2. Print standard parts in **LW-PLA** at 230–240 °C with 0.4 mm nozzle, 2–3 perimeters, 5–10 % gyroid infill.
-3. Print high-stress parts (motor mount, wing root, boom clamp) in **PETG**.
-4. Replace the stock nose section with the **AirTUM sensor-bay nose** from `cad/nose_bay/`.
+- Download Lark STLs from [flightory.com/product/lark/](https://flightory.com/product/lark/)
+- Print standard parts in **LW-PLA** (230–240 °C, 0.4 mm nozzle, 3 perimeters, 8 % gyroid infill)
+- Print high-stress parts (motor mount, wing root, boom clamp) in **PETG**
+- Print the **AirTUM sensor-bay nose** from `cad/nose_bay/` in PETG — replaces the stock nose
 
-### 2 — Assemble Electronics
+### 2 — Wire Electronics
 
-See [`docs/architecture.md`](docs/architecture.md) for the full wiring diagram.
+See [`docs/architecture.md`](docs/architecture.md) for the full wiring diagram. Key connections:
 
-Key connections:
-- FC UART1 → GPS (MAVLink)
-- FC UART2 → Sensor MCU (MAVLink passthrough / serial)
-- FC UART3 → ExpressLRS receiver (CRSF)
-- FC servo outputs → Aileron (S1), Elevator (S2), Rudder (S3)
-- ESC → Motor (T-Motor F90 1300KV)
+| FC Port | Connected to |
+|---|---|
+| UART1 | Matek M10Q GPS |
+| UART2 | Sensor MCU (MAVLink2, 115200) |
+| UART3 | ExpressLRS RX (CRSF) |
+| UART4 | SiK telemetry radio |
+| S1–S3 | Aileron, Elevator, Rudder servos |
+| S4 | ESC |
 
-### 3 — Flash & Configure ArduPlane
+### 3 — Configure ArduPlane
 
-```bash
-# Using Mission Planner or MAVProxy
-# Load parameter file:
+Load the parameter file via Mission Planner (Full Parameter List → Load from file):
+
+```
 firmware/ardupilot_params/airtum_lark_v1.param
 ```
 
-Critical parameters:
-```
-ARSPD_FBW_MIN  = 11        # m/s stall speed + margin
-ARSPD_FBW_MAX  = 22        # m/s max cruise
-TRIM_THROTTLE  = 45        # % cruise throttle
-WP_LOITER_RAD  = 40        # m loiter radius
-TECS_CRUISE_SPD = 14       # m/s cruise speed
-```
-
-### 4 — Flash Sensor Payload Firmware
+### 4 — Flash Sensor Firmware
 
 ```bash
 cd payload/firmware
-# PlatformIO
 pio run --target upload
 ```
 
-### 5 — Plan & Fly a Mission
+### 5 — Fly a Mission
 
-1. Open **Mission Planner** → Flight Plan.
-2. Load a waypoint file from `missions/`.
-3. Set survey altitude (recommended: 50–120 m AGL for area surveys).
-4. Upload to aircraft, arm, and launch (hand-launch or bungee).
+1. Open Mission Planner → Flight Plan
+2. Load a waypoint file from `missions/` or draw a new survey grid
+3. Set altitude (50–120 m AGL recommended)
+4. Upload, arm, hand-launch
+
+### 6 — Analyse Data
+
+```bash
+cd payload/scripts
+pip install -r requirements.txt
+python parse_log.py path/to/flight.bin
+python heatmap.py flight_data.csv
+```
 
 ---
 
 ## Sensor Payload
 
-The nose bay houses a compact sensor stack communicating over I²C/UART to a dedicated **Seeed XIAO ESP32-S3** co-processor, which forwards geo-tagged NMEA+sensor frames to the FC via MAVLink `NAMED_VALUE_FLOAT` messages.
+The nose bay houses all sensors on a removable tray. The XIAO ESP32-S3 reads them at 1 Hz and sends MAVLink `NAMED_VALUE_FLOAT` messages to the FC.
 
-| Sensor | Parameter | Interface |
+| Sensor | Measures | Interface |
 |---|---|---|
-| Sensirion SPS30 | PM1.0, PM2.5, PM4, PM10 (µg/m³) | UART / I²C |
-| Sensirion SCD41 | CO₂ (ppm), T (°C), RH (%) | I²C |
-| Bosch BME688 | T, RH, pressure, VOC index | I²C |
-| Sensirion SGP41 | VOC + NOx index | I²C |
+| Sensirion SPS30 | PM1.0, PM2.5, PM4, PM10 (µg/m³) | UART (5 V) |
+| Sensirion SCD41 | CO₂ (ppm), T (°C), RH (%) | I²C (3.3 V) |
+| Bosch BME688 | T, RH, pressure (hPa), VOC index | I²C (3.3 V) |
+| Sensirion SGP41 | VOC index, NOx index | I²C (3.3 V) |
 
-All sensors share a 3.3 V rail; the SPS30 laser particle counter requires 5 V (supplied via FC 5 V BEC).
-
----
-
-## Data Pipeline
-
-```
-[Sensor MCU] --MAVLink UART--> [ArduPlane FC] --MAVLink RF--> [Ground Station]
-                                      |
-                               [microSD log]
-                                      |
-                              [post-flight CSV]
-                                      |
-                           [Python analysis scripts]
-                                      |
-                          [Geo-tagged heatmaps / plots]
-```
-
-Post-processing scripts in `payload/scripts/` parse `.bin` ArduPilot logs and produce:
-- Time-series plots of all sensor channels
-- GPS-overlaid pollution heatmaps (folium / matplotlib)
-- Altitude-stratified concentration profiles
+Nose design details → [`docs/nose_modification.md`](docs/nose_modification.md)
 
 ---
 
 ## Safety & Legal
 
-> ⚠️ **Always comply with local aviation regulations (LuftVO / EU UAS Regulation 2019/947).**
+> ⚠️ Always comply with **LuftVO** and **EU UAS Regulation 2019/947**.
 
-- Aircraft MTOW < 900 g → **UAS Category Open, Subcategory A1/A3**
-- Fly only in designated areas, away from people and controlled airspace
-- Always have a visual observer present
-- Carry a valid UAS operator registration (EU UAS operator ID)
-- Pre-flight checklist mandatory (see `docs/preflight_checklist.md`)
-
----
-
-## Team
-
-| Name | Role |
-|---|---|
-| Team 16 | TUM Cyber-Physical Systems & Robotics SS 2026 |
+- MTOW ~720 g → Open Category, A1/A3 — requires EU UAS operator registration
+- Always maintain visual line of sight; have a safety observer present
+- Set a geofence in Mission Planner before every flight
+- Complete the pre-flight checklist → [`docs/preflight_checklist.md`](docs/preflight_checklist.md)
 
 ---
 
 ## License
 
-Hardware design files: **CC BY-SA 4.0**
-Software / firmware: **MIT License**
-
-Flightory Lark airframe design © Flightory — used under their open-source terms.
+- Firmware & scripts: **MIT**
+- Hardware design files: **CC BY-SA 4.0**
+- Flightory Lark airframe © Flightory (open-source)

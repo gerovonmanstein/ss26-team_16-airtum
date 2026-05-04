@@ -1,0 +1,48 @@
+# AirTUM Lark v1 — ArduPlane Parameter File
+# Load via Mission Planner: Full Parameter List → Load from file
+# Last updated: 2026-05
+
+# --- Frame ---
+FRAME_TYPE,2                # Standard fixed-wing
+
+# --- Airspeed (no pitot tube) ---
+ARSPD_USE,0                 # Disable airspeed sensor
+ARSPD_FBW_MIN,11            # m/s minimum (stall margin)
+ARSPD_FBW_MAX,22            # m/s maximum
+
+# --- TECS (Total Energy Control System) ---
+TECS_CRUISE_SPD,14          # m/s cruise speed
+TECS_PITCH_MAX,20           # deg max pitch up
+TECS_PITCH_MIN,-15          # deg max pitch down
+TECS_CLMB_MAX,5             # m/s max climb rate
+TECS_SINK_MIN,2             # m/s min sink rate
+
+# --- Navigation ---
+WP_LOITER_RAD,40            # m loiter radius
+WP_RADIUS,15                # m waypoint acceptance radius
+NAVL1_PERIOD,17             # L1 navigation period
+
+# --- Servo functions (verify direction with SERVO_REVERSE) ---
+SERVO1_FUNCTION,4           # Aileron
+SERVO2_FUNCTION,19          # Elevator
+SERVO3_FUNCTION,21          # Rudder
+SERVO4_FUNCTION,70          # Throttle
+
+# --- Failsafe ---
+FS_SHORT_ACTN,0             # Continue mission on short RC loss (<1.5 s)
+FS_LONG_ACTN,1              # RTL on long RC loss (>5 s)
+FS_BATT_VOLTAGE,14.0        # V — 4S low-voltage cutoff
+FS_BATT_MAH,500             # mAh remaining failsafe
+
+# --- Logging ---
+LOG_DISARMED,1              # Log from power-on (captures sensor warm-up)
+LOG_BITMASK,176126          # IMU, GPS, RC, NAMED_VALUE_FLOAT
+
+# --- Serial / MAVLink ---
+SERIAL1_PROTOCOL,5          # UART1 → GPS
+SERIAL1_BAUD,115            # 115200
+SERIAL2_PROTOCOL,2          # UART2 → Payload MCU (MAVLink2)
+SERIAL2_BAUD,115            # 115200
+SERIAL3_PROTOCOL,23         # UART3 → ELRS RX (CRSF)
+SERIAL4_PROTOCOL,1          # UART4 → SiK telemetry radio (MAVLink1)
+SERIAL4_BAUD,57             # 57600
