@@ -43,7 +43,7 @@ wir sind ein studentisches Team für ein Modul am TUM Campus Heilbronn und arbei
 
 **Unser Projekt:** Wir bauen ein 3D-gedrucktes Starrflügler-UAV auf Basis des Open-Source-Designs Flightory Lark, das autonom Luftqualitätsmessungen (Feinstaub PM2.5/PM10, CO₂, VOC) in verschiedenen Höhen durchführt. Das Flugzeug wird mit ArduPlane gesteuert und überträgt die Messdaten per MAVLink-Telemetrie an eine Bodenstation.
 
-Für den Druck des Rumpfes, der Flügel und der modifizierten Sensornase drucken wir mit ca. **800 g LW-PLA** und **100 g PETG** (das Filament bringen wir selbst mit) und wollten deswegen fragen, ob wir für Druckzeit von schätzungsweise 20–30 Stunden einen Ihrer Standard-FDM-Drucker (0,4 mm Düse, 230–240 °C) nutzen dürfen.
+Für den Druck des Rumpfes, der Flügel und der modifizierten Sensornase benötigen wir ca. **800 g LW-PLA** und **100 g PETG** (das Filament bringen wir selbst mit). Die größten Einzelteile (Rumpfsegmente, Flügelabschnitte) haben Abmessungen von bis zu ca. **220 × 100 × 80 mm**, weshalb wir einen Drucker mit einem **Bauraum von mindestens 220 × 220 × 200 mm** benötigen. Gedruckt wird mit einer **0,4 mm Düse** bei **230–240 °C** (LW-PLA) bzw. **220–230 °C** (PETG). Die Gesamtdruckzeit schätzen wir auf **20–30 Stunden**, aufgeteilt auf mehrere Sessions.
 
 Gerne stellen wir das Projekt auch persönlich vor oder zeigen unsere CAD-Dateien.
 
@@ -73,9 +73,10 @@ wir sind ein studentisches Team für ein Modul am TUM Campus Heilbronn und arbei
 **Warum wir uns an euch wenden:**
 Wir suchen einen Ort, an dem wir regelmäßig arbeiten, drucken und löten können und haben gehört, dass der NxtSpace genau das für innovative Projekte bietet. Konkret würden wir uns über Folgendes freuen:
 
-- **Zugang zu einem FDM-3D-Drucker** (ca. 20–30 Stunden Druckzeit für Rumpf, Flügel und Sensornase. Das Filament bringen wir selbst mit)
-- **Zugang zu Lötstation und Grundwerkzeug** (Multimeter, Zangen, Schraubenzieher)
-- **Einen Arbeitsplatz** für Aufbau, Tests und Debugging
+- **Zugang zu einem FDM-3D-Drucker** — Bauraum mind. **220 × 220 × 200 mm**, 0,4 mm Düse, 230–240 °C fähig (LW-PLA / PETG). Druckzeit ca. 20–30 h, aufgeteilt auf mehrere Sessions. Filament bringen wir selbst mit.
+- **Zugang zu einer Lötstation** — Temperaturgeregelt, für Arbeiten an Steckverbindern (JST-SH 1,0 mm, XT60), Durchsteck- und SMD-Bauteilen (0805). Flussmittel und Lötzinn bringen wir selbst mit.
+- **Grundwerkzeug** — Digitalmultimeter, Seitenschneider, Abisolierzange, Pinzette, Schraubenzieher-Set (PH0/PH1, Schlitz), Heißluftpistole (für Schrumpfschlauch)
+- **Einen Arbeitsplatz** für Aufbau, Verkabelung, Tests und Debugging (ESD-Matte wäre ideal, aber kein Muss)
 
 Diese Ressourcen wären für uns als studentisches Team eine große Unterstützung und sind natürlich Infrastruktur, die ihr für viele weitere Projekte nutzen könnt.
 
