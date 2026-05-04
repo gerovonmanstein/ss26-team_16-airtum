@@ -87,15 +87,15 @@
 
 | \# | Item | Qty | amazon.de Link | Est. Price |
 | :-- | :-- | :-- | :-- | :-- |
-| 28 | T-Motor F90 2806.5 1300KV motor | 1 | [amazon.de/s?k=T-Motor+F90+1300KV](https://www.amazon.de/s?k=T-Motor+F90+1300KV) | ~30–35 € |
-| 29 | 7-inch prop (7×4 / 7×5 / 7×6) | 1–2 sets | [amazon.de/s?k=7+Zoll+Propeller+7x4+FPV](https://www.amazon.de/s?k=7+Zoll+Propeller+7x4+FPV) | ~5–10 € |
-| 30 | SpeedyBee F405 Wing fixed-wing FC | 1 | [amazon.de/s?k=SpeedyBee+F405+Wing](https://www.amazon.de/s?k=SpeedyBee+F405+Wing) | ~40–55 € |
-| 31 | Matek M10Q-5883 GPS + compass | 1 | [amazon.de/s?k=Matek+M10Q+5883+GPS](https://www.amazon.de/s?k=Matek+M10Q+5883+GPS) | ~43–55 € |
-| 32 | EMAX ES08MA II 12g metal-gear servo | 3 | [amazon.de/s?k=EMAX+ES08MA+II+Servo](https://www.amazon.de/s?k=EMAX+ES08MA+II+Servo) | ~8–15 € each → ~24–45 € |
-| 33 | BLHeli-S 40A single ESC | 1 | [amazon.de/s?k=BLHeli-S+40A+ESC+Single](https://www.amazon.de/s?k=BLHeli-S+40A+ESC+Single) | ~15–25 € |
-| 34 | 4S LiPo 5000mAh or 4S Li-Ion pack | 1 | [amazon.de/s?k=4S+LiPo+5000mAh+RC](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) | ~30–65 € |
-| 35 | ExpressLRS receiver (e.g. BetaFPV ELRS Nano or Matek R24-D) | 1 | [amazon.de/s?k=ExpressLRS+Empfänger+2.4GHz](https://www.amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz) | ~12–20 € |
-| 36 | SiK telemetry radio 915MHz USB pair (e.g. HolyBro SiK V3) | 1 pair | [amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink](https://www.amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink) | ~25–40 € |
+| 29 | T-Motor F90 2806.5 1300KV motor | 1 | [amazon.de/s?k=T-Motor+F90+1300KV](https://www.amazon.de/s?k=T-Motor+F90+1300KV) | ~30–35 € |
+| 30 | 7-inch prop (7×4 / 7×5 / 7×6) | 1–2 sets | [amazon.de/s?k=7+Zoll+Propeller+7x4+FPV](https://www.amazon.de/s?k=7+Zoll+Propeller+7x4+FPV) | ~5–10 € |
+| 31 | SpeedyBee F405 Wing fixed-wing FC | 1 | [amazon.de/s?k=SpeedyBee+F405+Wing](https://www.amazon.de/s?k=SpeedyBee+F405+Wing) | ~40–55 € |
+| 32 | Matek M10Q-5883 GPS + compass | 1 | [amazon.de/s?k=Matek+M10Q+5883+GPS](https://www.amazon.de/s?k=Matek+M10Q+5883+GPS) | ~43–55 € |
+| 33 | EMAX ES08MA II 12g metal-gear servo | 3 | [amazon.de/s?k=EMAX+ES08MA+II+Servo](https://www.amazon.de/s?k=EMAX+ES08MA+II+Servo) | ~8–15 € each → ~24–45 € |
+| 34 | BLHeli-S 40A single ESC | 1 | [amazon.de/s?k=BLHeli-S+40A+ESC+Single](https://www.amazon.de/s?k=BLHeli-S+40A+ESC+Single) | ~15–25 € |
+| 35 | 4S LiPo 5000mAh or 4S Li-Ion pack | 1 | [amazon.de/s?k=4S+LiPo+5000mAh+RC](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) | ~30–65 € |
+| 36 | ExpressLRS receiver (e.g. BetaFPV ELRS Nano or Matek R24-D) | 1 | [amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz](https://www.amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz) | ~12–20 € |
+| 37 | SiK telemetry radio 915MHz USB pair (e.g. HolyBro SiK V3) | 1 pair | [amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink](https://www.amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink) | ~25–40 € |
 
 **Subtotal: ~224–350 €**
 
@@ -107,14 +107,14 @@
 
 | \# | Item | Measures | Qty | Link | Est. Price |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| 39 | **Sensirion SPS30** — Particulate Matter Sensor | PM1.0, PM2.5, PM4, PM10 (µg/m³), particle count | 1 | [amazon.de/s?k=Sensirion+SPS30](https://www.amazon.de/s?k=Sensirion+SPS30) | ~35–45 € |
-| 40 | **Sensirion SCD41** — CO₂ + T/RH Sensor | CO₂ (ppm), Temperature (°C), Humidity (%) | 1 | [amazon.de/s?k=Sensirion+SCD41+CO2](https://www.amazon.de/s?k=Sensirion+SCD41+CO2) | ~18–28 € |
-| 41 | **Bosch BME688** — Environmental Sensor | Temperature, Humidity, Pressure (hPa), VOC index | 1 | [amazon.de/s?k=BME688+Breakout](https://www.amazon.de/s?k=BME688+Breakout) | ~12–18 € |
-| 42 | **Sensirion SGP41** — VOC + NOx Sensor | VOC index, NOx index | 1 | [amazon.de/s?k=Sensirion+SGP41](https://www.amazon.de/s?k=Sensirion+SGP41) | ~12–18 € |
-| 43 | **Seeed XIAO ESP32-S3** — Payload MCU | (sensor aggregator + MAVLink encoder) | 1 | [amazon.de/s?k=Seeed+XIAO+ESP32-S3](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) | ~8–12 € |
-| 44 | Small breadboard or custom PCB / perfboard (50×30mm) | (sensor wiring) | 1 | [amazon.de/s?k=Lochrasterplatine+50x30mm](https://www.amazon.de/s?k=Lochrasterplatine+50x30mm) | ~3–5 € |
-| 45 | JST-SH 4-pin cable set (I²C sensor connectors) | (wiring) | 1 set | [amazon.de/s?k=JST+SH+1.0mm+4pin+Kabel](https://www.amazon.de/s?k=JST+SH+1.0mm+4pin+Kabel) | ~5–8 € |
-| 46 | 4.7kΩ resistors (I²C pull-ups, 0805 or through-hole) | (I²C bus) | 4 | [amazon.de/s?k=4.7k+Widerstand+0805](https://www.amazon.de/s?k=4.7k+Widerstand+0805) | ~2–3 € |
+| 38 | **Sensirion SPS30** — Particulate Matter Sensor | PM1.0, PM2.5, PM4, PM10 (µg/m³), particle count | 1 | [amazon.de/s?k=Sensirion+SPS30](https://www.amazon.de/s?k=Sensirion+SPS30) | ~35–45 € |
+| 39 | **Sensirion SCD41** — CO₂ + T/RH Sensor | CO₂ (ppm), Temperature (°C), Humidity (%) | 1 | [amazon.de/s?k=Sensirion+SCD41+CO2](https://www.amazon.de/s?k=Sensirion+SCD41+CO2) | ~18–28 € |
+| 40 | **Bosch BME688** — Environmental Sensor | Temperature, Humidity, Pressure (hPa), VOC index | 1 | [amazon.de/s?k=BME688+Breakout](https://www.amazon.de/s?k=BME688+Breakout) | ~12–18 € |
+| 41 | **Sensirion SGP41** — VOC + NOx Sensor | VOC index, NOx index | 1 | [amazon.de/s?k=Sensirion+SGP41](https://www.amazon.de/s?k=Sensirion+SGP41) | ~12–18 € |
+| 42 | **Seeed XIAO ESP32-S3** — Payload MCU | (sensor aggregator + MAVLink encoder) | 1 | [amazon.de/s?k=Seeed+XIAO+ESP32-S3](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) | ~8–12 € |
+| 43 | Small breadboard or custom PCB / perfboard (50×30mm) | (sensor wiring) | 1 | [amazon.de/s?k=Lochrasterplatine+50x30mm](https://www.amazon.de/s?k=Lochrasterplatine+50x30mm) | ~3–5 € |
+| 44 | JST-SH 4-pin cable set (I²C sensor connectors) | (wiring) | 1 set | [amazon.de/s?k=JST+SH+1.0mm+4pin+Kabel](https://www.amazon.de/s?k=JST+SH+1.0mm+4pin+Kabel) | ~5–8 € |
+| 45 | 4.7kΩ resistors (I²C pull-ups, 0805 or through-hole) | (I²C bus) | 4 | [amazon.de/s?k=4.7k+Widerstand+0805](https://www.amazon.de/s?k=4.7k+Widerstand+0805) | ~2–3 € |
 
 **Subtotal: ~95–137 €**
 

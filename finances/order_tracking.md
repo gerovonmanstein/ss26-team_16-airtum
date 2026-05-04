@@ -21,7 +21,9 @@ Track all purchases here. Add a row as soon as you order something.
 | Sensirion SGP41 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sensirion+SGP41) |
 | Seeed XIAO ESP32-S3 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) |
 | Carbon tubes (assorted) | — | — | 🔲 To order | See [docs/hardware_list.md](../docs/hardware_list.md) items 3–7 |
-| Hardware kit (M2/M3 screws, inserts, hinges) | — | — | 🔲 To order | See [docs/hardware_list.md](../docs/hardware_list.md) items 10–27 |
+| 5-minute epoxy (tail boom gluing) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=5+Minuten+Epoxidharz+Kleber) · hardware_list item 10 |
+| Hardware kit (M2/M3 screws, inserts, hinges, springs) | — | — | 🔲 To order | See [docs/hardware_list.md](../docs/hardware_list.md) items 11–27 |
+| Neodymium magnets 6×3mm (×2, side hatch) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Neodym+Magnet+6x3mm) · hardware_list item 28 |
 
 ---
 
