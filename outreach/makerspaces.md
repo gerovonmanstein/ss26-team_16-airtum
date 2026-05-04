@@ -37,23 +37,23 @@ Both requests are independent of the TUM CPS module lab. For what is already ava
 
 ---
 
-Sehr geehrtes Experimenta-Team,
+Sehr geehrtes Experimenta MakerSpace-Team,
 
-wir sind ein studentisches Team der Technischen Universität München (TU München) und arbeiten im Rahmen des Kurses „Cyber-Physical Systems & Robotics" (SS 2026) an einem autonomen Drohnen-Projekt namens **AirTUM**.
+wir sind ein studentisches Team für ein Modul am TUM Campus Heilbronn und arbeiten im Rahmen des Kurses „Cyber-Physical Systems & Robotics" (SS 2026) an einem autonomen Drohnen-Projekt namens **AirTUM**.
 
-**Unser Projekt:** Wir bauen ein 3D-gedrucktes Starrflügler-UAV auf Basis des Open-Source-Designs [Flightory Lark](https://flightory.com/product/lark/), das autonom Luftqualitätsmessungen (Feinstaub PM2.5/PM10, CO₂, VOC) in verschiedenen Höhen durchführt. Das Flugzeug wird mit ArduPlane gesteuert und überträgt die Messdaten per MAVLink-Telemetrie an eine Bodenstation.
+**Unser Projekt:** Wir bauen ein 3D-gedrucktes Starrflügler-UAV auf Basis des Open-Source-Designs Flightory Lark, das autonom Luftqualitätsmessungen (Feinstaub PM2.5/PM10, CO₂, VOC) in verschiedenen Höhen durchführt. Das Flugzeug wird mit ArduPlane gesteuert und überträgt die Messdaten per MAVLink-Telemetrie an eine Bodenstation.
 
-**Was wir benötigen:** Für den Druck des Rumpfes, der Flügel und der modifizierten Sensornase benötigen wir ca. **800 g LW-PLA** und **100 g PETG** — das Filament bringen wir selbst mit. Die Druckzeit beträgt schätzungsweise 20–30 Stunden auf einem Standard-FDM-Drucker (0,4 mm Düse, 230–240 °C).
-
-Wäre es möglich, die Drucker des Experimenta Maker Space für unser Projekt zu nutzen? Wir würden uns natürlich an alle Regeln und Abläufe des Maker Space halten und den Drucker nach jeder Session sauber hinterlassen.
+Für den Druck des Rumpfes, der Flügel und der modifizierten Sensornase benötigen wir ca. **800 g LW-PLA** und **100 g PETG** (das Filament bringen wir selbst mit). Die größten Einzelteile (Rumpfsegmente, Flügelabschnitte) haben Abmessungen von bis zu ca. **220 × 100 × 80 mm**, weshalb wir einen Drucker mit einem **Bauraum von mindestens 220 × 220 × 200 mm** benötigen. Gedruckt wird mit einer **0,4 mm Düse** bei **230–240 °C** (LW-PLA) bzw. **220–230 °C** (PETG). Die Gesamtdruckzeit schätzen wir auf **20–30 Stunden**, aufgeteilt auf mehrere Sessions.
 
 Gerne stellen wir das Projekt auch persönlich vor oder zeigen unsere CAD-Dateien.
 
 Vielen Dank für Ihre Zeit und wir freuen uns auf Ihre Rückmeldung!
 
 Mit freundlichen Grüßen,
+Gero von Manstein
+
 Team 16 — AirTUM
-TU München, Cyber-Physical Systems & Robotics, SS 2026
+TUM Campus Heilbronn, Cyber-Physical Systems & Robotics, SS 2026
 
 ---
 
@@ -66,29 +66,24 @@ TU München, Cyber-Physical Systems & Robotics, SS 2026
 
 Liebes NxtSpace-Team,
 
-wir sind ein studentisches Projektteam der Technischen Universität München und entwickeln im Sommersemester 2026 im Kurs „Cyber-Physical Systems & Robotics" ein autonomes UAV zur Luftqualitätsmessung — **AirTUM**.
+wir sind ein studentisches Team für ein Modul am TUM Campus Heilbronn und arbeiten im Rahmen des Kurses „Cyber-Physical Systems & Robotics" (SS 2026) an einem autonomen Drohnen-Projekt namens **AirTUM**.
 
-**Das Projekt kurz erklärt:**
-Wir drucken ein Starrflügler-Flugzeug (Open-Source-Design [Flightory Lark](https://flightory.com/product/lark/)) in 3D, statten es mit einem Sensor-Payload (Feinstaub, CO₂, VOC, NOx, Temperatur, Luftdruck) aus und lassen es autonom Messkampagnen fliegen. Die gesammelten Daten werden geo-referenziert ausgewertet und als interaktive Luftqualitätskarten visualisiert. Das komplette Projekt — Hardware-Design, Firmware und Auswertungs-Skripte — wird als Open Source veröffentlicht.
+**Unser Projekt:** Wir drucken ein Starrflügler-Flugzeug (Flightory Lark) in 3D, statten es mit einem Sensor-Payload (Feinstaub, CO₂, VOC, NOx, Temperatur, Luftdruck) aus und lassen es autonom Messkampagnen fliegen. Die gesammelten Daten werden geo-referenziert ausgewertet und als interaktive Luftqualitätskarten visualisiert. Das komplette Projekt, Hardware-Design, Firmware und Auswertungs-Skripte wird als Open Source veröffentlicht.
 
 **Warum wir uns an euch wenden:**
-Wir haben gehört, dass der NxtSpace innovative Projekte aktiv unterstützt — auch durch die Bereitstellung von wiederverwendbarer Hardware. Verbrauchsmaterialien (Filament, Kabel, Kleinteile) beschaffen wir selbst. Was für uns als studentisches Team eine echte Hürde darstellt, sind die **langlebigen Kernkomponenten** des Flugzeugs:
+Wir suchen einen Ort, an dem wir regelmäßig arbeiten, drucken und löten können und haben gehört, dass der NxtSpace genau das für innovative Projekte bietet. Konkret würden wir uns über Folgendes freuen:
 
-| Komponente | Zweck | Kosten |
-|---|---|---|
-| SpeedyBee F405 Wing (Flugcontroller) | Autonome Steuerung via ArduPlane | ~50 € |
-| Matek M10Q-5883 (GPS + Kompass) | Navigation & Positionsbestimmung | ~50 € |
-| T-Motor F90 1300KV (Brushless Motor) | Antrieb | ~35 € |
-| BLHeli-S 40A ESC (Motorregler) | Motorsteuerung | ~20 € |
+- **Zugang zu einem FDM-3D-Drucker** — Bauraum mind. **220 × 220 × 200 mm**, 0,4 mm Düse, 230–240 °C fähig (LW-PLA / PETG). Druckzeit ca. 20–30 h, aufgeteilt auf mehrere Sessions. Filament bringen wir selbst mit.
+- **Zugang zu einer Lötstation** — Temperaturgeregelt, für Arbeiten an Steckverbindern (JST-SH 1,0 mm, XT60), Durchsteck- und SMD-Bauteilen (0805). Flussmittel und Lötzinn bringen wir selbst mit.
+- **Grundwerkzeug** — Digitalmultimeter, Seitenschneider, Abisolierzange, Pinzette, Schraubenzieher-Set (PH0/PH1, Schlitz), Heißluftpistole (für Schrumpfschlauch)
+- **Einen Arbeitsplatz** für Aufbau, Verkabelung, Tests und Debugging (ESD-Matte wäre ideal, aber kein Muss)
 
-Diese Komponenten sind nach dem Projekt vollständig wiederverwendbar und könnten dem NxtSpace oder zukünftigen Projekten zur Verfügung stehen.
+Diese Ressourcen wären für uns als studentisches Team eine große Unterstützung und sind natürlich Infrastruktur, die ihr für viele weitere Projekte nutzen könnt.
 
-**Unsere Anfrage:**
-1. Könntet ihr uns die **Kernelektronik** (FC, GPS, Motor, ESC — ca. 155 €) als Leihgabe oder Sachspende bereitstellen?
-2. Wäre eine **Projektpartnerschaft** oder eine Präsentation bei euch denkbar?
-
-Wir würden uns sehr freuen, das Projekt persönlich vorzustellen und gemeinsam zu schauen, wie eine Zusammenarbeit aussehen könnte.
+Wir würden uns sehr freuen, das Projekt persönlich vorzustellen und gemeinsam zu schauen, wie eine Zusammenarbeit aussehen könnte. Gerne zeigen wir auch unsere CAD-Dateien und den aktuellen Projektstand.
 
 Herzliche Grüße,
+Gero von Manstein
+
 Team 16 — AirTUM
-TU München, Cyber-Physical Systems & Robotics, SS 2026
+TUM Campus Heilbronn, Cyber-Physical Systems & Robotics, SS 2026
