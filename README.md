@@ -50,7 +50,8 @@ ss26-team_16-airtum/
 ├── missions/
 │   └── README.md                    ← Mission types & waypoint file guide
 ├── outreach/
-│   └── makerspaces.md               ← Makerspace comparison & contact e-mails
+│   ├── makerspaces.md               ← Makerspace comparison & contact e-mails (Experimenta, NxtSpace)
+│   └── cps_lab_request.md           ← E-mail to CPS tutors confirming lab asset availability
 └── cad/
     └── nose_bay/
         └── README.md                ← Sensor-bay nose modification guide
