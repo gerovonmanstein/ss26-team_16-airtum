@@ -92,7 +92,7 @@
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | 29 | T-Motor F90 2806.5 1300KV motor | 1 | 🔲 Buy | [amazon.de/s?k=T-Motor+F90+1300KV](https://www.amazon.de/s?k=T-Motor+F90+1300KV) | ~30–35 € |
 | 30 | 7-inch prop (7×4 / 7×5 / 7×6) | 1–2 sets | 🔲 Buy | [amazon.de/s?k=7+Zoll+Propeller+7x4+FPV](https://www.amazon.de/s?k=7+Zoll+Propeller+7x4+FPV) | ~5–10 € |
-| 31 | SpeedyBee F405 Wing fixed-wing FC | 1 | 🔲 Buy | [amazon.de/s?k=SpeedyBee+F405+Wing](https://www.amazon.de/s?k=SpeedyBee+F405+Wing) | ~40–55 € |
+| 31 | Matek H743-Wing V3 fixed-wing FC | 1 | 🔲 Buy | [amazon.de/s?k=Matek+H743+Wing+V3](https://www.amazon.de/s?k=Matek+H743+Wing+V3) | ~45–60 € |
 | 32 | Matek M10Q-5883 GPS + compass | 1 | ⚠️ Check | SparkFun GPS-15193 (u-blox M10, Available, 1 pc) may substitute — verify connector & compass | ~43–55 € if buying |
 | 33 | EMAX ES08MA II 12g metal-gear servo | 3 | 🔲 Buy | [amazon.de/s?k=EMAX+ES08MA+II+Servo](https://www.amazon.de/s?k=EMAX+ES08MA+II+Servo) | ~8–15 € each → ~24–45 € |
 | 34 | BLHeli-S 40A single ESC | 1 | 🔲 Buy | [amazon.de/s?k=BLHeli-S+40A+ESC+Single](https://www.amazon.de/s?k=BLHeli-S+40A+ESC+Single) | ~15–25 € |
@@ -189,7 +189,7 @@ AtomRC F405 https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405
 ### Recommended Purchase Order
 
 1. **First:** Filaments + carbon tubes → start printing immediately
-2. **Second:** SpeedyBee F405 Wing + Matek GPS → configure ArduPlane on the bench
+2. **Second:** Matek H743-Wing V3 + Matek GPS → configure ArduPlane on the bench
 3. **Third:** Sensor payload (SPS30, SCD41, BME688, SGP41, XIAO ESP32-S3) → develop firmware in parallel
 4. **Fourth:** Motor + ESC + servos + battery → complete airframe assembly
 5. **Fifth:** SiK radio + ELRS RX → configure telemetry and RC link

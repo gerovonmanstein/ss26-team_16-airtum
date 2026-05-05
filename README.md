@@ -26,7 +26,8 @@ ss26-team_16-airtum/
 ├── README.md                        ← You are here
 ├── project_description.md           ← Project rationale, goals & timeline
 ├── docs/
-│   ├── hardware_list.md             ← Full BOM with prices & Amazon links
+│   ├── hardware_list.md             ← Full BOM with prices, Amazon links & lab availability
+│   ├── lab_availability.md          ← Ranked CPS lab asset analysis (relevance, availability, cost saved)
 │   ├── architecture.md              ← Wiring, UART assignments, MAVLink setup
 │   ├── nose_modification.md         ← CAD & print guide for the sensor-bay nose
 │   └── preflight_checklist.md       ← Pre-flight safety checklist
@@ -67,7 +68,7 @@ ss26-team_16-airtum/
 | AUW | 1100–3000 g (our target: ~1300 g incl. sensor payload) |
 | CG | 66 mm from wing leading edge |
 | Cruise speed | 50–60 km/h (13.9–16.7 m/s) |
-| Flight Controller | SpeedyBee F405 Wing — ArduPlane |
+| Flight Controller | Matek H743-Wing V3 — ArduPlane |
 | GPS | Matek M10Q-5883 |
 | Motor / ESC | T-Motor F90 1300KV + BLHeli-S 40A |
 | RC Link | ExpressLRS 2.4 GHz |
