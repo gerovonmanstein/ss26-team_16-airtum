@@ -8,7 +8,7 @@
 ┌─────────────────────────────────────────────────────────────┐
 │  NOSE BAY                          FUSELAGE                 │
 │                                                             │
-│  SPS30  (5V, UART) ──┐             SpeedyBee F405 Wing      │
+│  SPS30  (5V, UART) ──┐             Matek H743-Wing V3       │
 │  SCD41  (3.3V, I²C)──┤             (ArduPlane)              │
 │  BME688 (3.3V, I²C)──┼─► XIAO ──UART2──► FC ──UART4──► SiK │
 │  SGP41  (3.3V, I²C)──┘  ESP32-S3          │                 │
@@ -161,7 +161,7 @@ Firmware source: [`payload/firmware/src/main.cpp`](../payload/firmware/src/main.
 |---|---|
 | Printed airframe (LW-PLA) | ~180 |
 | Carbon spars + boom | ~45 |
-| SpeedyBee F405 Wing | ~15 |
+| Matek H743-Wing V3 | ~15 |
 | Matek M10Q GPS | ~12 |
 | T-Motor F90 + 7" prop | ~65 |
 | BLHeli-S 40A ESC | ~18 |
