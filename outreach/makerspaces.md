@@ -5,7 +5,7 @@ We are reaching out to two independent Heilbronn project spaces for external sup
 - **Experimenta Maker Space** — asking for access to their FDM printers and workspace
 - **NxtSpace (Wissensstadt Heilbronn)** — asking for access to workspace and generic reusable equipment (3D printer, tools)
 
-Both requests are independent of the TUM CPS module lab. For what is already available through the TUM course lab, see the **Source** column in [`docs/hardware_list.md`](../docs/hardware_list.md).
+Both requests are independent of the TUM CPS module lab. For the full lab asset analysis, see [`docs/lab_availability.md`](../docs/lab_availability.md).
 
 ---
 
