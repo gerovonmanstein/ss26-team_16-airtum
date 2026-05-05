@@ -68,7 +68,7 @@ ss26-team_16-airtum/
 | AUW | 1100–3000 g (our target: ~1300 g incl. sensor payload) |
 | CG | 66 mm from wing leading edge |
 | Cruise speed | 50–60 km/h (13.9–16.7 m/s) |
-| Flight Controller | Matek H743-Wing V3 — ArduPlane |
+| Flight Controller | AtomRC F405-NAVI — ArduPlane |
 | GPS | Matek M10Q-5883 |
 | Motor / ESC | T-Motor F90 1300KV + BLHeli-S 40A |
 | RC Link | ExpressLRS 2.4 GHz |

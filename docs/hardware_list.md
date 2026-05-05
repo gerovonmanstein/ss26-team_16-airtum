@@ -22,8 +22,8 @@
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | 1 | LW-PLA 1.75mm 800g–1kg (e.g. Polymaker PolyLite or eSUN ePLA-LW) | 1 roll | 🔲 Buy | [amazon.de/s?k=LW-PLA+1.75mm](https://www.amazon.de/s?k=LW-PLA+1.75mm) | ~29–35 € |
 | 2 | PETG 1.75mm 1kg (e.g. eSUN PETG) | 1 roll | 🔲 Buy | [amazon.de/s?k=PETG+Filament+1.75mm+1kg](https://www.amazon.de/s?k=PETG+Filament+1.75mm+1kg) | ~16–20 € |
-| — | **3D Printer (FDM)** | — | ✅ Lab | Anycubic Kobra Neo (Available) | — |
-| — | Standard PLA (fit-check prints) | — | ✅ Lab | eSUN PLA+ Orange / Super-Filament PLA PRO White (Available) | — |
+| — | **3D Printer (FDM)** | — | ✅ Lab | Anycubic Kobra Neo (Available) · **Lab ID 9848** | — |
+| — | Standard PLA (fit-check prints) | — | ✅ Lab | eSUN PLA+ Orange (ID **9938**) / Super-Filament PLA PRO White (ID **9939**) — Available | — |
 
 > Note: PETG is now a full roll (not just a small amount) — the sensor nose bay halves and tray require ~80–100 g of PETG.
 
@@ -51,7 +51,7 @@
 
 | \# | Item | Qty | Source | amazon.de Link | Est. Price |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| 8 | Thick CA glue ~20g tube | 1 | ✅ Lab | Super Glue — TEDi (Available, 2 pcs) — check viscosity | — |
+| 8 | Thick CA glue ~20g tube | 1 | 🔲 Buy | Lab ID 9884 — not found in lab · [amazon.de/s?k=Sekundenkleber+dickflüssig+20g](https://www.amazon.de/s?k=Sekundenkleber+dickfl%C3%BCssig+20g) | ~4–7 € |
 | 9 | CA activator spray (optional) | 1 | 🔲 Buy | [amazon.de/s?k=CA+Aktivator+Spray](https://www.amazon.de/s?k=CA+Aktivator+Spray) | ~5–8 € |
 | 10 | 5-minute epoxy (tail boom gluing) | 1 | 🔲 Buy | [amazon.de/s?k=5+Minuten+Epoxidharz+Kleber](https://www.amazon.de/s?k=5+Minuten+Epoxidharz+Kleber) | ~4–7 € |
 
@@ -64,22 +64,22 @@
 | \# | Item | Qty | Source | amazon.de Link | Est. Price |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | 11 | M3 heat-set threaded inserts (OD 5mm, H 5mm) | 13 | 🔲 Buy | [amazon.de/s?k=M3+Gewindeeinsatz+Messing+5mm](https://www.amazon.de/s?k=M3+Gewindeeinsatz+Messing+5mm) | ~7–10 € (50-pack) |
-| 12 | M3 screws assorted | 17 | ⚠️ Check | Screws and Mounting Kit (Available) — verify M3 sizes | ~6–9 € if not in kit |
-| 13 | M3 nuts | 4 | ⚠️ Check | Screws and Mounting Kit (Available) — verify M3 included | — |
+| 12 | M3 screws assorted | 17 | 🔲 Buy | Lab ID 9881 — Screws and Mounting Kit not found in lab · [amazon.de/s?k=M3+Schrauben+Sortiment](https://www.amazon.de/s?k=M3+Schrauben+Sortiment) | ~6–9 € |
+| 13 | M3 nuts | 4 | 🔲 Buy | Lab ID 9881 — not found in lab (included in M3 kit above) | — |
 | 14 | Polyester hinges 20×30mm | 11 | 🔲 Buy | [amazon.de/s?k=Polyester+Scharnier+20x30+Modellbau](https://www.amazon.de/s?k=Polyester+Scharnier+20x30+Modellbau) | ~5–8 € (pack) |
 | 15 | Pen spring (small compression spring) | 1 | 🔲 Buy | [amazon.de/s?k=Druckfeder+klein+Kugelschreiber](https://www.amazon.de/s?k=Druckfeder+klein+Kugelschreiber) | ~2–4 € |
-| 16 | Velcro battery straps | 2 | ✅ Lab | Hook and Loop Tape — Blooven (Available, 12 pcs) | — |
+| 16 | Velcro battery straps | 2 | 🔲 Buy | Lab ID 9871 — not found in lab · [amazon.de/s?k=Klettband+Akku+Straps+RC](https://www.amazon.de/s?k=Klettband+Akku+Straps+RC) | ~4–6 € |
 | 17 | Servo extension cables 30cm | 3 | 🔲 Buy | [amazon.de/s?k=Servo+Verlängerungskabel+30cm](https://www.amazon.de/s?k=Servo+Verl%C3%A4ngerungskabel+30cm) | ~4–6 € (3-pack) |
-| 18 | Control horns | 3 | ✅ Lab | Servo Horn (Limited, 8 remaining) — verify size for EMAX ES08MA II | — |
-| 19 | Pushrods / linkage wire 1.2–1.5mm | 3 | ✅ Lab | Steel Wire (Available) — check diameter | — |
+| 18 | Control horns | 3 | 🔲 Buy | Lab ID 9949 — not found in lab · [amazon.de/s?k=Ruderhorn+Modellbau+Set](https://www.amazon.de/s?k=Ruderhorn+Modellbau+Set) | ~3–5 € |
+| 19 | Pushrods / linkage wire 1.2–1.5mm | 3 | ✅ Lab | Steel Wire — got ~1m from lab · **Lab ID 9863** | — |
 | 20 | M2 heat-set inserts (OD 3.5mm, H 4mm) — nose bay | 10 | 🔲 Buy | [amazon.de/s?k=M2+Gewindeeinsatz+Messing](https://www.amazon.de/s?k=M2+Gewindeeinsatz+Messing) | ~5–7 € (50-pack) |
-| 21 | M2×8 pan-head screws — nose bay halves | 6 | ⚠️ Check | Screws and Mounting Kit (Available) — verify M2 sizes | ~4–6 € if not in kit |
-| 22 | M2×5 pan-head screws — SPS30 mount | 4 | ⚠️ Check | (included in M2 kit above if available) | — |
+| 21 | M2×8 pan-head screws — nose bay halves | 6 | 🔲 Buy | Lab ID 9881 — not found in lab (included in M3/M2 kit to buy) | — |
+| 22 | M2×5 pan-head screws — SPS30 mount | 4 | 🔲 Buy | Lab ID 9881 — not found in lab (included in M3/M2 kit to buy) | — |
 | 23 | Stainless steel mesh 0.3mm wire / 0.5mm aperture | 1 small sheet | 🔲 Buy | [amazon.de/s?k=Edelstahlgewebe+0.3mm+Filtergewebe](https://www.amazon.de/s?k=Edelstahlgewebe+0.3mm+Filtergewebe) | ~5–8 € |
 | 24 | Silicone grommet Ø8mm OD / Ø5mm ID | 2 | 🔲 Buy | [amazon.de/s?k=Silikon+Tülle+8mm+Kabeldurchführung](https://www.amazon.de/s?k=Silikon+T%C3%BClle+8mm+Kabeldurchf%C3%BChrung) | ~3–5 € (pack) |
-| 25 | 3mm double-sided foam tape | 1 roll | ✅ Lab | Foam Mounting Pad (Available, 2 pcs) — check thickness | — |
+| 25 | 3mm double-sided foam tape | 1 roll | 🔲 Buy | Lab ID 9948 — unavailable in lab · [amazon.de/s?k=doppelseitiges+Schaumklebeband+3mm](https://www.amazon.de/s?k=doppelseitiges+Schaumklebeband+3mm) | ~4–6 € |
 | 26 | AMS1117-3.3 LDO regulator (SOT-223 or module) | 1 | 🔲 Buy | [amazon.de/s?k=AMS1117+3.3V+Spannungsregler+Modul](https://www.amazon.de/s?k=AMS1117+3.3V+Spannungsregler+Modul) | ~3–5 € |
-| 27 | 100µF 16V electrolytic capacitor | 2 | ✅ Lab | Electrolytic Capacitor (Available, 10 pcs) — check voltage rating | — |
+| 27 | 100µF 16V electrolytic capacitor | 2 | 🔲 Buy | Lab ID 21 — not found in lab · [amazon.de/s?k=Elko+100uF+16V](https://www.amazon.de/s?k=Elko+100uF+16V) | ~2–3 € |
 | 28 | Neodymium magnet 6×3mm (side hatch) | 2 | 🔲 Buy | [amazon.de/s?k=Neodym+Magnet+6x3mm](https://www.amazon.de/s?k=Neodym+Magnet+6x3mm) | ~3–5 € (pack) |
 
 **Subtotal (to buy): ~38–58 €** *(M3/M2 screws ~6–9 € if not in lab kit)*
@@ -92,15 +92,17 @@
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | 29 | T-Motor F90 2806.5 1300KV motor | 1 | 🔲 Buy | [amazon.de/s?k=T-Motor+F90+1300KV](https://www.amazon.de/s?k=T-Motor+F90+1300KV) | ~30–35 € |
 | 30 | 7-inch prop (7×4 / 7×5 / 7×6) | 1–2 sets | 🔲 Buy | [amazon.de/s?k=7+Zoll+Propeller+7x4+FPV](https://www.amazon.de/s?k=7+Zoll+Propeller+7x4+FPV) | ~5–10 € |
-| 31 | Matek H743-Wing V3 fixed-wing FC | 1 | 🔲 Buy | [amazon.de/s?k=Matek+H743+Wing+V3](https://www.amazon.de/s?k=Matek+H743+Wing+V3) | ~45–60 € |
-| 32 | Matek M10Q-5883 GPS + compass | 1 | ⚠️ Check | SparkFun GPS-15193 (u-blox M10, Available, 1 pc) may substitute — verify connector & compass | ~43–55 € if buying |
+| 31 | **AtomRC F405-NAVI** fixed-wing FC | 1 | 🔲 Buy | [atomrc.com](https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405-navi?variant=40563895500933) | ~40 € |
+| 32 | Matek M10Q-5883 GPS + compass | 1 | ⚠️ Check | SparkFun GPS-15193 (u-blox M10, Available, 1 pc) · **Lab ID 16** — may substitute; verify connector & compass | ~43–55 € if buying |
 | 33 | EMAX ES08MA II 12g metal-gear servo | 3 | 🔲 Buy | [amazon.de/s?k=EMAX+ES08MA+II+Servo](https://www.amazon.de/s?k=EMAX+ES08MA+II+Servo) | ~8–15 € each → ~24–45 € |
 | 34 | BLHeli-S 40A single ESC | 1 | 🔲 Buy | [amazon.de/s?k=BLHeli-S+40A+ESC+Single](https://www.amazon.de/s?k=BLHeli-S+40A+ESC+Single) | ~15–25 € |
 | 35 | 4S LiPo 5000mAh or 4S Li-Ion pack | 1 | 🔲 Buy | [amazon.de/s?k=4S+LiPo+5000mAh+RC](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) | ~30–65 € |
 | 36 | ExpressLRS receiver (e.g. BetaFPV ELRS Nano or Matek R24-D) | 1 | 🔲 Buy | [amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz](https://www.amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz) | ~12–20 € |
 | 37 | SiK telemetry radio 915MHz USB pair (e.g. HolyBro SiK V3) | 1 pair | 🔲 Buy | [amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink](https://www.amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink) | ~25–40 € |
 
-**Subtotal (to buy): ~181–295 €** *(GPS ~43–55 € if SparkFun substitute not usable)*
+> **AtomRC F405-NAVI** — ArduPlane target `AtomRCF405NAVI`, STM32F405, 6 UARTs (we need 4), onboard baro + SD card, 5V BEC. Matek H743-Wing V3 was considered but costs >100 € — not viable.
+
+**Subtotal (to buy): ~176–290 €** *(GPS ~43–55 € if SparkFun substitute not usable)*
 
 ***
 
@@ -115,11 +117,14 @@
 | 40 | **Bosch BME688** — Environmental Sensor | Temperature, Humidity, Pressure (hPa), VOC index | 1 | 🔲 Buy | [amazon.de/s?k=BME688+Breakout](https://www.amazon.de/s?k=BME688+Breakout) | ~12–18 € |
 | 41 | **Sensirion SGP41** — VOC + NOx Sensor | VOC index, NOx index | 1 | 🔲 Buy | [amazon.de/s?k=Sensirion+SGP41](https://www.amazon.de/s?k=Sensirion+SGP41) | ~12–18 € |
 | 42 | **Seeed XIAO ESP32-S3** — Payload MCU | (sensor aggregator + MAVLink encoder) | 1 | 🔲 Buy | [amazon.de/s?k=Seeed+XIAO+ESP32-S3](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) | ~8–12 € |
-| 43 | Small perfboard 50×30mm (final build) | (sensor wiring) | 1 | ⚠️ Check | Lab has breadboard (2 remaining) — use for prototyping; buy perfboard for final | ~3–5 € |
-| 44 | JST-SH 4-pin cable set (I²C sensor connectors) | (wiring) | 1 set | ⚠️ Check | Lab has JST-PH 2-pin — JST-SH 4-pin likely not available; verify | ~5–8 € if buying |
-| 45 | 4.7kΩ resistors (I²C pull-ups, 0805 or through-hole) | (I²C bus) | 4 | ✅ Lab | Resistor Kit — BOJACK 25 values 1000 pcs (Available) — 4.7kΩ confirmed | — |
-| — | 100nF ceramic capacitors (decoupling) | — | ✅ Lab | Ceramic Capacitor (Available, >15 pcs) | — | — |
-| — | Jumper wires (prototyping) | — | ✅ Lab | Jumper Wire (Limited, ~50 remaining) | — | — |
+| 43 | Small perfboard 50×30mm (final build) | (sensor wiring) | 1 | 🔲 Buy | Lab ID 9974 — breadboard not available · [amazon.de/s?k=Lochrasterplatine+50x30mm](https://www.amazon.de/s?k=Lochrasterplatine+50x30mm) | ~3–5 € |
+| 44 | JST-SH 4-pin cable set (I²C sensor connectors) | (wiring) | 1 set | 🔲 Buy | Lab ID 9956 (JST-PH 2-pin) — not available; JST-SH 4-pin must be purchased · [amazon.de/s?k=JST+SH+1.0mm+4pin+Kabel](https://www.amazon.de/s?k=JST+SH+1.0mm+4pin+Kabel) | ~5–8 € |
+| 45 | 4.7kΩ resistors (I²C pull-ups, 0805 or through-hole) | (I²C bus) | 4 | ✅ Lab | Resistor Kit — available (new Lab ID replacing 9987) — 4.7kΩ confirmed | — |
+| — | 100nF ceramic capacitors (decoupling) | — | ✅ Lab | Ceramic Capacitor — got 3 pcs from lab · **Lab ID 13** (need 5 total — buy 2 more) | — | — |
+| — | Jumper wires (prototyping) | — | ✅ Lab | Jumper Wire — got 14 pcs from lab · **Lab ID 9909** | — | — |
+| — | Male header pin strip | — | ✅ Lab | Got 1 strip from lab · **Lab ID 9963** | — | — |
+| — | Female header connector | — | ✅ Lab | Got 1 strip from lab · **Lab ID 9961** | — | — |
+| — | Heat shrink tubing | — | ✅ Lab | Took 3 pcs from lab · **Lab ID 9890** | — | — |
 
 **Subtotal (to buy): ~85–126 €** *(perfboard ~3–5 € + JST-SH ~5–8 € if not in lab)*
 
@@ -142,19 +147,20 @@
 
 ### Tools (all available in TUM CPS module lab — do not purchase)
 
-| Tool | Lab Asset |
-| :-- | :-- |
-| Soldering iron + stand | Available (2 irons) |
-| Solder wire | Available |
-| Desoldering pump + wick | Available |
-| Allen keys | Available |
-| Mini wrenches | Available |
-| Mini screwdrivers | Available (limited) |
-| Box cutter | Available |
-| Pliers | Available |
-| Helping hands with magnifier | Available |
-| Dupont connector crimp kit | Available |
-| Heat shrink tubing | Available (3 pcs) |
+| Tool | Lab Asset | Lab ID |
+| :-- | :-- | :-- |
+| Soldering iron + stand | Available (2 irons) | 9870, 9868 |
+| Solder wire | Available | 9869 |
+| Desoldering pump + wick | Available | 9875, 9885 |
+| Allen keys | Available | 9879 |
+| Mini wrenches | Available | 9878 |
+| Mini screwdrivers | Available (limited) | 9883 |
+| Box cutter | Available | 9874 |
+| Pliers | Available | 9882 |
+| Helping hands with magnifier | Available | 9864 |
+| Dupont connector crimp kit | Available | 9866 |
+| Heat shrink tubing | Available (3 pcs) | 9890 |
+| Screws and Mounting Kit | Available | 9881 |
 
 ***
 
@@ -189,7 +195,7 @@ AtomRC F405 https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405
 ### Recommended Purchase Order
 
 1. **First:** Filaments + carbon tubes → start printing immediately
-2. **Second:** Matek H743-Wing V3 + Matek GPS → configure ArduPlane on the bench
+2. **Second:** AtomRC F405-NAVI + Matek GPS → configure ArduPlane on the bench
 3. **Third:** Sensor payload (SPS30, SCD41, BME688, SGP41, XIAO ESP32-S3) → develop firmware in parallel
 4. **Fourth:** Motor + ESC + servos + battery → complete airframe assembly
 5. **Fifth:** SiK radio + ELRS RX → configure telemetry and RC link

@@ -44,7 +44,7 @@ Alternatives considered and rejected: Flightory Mini Plank (flying wing — no n
 
 The aircraft has two embedded computers:
 
-1. **Matek H743-Wing V3** running ArduPlane — handles flight control, GPS navigation, MAVLink routing, and SD card logging
+1. **AtomRC F405-NAVI** running ArduPlane — handles flight control, GPS navigation, MAVLink routing, and SD card logging
 2. **Seeed XIAO ESP32-S3** in the nose bay — reads all air quality sensors at 1 Hz and forwards data to the FC as MAVLink `NAMED_VALUE_FLOAT` messages
 
 On the ground, Mission Planner receives live telemetry via a SiK 915 MHz radio and logs everything. After landing, Python scripts convert the `.bin` flight log to CSV and generate interactive geo-tagged heatmaps.
