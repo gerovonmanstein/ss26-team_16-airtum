@@ -158,6 +158,16 @@
 
 ***
 
+***
+
+###Main Controller options:
+SpeedyBee F405 WING APP - 100€ (https://www.amazon.de/s?k=Speedybee+F405+Wing&camp=1789&creative=9325&linkCode=gg3&linkId=b25e1fdce94ad5b865e376e5cae105de&tag=oscar0f7-20)
+SpeedyBee F405 Mini - 65€ (https://www.ebay.de/itm/366257199138?var=636068478170&_trkparms=itmf%3D1%26aid%3D1110006%26rkt%3D4%26asc%3D305937,304607%26mech%3D1%26algv%3DSimVIDwebV4WithCtxRankerV1UnifiedFeaturesWithAuctionUnificationKatRecoVdb%26pmt%3D1%26amclksrc%3DITM%26sd%3D397889155479%26sid%3DAQALAAAAEOWybRWU36%2BK%2FIYbfpo8PGo%3D%26itm%3D366257199138%26noa%3D0%26plcampt%3D0%3A163697546017%26algo%3DHOMESPLICE.SIM%26ao%3D1%26rk%3D1%26pid%3D101875%26b%3D1%26mehot%3Dnone%26lsid%3D77%26meid%3D3f307461e88f460a8e9af95c4ba443ed%26pg%3D2332490&_trksid=p2332490.c101875.m1851&itmprp=cksum%3A3662571991383f307461e88f460a8e9af95c4ba443ed%7Cenc%3AAQALAAABMOK0a5G8ov2YyaAJ0ZTwdm8qhHRmtmL3Ku%252BxbfGxScQhvr4GTifaHcB9%252BZJUPE4lB1tXFOGNSbYdMH6tq1vX%252BCwsl8S83u%252BRDMmfGKOxpztvviDJ0814j7vKxjH39qz4s%252FUNa5qoK5LXqTibLEbqNwr75sBFRzaaIDYL%252BFBIKS0vxZoupcCLti%252FY08U7vvc202o%252BpI6l%252BrLb020tKzwwsCvdsOnOEN4Dc9Szbguyp9RMnjbTanpREgIapgUlfj%252B4sOpQi97jIKqYHGmeInYtgamJjCaX6asgRWKFpF7FeYBHl8Zb3hgf1WlXn%252FmMO2Vz5B9XXuVwjlB3JpaSw1xlacCkFmNNUMY2UL9s0JZtZDqC4xTvwNwLCoK819d2oKIZ8DgNKhQ5UrUO8xt75jUmCcA%253D%7Campid%3APL_CLK%7Cclp%3A2332490&itmmeta=01KQMHG0WNTKXGZPG3T44EQA7Q)
+iFlight Blitz Wing H743 Flight Controller - 70€ (https://www.progressiverc.com/en-de/products/iflight-blitz-wing-h743-flight-controller)
+AtomRC F405 https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405-navi?variant=40563895500933
+
+***
+
 ### Total Price Estimate
 
 | Category | To Buy (Low) | To Buy (High) | From Lab |
