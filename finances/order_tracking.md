@@ -42,13 +42,13 @@ Track all purchases here. Add a row as soon as you order something.
 | Perfboard 50×30mm | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Lochrasterplatine+50x30mm) · hw-list #43 — Lab ID 9974 not available |
 | JST-SH 4-pin cable set | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=JST+SH+1.0mm+4pin+Kabel) · hw-list #44 — Lab ID 9956 not available |
 | 100nF ceramic caps (×2 extra) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Keramikkondensator+100nF) · hw-list — got 3 from lab (ID 13), need 5 total |
-| **Steel wire ~1m** | — | Gero | ✅ Received (Lab) | Lab ID 9863 — taken from CPS lab |
-| **Resistor kit (4.7kΩ)** | — | — | ✅ Received (Lab) | Lab ID 9987 (new ID) — taken from CPS lab |
-| **Jumper wires (×14)** | — | Gero | ✅ Received (Lab) | Lab ID 9909 — taken from CPS lab |
-| **Ceramic caps 100nF (×3)** | — | Gero | ✅ Received (Lab) | Lab ID 13 — taken from CPS lab |
-| **Male header pin strip (×1)** | — | Gero | ✅ Received (Lab) | Lab ID 9963 — taken from CPS lab |
-| **Female header connector (×1)** | — | Gero | ✅ Received (Lab) | Lab ID 9961 — taken from CPS lab |
-| **Heat shrink tubing (×3)** | — | Gero | ✅ Received (Lab) | Lab ID 9890 — taken from CPS lab |
+| **Steel wire ~1m** | — | Konstantin | ✅ Received (Lab) | Lab ID 9863 — taken from CPS lab |
+| **Resistor kit (4.7kΩ)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9987 (new ID) — taken from CPS lab |
+| **Jumper wires (×14)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9909 — taken from CPS lab |
+| **Ceramic caps 100nF (×3)** | — | Konstantin | ✅ Received (Lab) | Lab ID 13 — taken from CPS lab |
+| **Male header pin strip (×1)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9963 — taken from CPS lab |
+| **Female header connector (×1)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9961 — taken from CPS lab |
+| **Heat shrink tubing (×3)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9890 — taken from CPS lab |
 
 ---
 
