@@ -20,7 +20,7 @@ Track all purchases here. Add a row as soon as you order something.
 | Bosch BME688 breakout | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=BME688+Breakout) |
 | Sensirion SGP41 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sensirion+SGP41) |
 | Seeed XIAO ESP32-S3 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) |
-| Carbon tubes (assorted) | 75 | Konstantin | 🔲 To order | https://www.ahltec.de/shop/dep |
+| Carbon tubes (assorted) | 75 | Konstantin | ✅ Received | https://www.ahltec.de/shop/dep |
 | 5-minute epoxy (tail boom gluing) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=5+Minuten+Epoxidharz+Kleber) · hw-list #10 |
 | CA activator spray | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=CA+Aktivator+Spray) · hw-list #9 |
 | Thick CA glue ~20g | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sekundenkleber+dickfl%C3%BCssig+20g) · hw-list #8 — Lab ID 9884 not found |
