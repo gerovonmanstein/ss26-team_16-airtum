@@ -20,28 +20,14 @@ Track all purchases here. Add a row as soon as you order something.
 | Bosch BME688 breakout | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=BME688+Breakout) |
 | Sensirion SGP41 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sensirion+SGP41) |
 | Seeed XIAO ESP32-S3 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) |
-| Carbon tubes (assorted) | 75.70 | Konstantin | ✅ Received | https://www.ahltec.de/shop/dep |
-| 5-minute epoxy (tail boom gluing) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=5+Minuten+Epoxidharz+Kleber) · hw-list #10 |
-| CA activator spray | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=CA+Aktivator+Spray) · hw-list #9 |
-| Thick CA glue ~20g | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sekundenkleber+dickfl%C3%BCssig+20g) · hw-list #8 — Lab ID 9884 not found |
-| M3 heat-set inserts (×13) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=M3+Gewindeeinsatz+Messing+5mm) · hw-list #11 |
-| M3 screws + nuts assorted | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=M3+Schrauben+Sortiment) · hw-list #12–13 — Lab ID 9881 not found |
-| M2 heat-set inserts (×10) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=M2+Gewindeeinsatz+Messing) · hw-list #20 |
-| M2 screws (×10, M2×8 + M2×5) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=M2+Schrauben+Sortiment) · hw-list #21–22 — Lab ID 9881 not found |
-| Polyester hinges 20×30mm (×11) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Polyester+Scharnier+20x30+Modellbau) · hw-list #14 |
-| Pen spring (compression spring) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Druckfeder+klein+Kugelschreiber) · hw-list #15 |
-| Velcro battery straps (×2) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Klettband+Akku+Straps+RC) · hw-list #16 — Lab ID 9871 not found |
-| Servo extension cables 30cm (×3) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Servo+Verl%C3%A4ngerungskabel+30cm) · hw-list #17 |
-| Control horns (×3) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Ruderhorn+Modellbau+Set) · hw-list #18 — Lab ID 9949 not found |
-| Stainless steel mesh | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Edelstahlgewebe+0.3mm+Filtergewebe) · hw-list #23 |
-| Silicone grommet Ø8/5mm (×2) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Silikon+T%C3%BClle+8mm+Kabeldurchf%C3%BChrung) · hw-list #24 |
-| 3mm double-sided foam tape | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=doppelseitiges+Schaumklebeband+3mm) · hw-list #25 — Lab ID 9948 unavailable |
-| AMS1117-3.3 LDO regulator | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=AMS1117+3.3V+Spannungsregler+Modul) · hw-list #26 |
-| 100µF 16V electrolytic cap (×2) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Elko+100uF+16V) · hw-list #27 — Lab ID 21 not found |
-| Neodymium magnets 6×3mm (×2) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Neodym+Magnet+6x3mm) · hw-list #28 |
-| Perfboard 50×30mm | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Lochrasterplatine+50x30mm) · hw-list #43 — Lab ID 9974 not available |
-| JST-SH 4-pin cable set | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=JST+SH+1.0mm+4pin+Kabel) · hw-list #44 — Lab ID 9956 not available |
-| 100nF ceramic caps (×2 extra) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Keramikkondensator+100nF) · hw-list — got 3 from lab (ID 13), need 5 total |
+| Carbon tubes (assorted) | — | — | 🔲 To order | See [docs/hardware_list.md](../docs/hardware_list.md) items 3–7 |
+| 5-minute epoxy (tail boom gluing) | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=5+Minuten+Epoxidharz+Kleber) · hw-list #10 |
+| CA activator spray | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=CA+Aktivator+Spray) · hw-list #9 |
+| Thick CA glue ~20g | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=Sekundenkleber+dickfl%C3%BCssig+20g) · hw-list #8 — Lab ID 9884 not found |
+| M3 heat-set inserts (×13) | Gero | Ordered | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=M3+Gewindeeinsatz+Messing+5mm) · hw-list #11 |
+| M3 screws + nuts assorted | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=M3+Schrauben+Sortiment) · hw-list #12–13 — Lab ID 9881 not found |
+| Polyester hinges 20×30mm (×11) | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=Polyester+Scharnier+20x30+Modellbau) · hw-list #14 |
+| Servo extension cables 30cm (×3) | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=Servo+Verl%C3%A4ngerungskabel+30cm) · hw-list #17 |
 | **Steel wire ~1m** | — | Konstantin | ✅ Received (Lab) | Lab ID 9863 — taken from CPS lab |
 | **Resistor kit (4.7kΩ)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9987 (new ID) — taken from CPS lab |
 | **Jumper wires (×14)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9909 — taken from CPS lab |
