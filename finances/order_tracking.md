@@ -11,7 +11,7 @@ Track all purchases here. Add a row as soon as you order something.
 | Matek M10Q-5883 GPS | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Matek+M10Q+5883+GPS) |
 | T-Motor F90 2806.5 1300KV | 29.95 + 4.95 | Konstantin | ✅ Received | https://n-factory.de/T-Motor-F90-28065-Long-Range-1300KV |
 | BLHeli-S 40A ESC | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=BLHeli-S+40A+ESC+Single) |
-| EMAX ES08MA II servo (×3) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=EMAX+ES08MA+II+Servo) |
+| EMAX ES08MA II servo (×4) | 21.69 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/Gearbox-Analogue-Shockproof-Machine-Compatible/dp/B0DK253LFD/ref=sr_1_2?dib=eyJ2IjoiMSJ9.TKXT98MEMrPHeMj84VSDkysWZchC0LB-UnPUk3dBhXB8G-dmgHpkWGrNJkFuqvf5BRKs1vdfg2pSrGw8hg0xhNWcjzQ16_ewiqcpsT2Qe5t4DDtDtj0KF4gCKRA5v7eP7BoJ83b8VIwUDsasDWk12UO1mfLmGgLupmWjGEBMdbSbiM-1UZrcBaaIQLyHr8v5vA-LnHuarxiFgkonoC-n-1xUm6tQyBXSaoBhRgUu5EuSYpcV4LdHpaLxIsTwGZAUbwksVorWSlEVt9uOPo-chjr02G8lRYtNf3_7ERs2Utw.PcX7Al2qQ9laEVxpyWIGwh_512P6j1jEpibBdI2tu9A&dib_tag=se&keywords=EMAX+ES08MA+II+Servo&qid=1778165814&sr=8-2) |
 | 4S LiPo 5000mAh | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) |
 | ExpressLRS receiver | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz) |
 | SiK 915MHz telemetry radio pair | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink) |
