@@ -9,7 +9,7 @@ Track all purchases here. Add a row as soon as you order something.
 | PETG 1.75mm 1kg | 15.99 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/ANYCUBIC-Filament-Dimensional-Accuracy-Packaging/dp/B0CDR91LBS/ref=sr_1_9?crid=2CQVWS68EIIG7&dib=eyJ2IjoiMSJ9.qh7LbpcW73KARjM8kjH5ITQpg1LxyaEo8zvbBq-6KJy-cyLafOdqf7rDD_sv0VDOrEfI8cjStX0Nv5LJFuEFyghAfIRJkI5beW9I2LD7Tqo3mlu6c3yIN1CFx9TZBVfftcplNipVYgbxEAhHqdbXoOnTeMHHUaRrc2cp22YU-DaJrFwwe_tuG_BbYA4-JrRV7QMlSXkhWj5fRVb7YrdKNSGmGwZ46wQj8S0KSXRct-Hu2VlcRl9SNXfT3yhjOfMSVvjP6gwOqs7S6tP4iE1TubdpC-NLZJKARoj0vnac8kQ.9iYCCZ1VlxaTbvRpBKwAARFhj3xfYTiGmAPKT8TLE9s&dib_tag=se&keywords=petg%2Bfilament%2B1.75&qid=1777896276&sprefix=petg%2Bfilament%2Caps%2C186&sr=8-9&th=1) |
 | AtomRC F405-NAVI FC | — | — | 🔲 To order | [atomrc.com](https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405-navi?variant=40563895500933) · ~40 € · hw-list #31 |
 | Matek M10Q-5883 GPS | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Matek+M10Q+5883+GPS) |
-| T-Motor F90 2806.5 1300KV | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=T-Motor+F90+1300KV) |
+| T-Motor F90 2806.5 1300KV | 29.95 | Konstantin | ✅ Received | https://n-factory.de/T-Motor-F90-28065-Long-Range-1300KV |
 | BLHeli-S 40A ESC | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=BLHeli-S+40A+ESC+Single) |
 | EMAX ES08MA II servo (×3) | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=EMAX+ES08MA+II+Servo) |
 | 4S LiPo 5000mAh | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) |
