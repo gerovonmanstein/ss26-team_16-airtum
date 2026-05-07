@@ -6,12 +6,12 @@ Track all purchases here. Add a row as soon as you order something.
 |---|---|---|---|---|
 | Flightory Lark plane design (STL files) | 19.19 | Konstantin | ✅ Received | https://flightory.com/product/lark/ |
 | LW-PLA 1.75mm 1kg | 34.95 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/dp/B09H2SC1CX?psc=1&smid=A3JWKAKR8XB7XF) |
-| PETG 1.75mm 1kg | 15.99 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/ANYCUBIC-Filament-Dimensional-Accuracy-Packaging/dp/B0CDR91LBS/ref=sr_1_9?crid=2CQVWS68EIIG7&dib=eyJ2IjoiMSJ9.qh7LbpcW73KARjM8kjH5ITQpg1LxyaEo8zvbBq-6KJy-cyLafOdqf7rDD_sv0VDOrEfI8cjStX0Nv5LJFuEFyghAfIRJkI5beW9I2LD7Tqo3mlu6c3yIN1CFx9TZBVfftcplNipVYgbxEAhHqdbXoOnTeMHHUaRrc2cp22YU-DaJrFwwe_tuG_BbYA4-JrRV7QMlSXkhWj5fRVb7YrdKNSGmGwZ46wQj8S0KSXRct-Hu2VlcRl9SNXfT3yhjOfMSVvjP6gwOqs7S6tP4iE1TubdpC-NLZJKARoj0vnac8kQ.9iYCCZ1VlxaTbvRpBKwAARFhj3xfYTiGmAPKT8TLE9s&dib_tag=se&keywords=petg%2Bfilament%2B1.75&qid=1777896276&sprefix=petg%2Bfilament%2Caps%2C186&sr=8-9&th=1) |
+| PETG 1.75mm 1kg | 15.99 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/ANYCUBIC-Filament-Dimensional-Accuracy-Packaging/dp/B0CDR91LBS) |
 | AtomRC F405-NAVI FC | — | — | 🔲 To order | [atomrc.com](https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405-navi?variant=40563895500933) · ~40 € · hw-list #31 |
 | Matek M10Q-5883 GPS | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Matek+M10Q+5883+GPS) |
 | T-Motor F90 2806.5 1300KV | 29.95 + 4.95 | Konstantin | ✅ Received | https://n-factory.de/T-Motor-F90-28065-Long-Range-1300KV |
 | BLHeli-S 40A ESC | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=BLHeli-S+40A+ESC+Single) |
-| EMAX ES08MA II servo (×4) | 21.69 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/Gearbox-Analogue-Shockproof-Machine-Compatible/dp/B0DK253LFD/ref=sr_1_2?dib=eyJ2IjoiMSJ9.TKXT98MEMrPHeMj84VSDkysWZchC0LB-UnPUk3dBhXB8G-dmgHpkWGrNJkFuqvf5BRKs1vdfg2pSrGw8hg0xhNWcjzQ16_ewiqcpsT2Qe5t4DDtDtj0KF4gCKRA5v7eP7BoJ83b8VIwUDsasDWk12UO1mfLmGgLupmWjGEBMdbSbiM-1UZrcBaaIQLyHr8v5vA-LnHuarxiFgkonoC-n-1xUm6tQyBXSaoBhRgUu5EuSYpcV4LdHpaLxIsTwGZAUbwksVorWSlEVt9uOPo-chjr02G8lRYtNf3_7ERs2Utw.PcX7Al2qQ9laEVxpyWIGwh_512P6j1jEpibBdI2tu9A&dib_tag=se&keywords=EMAX+ES08MA+II+Servo&qid=1778165814&sr=8-2) |
+| EMAX ES08MA II servo (×4) | 21.69 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/Gearbox-Analogue-Shockproof-Machine-Compatible/dp/B0DK253LFD/) |
 | 4S LiPo 5000mAh | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) |
 | ExpressLRS receiver | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz) |
 | SiK 915MHz telemetry radio pair | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink) |
@@ -21,13 +21,13 @@ Track all purchases here. Add a row as soon as you order something.
 | Sensirion SGP41 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sensirion+SGP41) |
 | Seeed XIAO ESP32-S3 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) |
 | Carbon tubes (assorted) | — | — | 🔲 To order | See [docs/hardware_list.md](../docs/hardware_list.md) items 3–7 |
-| 5-minute epoxy (tail boom gluing) | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=5+Minuten+Epoxidharz+Kleber) · hw-list #10 |
-| CA activator spray | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=CA+Aktivator+Spray) · hw-list #9 |
-| Thick CA glue ~20g | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=Sekundenkleber+dickfl%C3%BCssig+20g) · hw-list #8 — Lab ID 9884 not found |
-| M3 heat-set inserts (×13) | Gero | Ordered | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=M3+Gewindeeinsatz+Messing+5mm) · hw-list #11 |
-| M3 screws + nuts assorted | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=M3+Schrauben+Sortiment) · hw-list #12–13 — Lab ID 9881 not found |
-| Polyester hinges 20×30mm (×11) | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=Polyester+Scharnier+20x30+Modellbau) · hw-list #14 |
-| Servo extension cables 30cm (×3) | — | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=Servo+Verl%C3%A4ngerungskabel+30cm) · hw-list #17 |
+| 5-minute epoxy (tail boom gluing) | 12,19€ | Gero | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B001BS2INM) · hw-list #10 |
+| CA activator spray | 7,90€ | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=CA+Aktivator+Spray) · hw-list #9 |
+| Thick CA glue ~20g | 5,90€ | Gero | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B0C6R9G4ZW) · hw-list #8 — Lab ID 9884 not found |
+| M3 heat-set inserts (×13) | 4,99€ | Gero | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B0CYH466PM) · hw-list #11 |
+| M3 screws + nuts assorted | 8,99€ | Gero | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B0DPWZ53X4) · hw-list #12–13 — Lab ID 9881 not found |
+| Polyester hinges 20×30mm (×11) | 10,26€ | Gero | Ordered | [amazon.de](https://www.amazon.de/dp/B00MJU1UKI) · hw-list #14 |
+| Servo extension cables 30cm (×3) | 9,99€ | Gero | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B082Y4QK9J) · hw-list #17 |
 | **Steel wire ~1m** | — | Konstantin | ✅ Received (Lab) | Lab ID 9863 — taken from CPS lab |
 | **Resistor kit (4.7kΩ)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9987 (new ID) — taken from CPS lab |
 | **Jumper wires (×14)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9909 — taken from CPS lab |
