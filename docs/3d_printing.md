@@ -1,0 +1,50 @@
+# 3D Printing Parts List for LARK
+
+## Fuselage Parts
+
+| PART                   | MATERIAL | STATUS  |
+|------------------------|----------|---------|
+| FUS 1                  | LW-PLA   | Printed wrong     |
+| FUS 2                  | LW-PLA   | Printed     |
+| FUS 3                  | LW-PLA   | TBA     |
+| FUS 4                  | LW-PLA   | TBA     |
+| FUS 5                  | LW-PLA   | TBA     |
+| HATCH SIDE 1           | LW-PLA   | TBA     |
+| HATCH SIDE 2           | LW-PLA   | TBA     |
+| HATCH FRONT 1          | LW-PLA   | TBA     |
+| HATCH FRONT 2          | LW-PLA   | TBA     |
+| NOSE                   | LW-PLA   | TBA     |
+| NOSE TOP 2 ANTENNAS    | LW-PLA   | TBA     |
+| NOSE TOP 1 ANTENNA     | LW-PLA   | TBA     |
+| NOSE CLEAN             | LW-PLA   | TBA     |
+| FRONT REINFORCEMENT    | PETG     | Printed     |
+| BATTERY PAD            | PETG     | Printed     |
+| BOOM MOUNT             | PETG     | Printed     |
+| MOTOR MOUNT            | PETG     | Printed     |
+| LOCK 1                 | PETG     | TBA     |
+| LOCK 2                 | PETG     | TBA     |
+| FUS ROOT L/R           | PETG     | TBA     |
+
+## Wings Parts
+
+| PART                   | MATERIAL | STATUS  |
+|------------------------|----------|---------|
+| WING 1 L/R             | LW-PLA   | TBA     |
+| WING 2 L/R             | LW-PLA   | TBA     |
+| WING 3 L/R             | LW-PLA   | TBA     |
+| WINGLET L/R            | LW-PLA   | TBA     |
+| AIL L/R                | LW-PLA   | TBA     |
+| SERVO COVER (x2)       | PETG     | TBA     |
+| WING ROOT L/R          | PETG     | TBA     |
+
+## Tail Parts
+
+| PART                           | MATERIAL | STATUS  |
+|--------------------------------|----------|---------|
+| TAIL 0                         | PETG     | TBA     |
+| TAIL 1                         | LW-PLA   | TBA     |
+| TAIL 2                         | LW-PLA   | TBA     |
+| ELEVATOR L/R                   | LW-PLA   | TBA     |
+| HORIZONTAL STABILIZER L/R      | LW-PLA   | TBA     |
+| HORIZONTAL STABILIZER TIP (x2) | LW-PLA   | TBA     |
+| VERTICAL STABILIZER TIP        | LW-PLA   | TBA     |
