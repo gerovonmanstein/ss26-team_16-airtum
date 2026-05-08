@@ -4,7 +4,7 @@
 
 | PART                   | MATERIAL | STATUS  |
 |------------------------|----------|---------|
-| FUS 1                  | LW-PLA   | Printed wrong     |
+| FUS 1                  | LW-PLA   | Printed     |
 | FUS 2                  | LW-PLA   | Printed     |
 | FUS 3                  | LW-PLA   | TBA     |
 | FUS 4                  | LW-PLA   | TBA     |
