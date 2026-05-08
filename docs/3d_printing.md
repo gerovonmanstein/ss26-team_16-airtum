@@ -21,8 +21,8 @@
 | BATTERY PAD            | PETG     | Printed     |
 | BOOM MOUNT             | PETG     | Printed     |
 | MOTOR MOUNT            | PETG     | Printed     |
-| LOCK 1                 | PETG     | TBA     |
-| LOCK 2                 | PETG     | TBA     |
+| LOCK 1                 | PETG     | Printed     |
+| LOCK 2                 | PETG     | Printed     |
 | FUS ROOT L/R           | PETG     | TBA     |
 
 ## Wings Parts
