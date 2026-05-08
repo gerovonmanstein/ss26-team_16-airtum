@@ -11,7 +11,7 @@
 | FUS 5                  | LW-PLA   | TBA     |
 | HATCH SIDE 1           | LW-PLA   | TBA     |
 | HATCH SIDE 2           | LW-PLA   | TBA     |
-| HATCH FRONT 1          | LW-PLA   | TBA     |
+| HATCH FRONT 1          | LW-PLA   | Printed     |
 | HATCH FRONT 2          | LW-PLA   | TBA     |
 | NOSE                   | LW-PLA   | TBA     |
 | NOSE TOP 2 ANTENNAS    | LW-PLA   | TBA     |
@@ -34,8 +34,8 @@
 | WING 3 L/R             | LW-PLA   | TBA     |
 | WINGLET L/R            | LW-PLA   | TBA     |
 | AIL L/R                | LW-PLA   | TBA     |
-| SERVO COVER (x2)       | PETG     | TBA     |
-| WING ROOT L/R          | PETG     | TBA     |
+| SERVO COVER (x2)       | PETG     | Printed     |
+| WING ROOT L/R          | PETG     | Printed     |
 
 ## Tail Parts
 
