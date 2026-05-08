@@ -41,7 +41,7 @@
 
 | PART                           | MATERIAL | STATUS  |
 |--------------------------------|----------|---------|
-| TAIL 0                         | PETG     | TBA     |
+| TAIL 0                         | PETG     | Printed     |
 | TAIL 1                         | LW-PLA   | TBA     |
 | TAIL 2                         | LW-PLA   | TBA     |
 | ELEVATOR L/R                   | LW-PLA   | TBA     |
