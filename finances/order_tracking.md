@@ -21,13 +21,13 @@ Track all purchases here. Add a row as soon as you order something.
 | Sensirion SGP41 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sensirion+SGP41) |
 | Seeed XIAO ESP32-S3 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) |
 | Carbon tubes (assorted) | — | — | 🔲 To order | See [docs/hardware_list.md](../docs/hardware_list.md) items 3–7 |
-| 5-minute epoxy (tail boom gluing) | 12,19€ | Gero | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B001BS2INM) · hw-list #10 |
+| 5-minute epoxy (tail boom gluing) | 12,19€ | Gero | Arrived | [amazon.de](https://www.amazon.de/-/en/dp/B001BS2INM) · hw-list #10 |
 | CA activator spray | 7,90€ | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=CA+Aktivator+Spray) · hw-list #9 |
-| Thick CA glue ~20g | 5,90€ | Gero | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B0C6R9G4ZW) · hw-list #8 — Lab ID 9884 not found |
+| Thick CA glue ~20g | 5,90€ | Gero | Arrived | [amazon.de](https://www.amazon.de/-/en/dp/B0C6R9G4ZW) · hw-list #8 — Lab ID 9884 not found |
 | M3 heat-set inserts (×13) | 4,99€ | Gero | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B0CYH466PM) · hw-list #11 |
-| M3 screws + nuts assorted | 8,99€ | Gero | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B0DPWZ53X4) · hw-list #12–13 — Lab ID 9881 not found |
+| M3 screws + nuts assorted | 8,99€ | Gero | Arrived | [amazon.de](https://www.amazon.de/-/en/dp/B0DPWZ53X4) · hw-list #12–13 — Lab ID 9881 not found |
 | Polyester hinges 20×30mm (×11) | 10,26€ | Gero | Ordered | [amazon.de](https://www.amazon.de/dp/B00MJU1UKI) · hw-list #14 |
-| Servo extension cables 30cm (×3) | 9,99€ | Gero | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B082Y4QK9J) · hw-list #17 |
+| Servo extension cables 30cm (×3) | 9,99€ | Gero | Arrived | [amazon.de](https://www.amazon.de/-/en/dp/B082Y4QK9J) · hw-list #17 |
 | **Steel wire ~1m** | — | Konstantin | ✅ Received (Lab) | Lab ID 9863 — taken from CPS lab |
 | **Resistor kit (4.7kΩ)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9987 (new ID) — taken from CPS lab |
 | **Jumper wires (×14)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9909 — taken from CPS lab |
