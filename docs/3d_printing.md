@@ -6,7 +6,7 @@
 |------------------------|----------|---------|
 | FUS 1                  | LW-PLA   | Printed     |
 | FUS 2                  | LW-PLA   | Printed     |
-| FUS 3                  | LW-PLA   | TBA     |
+| FUS 3                  | LW-PLA   | Printed     |
 | FUS 4                  | LW-PLA   | TBA     |
 | FUS 5                  | LW-PLA   | TBA     |
 | HATCH SIDE 1           | LW-PLA   | TBA     |
