@@ -29,7 +29,7 @@
 
 | PART                   | MATERIAL | STATUS  |
 |------------------------|----------|---------|
-| WING 1 L/R             | LW-PLA   | TBA     |
+| WING 1 L/R             | LW-PLA   | Printed L     |
 | WING 2 L/R             | LW-PLA   | TBA     |
 | WING 3 L/R             | LW-PLA   | TBA     |
 | WINGLET L/R            | LW-PLA   | TBA     |
