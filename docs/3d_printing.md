@@ -7,7 +7,7 @@
 | FUS 1                  | LW-PLA   | Printed     |
 | FUS 2                  | LW-PLA   | Printed     |
 | FUS 3                  | LW-PLA   | Printed     |
-| FUS 4                  | LW-PLA   | TBA     |
+| FUS 4                  | LW-PLA   | Printed     |
 | FUS 5                  | LW-PLA   | TBA     |
 | HATCH SIDE 1           | LW-PLA   | TBA     |
 | HATCH SIDE 2           | LW-PLA   | TBA     |
@@ -29,7 +29,7 @@
 
 | PART                   | MATERIAL | STATUS  |
 |------------------------|----------|---------|
-| WING 1 L/R             | LW-PLA   | Printed L     |
+| WING 1 L/R             | LW-PLA   | Printed     |
 | WING 2 L/R             | LW-PLA   | TBA     |
 | WING 3 L/R             | LW-PLA   | TBA     |
 | WINGLET L/R            | LW-PLA   | TBA     |
