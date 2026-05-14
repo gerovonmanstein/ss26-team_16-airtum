@@ -5,8 +5,8 @@ Track all purchases here. Add a row as soon as you order something.
 | Product | Cost (€) | Buyer | Status | Link / Notes |
 |---|---|---|---|---|
 | Flightory Lark plane design (STL files) | 19.19 | Konstantin | ✅ Received | https://flightory.com/product/lark/ |
-| LW-PLA 1.75mm 1kg | 34.95 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/dp/B09H2SC1CX?psc=1&smid=A3JWKAKR8XB7XF) |
 | PETG 1.75mm 1kg | 15.99 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/ANYCUBIC-Filament-Dimensional-Accuracy-Packaging/dp/B0CDR91LBS) |
+| LW-PLA 1.75mm 1kg | 2 x 34.95 = 69,90€ | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/dp/B09H2SC1CX?psc=1&smid=A3JWKAKR8XB7XF) |
 | AtomRC F405-NAVI FC | — | — | 🔲 To order | [atomrc.com](https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405-navi?variant=40563895500933) · ~40 € · hw-list #31 |
 | Matek M10Q-5883 GPS | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Matek+M10Q+5883+GPS) |
 | T-Motor F90 2806.5 1300KV | 29.95 + 4.95 | Konstantin | ✅ Received | https://n-factory.de/T-Motor-F90-28065-Long-Range-1300KV |
@@ -28,6 +28,7 @@ Track all purchases here. Add a row as soon as you order something.
 | M3 screws + nuts assorted | 8,99€ | Gero | Arrived | [amazon.de](https://www.amazon.de/-/en/dp/B0DPWZ53X4) · hw-list #12–13 — Lab ID 9881 not found |
 | Polyester hinges 20×30mm (×11) | 10,26€ | Gero | Ordered | [amazon.de](https://www.amazon.de/dp/B00MJU1UKI) · hw-list #14 |
 | Servo extension cables 30cm (×3) | 9,99€ | Gero | Arrived | [amazon.de](https://www.amazon.de/-/en/dp/B082Y4QK9J) · hw-list #17 |
+| Sandpaper set | 4,99€ | Konstantin | Ordered | [amazon.de](https://www.amazon.de/-/en/gp/product/B0DJSNKDFD) |
 | **Steel wire ~1m** | — | Konstantin | ✅ Received (Lab) | Lab ID 9863 — taken from CPS lab |
 | **Resistor kit (4.7kΩ)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9987 (new ID) — taken from CPS lab |
 | **Jumper wires (×14)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9909 — taken from CPS lab |
