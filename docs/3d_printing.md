@@ -32,7 +32,7 @@
 | WING 1 L/R             | LW-PLA   | Printed     |
 | WING 2 L/R             | LW-PLA   | Printed     |
 | WING 3 L/R             | LW-PLA   | Printed     |
-| WINGLET L/R            | LW-PLA   | TBA     |
+| WINGLET L/R            | LW-PLA   | Printed     |
 | AIL L/R                | LW-PLA   | TBA     |
 | SERVO COVER (x2)       | PETG     | Printed     |
 | WING ROOT L/R          | PETG     | Printed     |
