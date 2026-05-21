@@ -33,7 +33,7 @@
 | WING 2 L/R             | LW-PLA   | Printed     |
 | WING 3 L/R             | LW-PLA   | Printed     |
 | WINGLET L/R            | LW-PLA   | Printed     |
-| AIL L/R                | LW-PLA   | TBA     |
+| AIL L/R                | LW-PLA   | Printed     |
 | SERVO COVER (x2)       | PETG     | Printed     |
 | WING ROOT L/R          | PETG     | Printed     |
 
@@ -42,8 +42,8 @@
 | PART                           | MATERIAL | STATUS  |
 |--------------------------------|----------|---------|
 | TAIL 0                         | PETG     | Printed     |
-| TAIL 1                         | LW-PLA   | TBA     |
-| TAIL 2                         | LW-PLA   | TBA     |
+| TAIL 1                         | LW-PLA   | Printed     |
+| TAIL 2                         | LW-PLA   | Printed     |
 | ELEVATOR L/R                   | LW-PLA   | TBA     |
 | HORIZONTAL STABILIZER L/R      | LW-PLA   | TBA     |
 | HORIZONTAL STABILIZER TIP (x2) | LW-PLA   | TBA     |
