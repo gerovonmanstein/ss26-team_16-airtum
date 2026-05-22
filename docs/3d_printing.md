@@ -44,7 +44,7 @@
 | TAIL 0                         | PETG     | Printed     |
 | TAIL 1                         | LW-PLA   | Printed     |
 | TAIL 2                         | LW-PLA   | Printed     |
-| ELEVATOR L/R                   | LW-PLA   | TBA     |
+| ELEVATOR L/R                   | LW-PLA   | Printed     |
 | HORIZONTAL STABILIZER L/R      | LW-PLA   | Printed|
 | HORIZONTAL STABILIZER TIP (x2) | LW-PLA   | TBA     |
-| VERTICAL STABILIZER TIP        | LW-PLA   | TBA     |
+| VERTICAL STABILIZER TIP        | LW-PLA   | Printed     |
