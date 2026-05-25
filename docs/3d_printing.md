@@ -46,5 +46,5 @@
 | TAIL 2                         | LW-PLA   | Printed     |
 | ELEVATOR L/R                   | LW-PLA   | Printed     |
 | HORIZONTAL STABILIZER L/R      | LW-PLA   | Printed|
-| HORIZONTAL STABILIZER TIP (x2) | LW-PLA   | TBA     |
+| HORIZONTAL STABILIZER TIP (x2) | LW-PLA   | Printed     |
 | VERTICAL STABILIZER TIP        | LW-PLA   | Printed     |
