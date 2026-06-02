@@ -36,6 +36,9 @@ Track all purchases here. Add a row as soon as you order something.
 | **Male header pin strip (×1)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9963 — taken from CPS lab |
 | **Female header connector (×1)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9961 — taken from CPS lab |
 | **Heat shrink tubing (×3)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9890 — taken from CPS lab |
+| Air Sensor | 61,75€ | Nicolas | ✅ Received | https://botland.de/luftreinheitssensoren/15062-staub-luftreinheitssensor-pm10-pm25-pm4-pm10-sps30-uart-i2c-sparkfun-sen-15103-5904422366094.html#extra-gpsr |
+| Gravity | 65,29€ | Ilinca | ✅ Received | https://openelab.de/products/gravity-geigerzahler-modul-ionisierende-strahlungsdetektor?srsltid=AfmBOooWoIG1cV7X2SokuFyt8xqsu0PZSTIefiA5G4lxy6j3SrvMGZf2 | 
+| Flight Controller | 50$ | Nicolas | ✅ Received | https://shopify.com/37730517125/account/orders/dc1bbdf974e5a0e9c503d354c603361d?buyer_token_attempted=1&locale=en-DE |
 
 ---
 
