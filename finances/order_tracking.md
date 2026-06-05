@@ -10,7 +10,7 @@ Track all purchases here. Add a row as soon as you order something.
 | AtomRC F405-NAVI FC | — | — | 🔲 To order | [atomrc.com](https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405-navi?variant=40563895500933) · ~40 € · hw-list #31 |
 | Matek M10Q-5883 GPS | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Matek+M10Q+5883+GPS) |
 | T-Motor F90 2806.5 1300KV | 29.95 + 4.95 | Konstantin | ✅ Received | https://n-factory.de/T-Motor-F90-28065-Long-Range-1300KV |
-| BLHeli-S 40A ESC | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=BLHeli-S+40A+ESC+Single) |
+| BLHeli-S 40A ESC | 14.25 | Konstantin | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B0DB8HXK7S?psc=1&smid=A28EUSYNSD1OHK) |
 | EMAX ES08MA II servo (×4) | 21.69 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/Gearbox-Analogue-Shockproof-Machine-Compatible/dp/B0DK253LFD/) |
 | 4S LiPo 5000mAh | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) |
 | ExpressLRS receiver | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz) |
@@ -20,7 +20,7 @@ Track all purchases here. Add a row as soon as you order something.
 | Bosch BME688 breakout | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=BME688+Breakout) |
 | Sensirion SGP41 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sensirion+SGP41) |
 | Seeed XIAO ESP32-S3 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) |
-| Carbon tubes (assorted) | — | — | 🔲 To order | See [docs/hardware_list.md](../docs/hardware_list.md) items 3–7 |
+| Carbon tubes (assorted) | Konstantin | TBA | 🔲 To order | See [docs/hardware_list.md](../docs/hardware_list.md) items 3–7 |
 | 5-minute epoxy (tail boom gluing) | 12,19€ | Gero | Arrived | [amazon.de](https://www.amazon.de/-/en/dp/B001BS2INM) · hw-list #10 |
 | CA activator spray | 7,90€ | Gero | Ordered | [amazon.de](https://www.amazon.de/s?k=CA+Aktivator+Spray) · hw-list #9 |
 | Thick CA glue ~20g | 5,90€ | Gero | Arrived | [amazon.de](https://www.amazon.de/-/en/dp/B0C6R9G4ZW) · hw-list #8 — Lab ID 9884 not found |
@@ -39,6 +39,8 @@ Track all purchases here. Add a row as soon as you order something.
 | Air Sensor | 61,75€ | Nicolas | ✅ Received | https://botland.de/luftreinheitssensoren/15062-staub-luftreinheitssensor-pm10-pm25-pm4-pm10-sps30-uart-i2c-sparkfun-sen-15103-5904422366094.html#extra-gpsr |
 | Gravity | 65,29€ | Ilinca | ✅ Received | https://openelab.de/products/gravity-geigerzahler-modul-ionisierende-strahlungsdetektor?srsltid=AfmBOooWoIG1cV7X2SokuFyt8xqsu0PZSTIefiA5G4lxy6j3SrvMGZf2 | 
 | Flight Controller | 50$ | Nicolas | ✅ Received | https://shopify.com/37730517125/account/orders/dc1bbdf974e5a0e9c503d354c603361d?buyer_token_attempted=1&locale=en-DE |
+| Magnets | 2.99 | Konstantin | Ordered | https://www.amazon.de/-/en/dp/B0CQ4H2MQ2?psc=1&smid=AQA9FD3JPUO97 |
+| Propeller | - | Konstantin | To Order | TBD |
 
 ---
 
