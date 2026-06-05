@@ -1,124 +1,123 @@
 Goal: Connect & control sensors (SPS30, Geiger counter, BME680) and establish telemetry communication between drone and ground
 
 Flight Controller: 
-	ATOMRC F405 NAVI (runs ArduPilot, real-time stabilization, PWM outputs)
+	- ATOMRC F405 NAVI (runs ArduPilot, real-time stabilization, PWM outputs)
 
 On-board Computer Options: 
-	Orange Pi Zero 3
-	Radxa Zero 3W
-	Banana Pi M4 Zero
-	PocketBeagle 2
-	ESP32-S3/C6
-	Odroid N2+
+	- Orange Pi Zero 3
+	- Radxa Zero 3W
+	- Banana Pi M4 Zero
+	- PocketBeagle 2
+	- ESP32-S3/C6
+	- Odroid N2+
 
 Flight Parameters:
-	Flights up to 3 km diameter, altitude ≤100 m, duration 10–20 min
-	No video streaming, only telemetry & sensor data
+	- Flights up to 3 km diameter, altitude ≤100 m, duration 10–20 min
+	- No video streaming, only telemetry & sensor data
 
 Backup Manual Control:
-	Radiomaster Pocket Hall Gimbal Transmitter ELRS Remote Control Portable Lightweight Integrated LED Light Folding Antenna Mode 2 (White)
+	- Radiomaster Pocket Hall Gimbal Transmitter ELRS Remote Control Portable Lightweight Integrated LED Light Folding Antenna Mode 2 (White)
 
 ---
 
 Key Architectural Decisions:
 
 1. Flight Controller & Companion Computer Combo
-	The flight controller is essential for real-time flight stabilisation, motor/servo control, and failsafe
-	The companion computer offloads complex sensor logic and high-level autonomy
-	They work together via MAVLink over UART
+	- The flight controller is essential for real-time flight stabilisation, motor/servo control, and failsafe
+	- The companion computer offloads complex sensor logic and high-level autonomy
+	- They work together via MAVLink over UART
 
 2. Companion Computer
-	Currently (04.06.2026) STM32F405 (the microcontroller) on the FC has only 1 MB flash and cannot run Python libraries for the sensors
-	A Linux-based companion computer (e.g., Banana Pi M4 Zero) is required
+	- Currently (04.06.2026) STM32F405 (the microcontroller) on the FC has only 1 MB flash and cannot run Python libraries for the sensors
+	- A Linux-based companion computer (e.g., Banana Pi M4 Zero) is required
 
 3. Discussed Question - Can we bypass the FC and directly control everything from the companion computer?
-	No, the companion computer does not have the real-time performance or safety-critical hardware for direct motor control
-	The FC remains the actuator
+	- No, the companion computer does not have the real-time performance or safety-critical hardware for direct motor control
+	- The FC remains the actuator
 
 4. Connection Between Sensors and Companion Computer
-	All candidate Linux boards have GPIO (I2C, SPI, UART)
-	The SPS30, Geiger counter, and BME680 are typically I2C/GPIO
-	Can read them with Python libraries (smbus2, RPi.GPIO, etc.) on the companion computer
+	- All candidate Linux boards have GPIO (I2C, SPI, UART)
+	- The SPS30, Geiger counter, and BME680 are typically I2C/GPIO
+	- Can read them with Python libraries (smbus2, RPi.GPIO, etc.) on the companion computer
 
 5. Companion Computer to Flight Controller Communication
-	Via serial UART using the MAVLink protocol
-	Connect a UART on the companion computer (e.g., /dev/ttyS0) to a free UART on the FC (e.g., TELEM2, SERIAL1)
-	Use pymavlink library (TO BE DISCUSSED)
+	- Via serial UART using the MAVLink protocol
+	- Connect a UART on the companion computer (e.g., /dev/ttyS0) to a free UART on the FC (e.g., TELEM2, SERIAL1)
+	- Use pymavlink library (TO BE DISCUSSED)
 
 6. Communication Between Ground (e.g laptop) and Air, Assuming the Decided Flight Parameters Described Above
-	Primary solution: ExpressLRS (ELRS) on 2.4 GHz (TO BE DISCUSSED)
-		Why ELRS: Reliable 3–10 km range, ultra-low latency, simple hardware, independent of cellular networks, legal in Germany (unlicensed ISM band)
-			Bandwidth: ~few KB/s – enough for telemetry & sensor data
-			Encoding: MAVLink over CRSF (the ELRS native protocol). Companion computer converts MAVLink ↔ CRSF
-			Use the same ELRS system for both telemetry and manual control
-			A radiomaster Boxer ELRS (or any ELRS-capable transmitter) can bind to the same air module
-			The companion computer passes through RC channels from ELRS to the FC via MAVLink
+	- Primary solution: ExpressLRS (ELRS) on 2.4 GHz (TO BE DISCUSSED)
+		- Why ELRS: Reliable 3–10 km range, ultra-low latency, simple hardware, independent of cellular networks, legal in Germany (unlicensed ISM band)
+			- Bandwidth: ~few KB/s – enough for telemetry & sensor data
+			- Encoding: MAVLink over CRSF (the ELRS native protocol). Companion computer converts MAVLink ↔ CRSF
+			- Use the same ELRS system for both telemetry and manual control
+			- A radiomaster Boxer ELRS (or any ELRS-capable transmitter) can bind to the same air module
+			- The companion computer passes through RC channels from ELRS to the FC via MAVLink
 
 Hardware:
-	Air side: 2.4 GHz ELRS receiver (e.g., BetaFPV SuperP, HappyModel EP2) + USB-to-UART adapter → Orange Pi USB (TO BE DISCUSSED)
-	Ground side: 2.4 GHz ELRS transmitter module (e.g., BetaFPV Nano, HappyModel ES24TX Pro) → USB to ground PC
-	Power: Set ELRS to 100–250 mW for 3 km
-	Latency: 3–10 ms (adjustable)
+	- Air side: 2.4 GHz ELRS receiver (e.g., BetaFPV SuperP, HappyModel EP2) + USB-to-UART adapter → Orange Pi USB (TO BE DISCUSSED)
+	- Ground side: 2.4 GHz ELRS transmitter module (e.g., BetaFPV Nano, HappyModel ES24TX Pro) → USB to ground PC
+	- Power: Set ELRS to 100–250 mW for 3 km
+	- Latency: 3–10 ms (adjustable)
 
 8. Encoding, Emission, and Receiving of Signals (Radio)
-	Encoding: On the companion computer, read sensors, pack data into MAVLink messages. Then convert MAVLink to CRSF (using pymavlink + a small conversion routine)
-	Emission: ELRS receiver module on the drone transmits CRSF frames over 2.4 GHz
-	Reception: Ground ELRS module receives CRSF → USB to ground PC → ground station software (Mission Planner or QGroundControl) decodes MAVLink
+	- Encoding: On the companion computer, read sensors, pack data into MAVLink messages. Then convert MAVLink to CRSF (using pymavlink + a small conversion routine)
+	- Emission: ELRS receiver module on the drone transmits CRSF frames over 2.4 GHz
+	- Reception: Ground ELRS module receives CRSF → USB to ground PC → ground station software (Mission Planner or QGroundControl) decodes MAVLink
 	
-	Libraries:
-		pymavlink (Python) for MAVLink handling serial for UART communication
-		No additional encoding libraries – CRSF conversion can be done with simple byte packing (spec available online)
+	- Libraries:
+		- pymavlink (Python) for MAVLink handling serial for UART communication
+		- No additional encoding libraries – CRSF conversion can be done with simple byte packing (spec available online)
 
 9. Ground Control Software to Use?
-	Mission Planner (Windows) – most feature-rich for ArduPilot
-	QGroundControl (cross-platform) – modern UI, supports UDP telemetry
-	Both can connect to the ELRS ground module's COM port or a UDP bridge
+	- Mission Planner (Windows) – most feature-rich for ArduPilot
+	- QGroundControl (cross-platform) – modern UI, supports UDP telemetry
+	- Both can connect to the ELRS ground module's COM port or a UDP bridge
 
 AI Recommended Hardware (Component Recommendation Reason):
-	Companion computer	
-		Banana Pi M4 Zero (or Orange Pi Zero 3) or some other alternative	Linux, GPIO, USB, good community support
-	ELRS air module	BetaFPV SuperP 2.4 GHz	Lightweight, USB-C, easy UART connection
-	ELRS ground module	BetaFPV Nano TX 2.4 GHz	USB plug-and-play to PC
-	RC transmitter (optional backup)	Radiomaster Boxer ELRS (or Zorro ELRS)	Native ELRS, binds to same air module
-	Antennas	2.4 GHz dipole or T-antenna (included with modules)	Sufficient for 3 km
+	- Companion computer: Banana Pi M4 Zero (or Orange Pi Zero 3) or some other alternative – Linux, GPIO, USB, good community support
+	- ELRS air module: BetaFPV SuperP 2.4 GHz – Lightweight, USB-C, easy UART connection
+	- ELRS ground module: BetaFPV Nano TX 2.4 GHz – USB plug-and-play to PC
+	- RC transmitter (optional backup): Radiomaster Boxer ELRS (or Zorro ELRS) – Native ELRS, binds to same air module
+	- Antennas: 2.4 GHz dipole or T-antenna (included with modules) – Sufficient for 3 km
 
 ---
 
 System Architecture & Communication Stack
 
 Flight Controller + Companion Computer Rationale
-	Flight Controller: Real-time actuator control (motors, servos); STM32F405 has only ~1 MB Flash and limited RAM (~64-96 KB). Cannot execute Python or complex sensor drivers. Requires deterministic timing for flight stabilization loops
-	Companion Computer: Sensor processing, telemetry encoding, MAVLink-to-CRSF conversion; Linux-based board with GPIO access (I2C/SPI/UART), sufficient memory for Python libraries (smbus2, RPi.GPIO), and USB connectivity to ground station
+	- Flight Controller: Real-time actuator control (motors, servos); STM32F405 has only ~1 MB Flash and limited RAM (~64-96 KB). Cannot execute Python or complex sensor drivers. Requires deterministic timing for flight stabilization loops
+	- Companion Computer: Sensor processing, telemetry encoding, MAVLink-to-CRSF conversion; Linux-based board with GPIO access (I2C/SPI/UART), sufficient memory for Python libraries (smbus2, RPi.GPIO), and USB connectivity to ground station
 
---- 
+---
 
 Protocol Implementation Details
 
 MAVLink Between FC and CC
-	Connection: Serial UART via jumper wires (TX → RX, RX → TX, GND → GND) using USB-to-TTL adapter or direct GPIO pins; FC has dedicated UART headers: TELEM1/2, SERIAL1
-	Baud Rate: Typically 57600 or 921600 bps (configurable in ArduPilot SERIAL1/TELEM2 settings)
-	Message Types:
-		SystemStatus, VehicleControlTarget, Telemetry for flight data
-		Custom messages via MAVLink extension if sensor-specific telemetry required
+	- Connection: Serial UART via jumper wires (TX → RX, RX → TX, GND → GND) using USB-to-TTL adapter or direct GPIO pins; FC has dedicated UART headers: TELEM1/2, SERIAL1
+	- Baud Rate: Typically 57600 or 921600 bps (configurable in ArduPilot SERIAL1/TELEM2 settings)
+	- Message Types:
+		- SystemStatus, VehicleControlTarget, Telemetry for flight data
+		- Custom messages via MAVLink extension if sensor-specific telemetry required
 
 ELRS CRSF Protocol (Air-to-Ground)
-	Frequency Band: 2.4 GHz ISM band (unlicensed, legal in Germany/EU)
-	Bandwidth: ~10–50 KB/s sufficient for text-based telemetry (no video)
-	Latency: 3–10 ms adjustable (configurable on ELRS modules)
-	Encoding Scheme:
-		MAVLink packets converted to CRSF frames via byte-level packing
-		Requires pymavlink + custom conversion routine (CRSF spec available at https://github.com/ELRS-Beta/CRSF-specification)
+	- Frequency Band: 2.4 GHz ISM band (unlicensed, legal in Germany/EU)
+	- Bandwidth: ~10–50 KB/s sufficient for text-based telemetry (no video)
+	- Latency: 3–10 ms adjustable (configurable on ELRS modules)
+	- Encoding Scheme:
+		- MAVLink packets converted to CRSF frames via byte-level packing
+		- Requires pymavlink + custom conversion routine (CRSF spec available at https://github.com/ELRS-Beta/CRSF-specification)
 
 Signal Encoding & Transmission Process
-	1. Data Collection (CC): Python reads sensors via GPIO/I2C using smbus2 or RPi.GPIO libraries
-	2. Packet Construction: Data packed into MAVLink message (telemetry package)
-	3. Protocol Conversion:
-		Use pymavlink to serialize MAVLink messages
-		Custom byte packing converts MAVLink struct → CRSF frame format
-	4. Transmission: ELRS air module transmits over 2.4 GHz with configurable power/antenna gain
-	5. Reception (Ground):
-		Nano TX receives CRSF frames via USB
-		pymavlink library on ground PC decodes MAVLink messages
+	- 1. Data Collection (CC): Python reads sensors via GPIO/I2C using smbus2 or RPi.GPIO libraries
+	- 2. Packet Construction: Data packed into MAVLink message (telemetry package)
+	- 3. Protocol Conversion:
+		- Use pymavlink to serialize MAVLink messages
+		- Custom byte packing converts MAVLink struct → CRSF frame format
+	- 4. Transmission: ELRS air module transmits over 2.4 GHz with configurable power/antenna gain
+	- 5. Reception (Ground):
+		- Nano TX receives CRSF frames via USB
+		- pymavlink library on ground PC decodes MAVLink messages
 
 ---
 
@@ -127,144 +126,144 @@ Radio Link Implementation
 Hardware Configuration
 
 Air Module (Drone Side)
-	Recommended: BetaFPV SuperP or HappyModel EP2
-	Power Level: Set to 100–250 mW for 3 km range in open environment
-	Antenna: Dipole or T-antenna included; orientation critical for line-of-sight (LoS)
-	Connection: USB-C to Banana Pi M4 Zero / Orange Pi Zero 3
+	- Recommended: BetaFPV SuperP or HappyModel EP2
+	- Power Level: Set to 100–250 mW for 3 km range in open environment
+	- Antenna: Dipole or T-antenna included; orientation critical for line-of-sight (LoS)
+	- Connection: USB-C to Banana Pi M4 Zero / Orange Pi Zero 3
 
 Ground Module (Station Side)
-	Recommended: BetaFPV Nano TX or HappyModel ES24TX Pro
-	Power Source: USB power from ground latop
-	Software Interface: COM port accessible via serial cable/USB-to-UART bridge
+	- Recommended: BetaFPV Nano TX or HappyModel ES24TX Pro
+	- Power Source: USB power from ground laptop
+	- Software Interface: COM port accessible via serial cable/USB-to-UART bridge
 
 Binding & Configuration Procedure
-	Bind Radiomaster Boxer transmitter to ELRS air module using transmitter's "bind" button
-	Configure power level: Menu → Power → Set to ~150 mW (balance between range and interference)
-	Verify link via Mission Planner/QGroundControl telemetry panel showing sensor data
+	- Bind Radiomaster Boxer transmitter to ELRS air module using transmitter's "bind" button
+	- Configure power level: Menu → Power → Set to ~150 mW (balance between range and interference)
+	- Verify link via Mission Planner/QGroundControl telemetry panel showing sensor data
 
 ---
 
 Manual Control & Backup Systems
 
 Why Dedicated Radio is Required
-	Real-time constraints: Flight controllers require <20 ms response time for motor control; Internet/P2P protocols lack the latency guarantees and reliability of dedicated RF links
-	Fail-safe requirements: Cellular networks (4G/5G) or Wi-Fi are not guaranteed during flight; radio link provides independent communication channel
+	- Real-time constraints: Flight controllers require <20 ms response time for motor control; Internet/P2P protocols lack the latency guarantees and reliability of dedicated RF links
+	- Fail-safe requirements: Cellular networks (4G/5G) or Wi-Fi are not guaranteed during flight; radio link provides independent communication channel
 
 Radiomaster Pocket Hall Gimbal Transmitter Integration
-	Protocol Support: Native ELRS support allows direct binding to air module
-	Channel Mapping:
-		Channel 1 → Throttle (motor control)
-		Channel 2 → Aileron/Directional
-		Channel 3 → Elevator/Pitch
-		Channel 4 → Rudder/Yaw
-	Hand-off Mechanism: If autonomous system fails, manual pilot can take over via ELRS transmitter bound to same air module
+	- Protocol Support: Native ELRS support allows direct binding to air module
+	- Channel Mapping:
+		- Channel 1 → Throttle (motor control)
+		- Channel 2 → Aileron/Directional
+		- Channel 3 → Elevator/Pitch
+		- Channel 4 → Rudder/Yaw
+	- Hand-off Mechanism: If autonomous system fails, manual pilot can take over via ELRS transmitter bound to same air module
 
 Safety Considerations
-	Diversity Reception: Air module and ground module should be physically separated (>20 m) if possible
-	Frequency Planning: Ensure no co-channel interference with other ELRS users in vicinity (check local frequency bands)
-	Power Management: Maintain sufficient battery margin on drone for radio transmission during emergencies
+	- Diversity Reception: Air module and ground module should be physically separated (>20 m) if possible
+	- Frequency Planning: Ensure no co-channel interference with other ELRS users in vicinity (check local frequency bands)
+	- Power Management: Maintain sufficient battery margin on drone for radio transmission during emergencies
 
 ---
 
 Ground Control Software
 
 Mission Planner (Windows Recommended)
-	Connect to FC via USB/Serial → Configure COM port settings
-	Add ELRS Radio link:
-		Frequency: 2400 MHz
-		Power: Auto or manual (150 mW recommended)
-		Receive Mode: UART to Ground Station
-	Sensor Configuration:
-		Disable video streaming ("no video required")
-		Enable telemetry packages for sensors
+	- Connect to FC via USB/Serial → Configure COM port settings
+	- Add ELRS Radio link:
+		- Frequency: 2400 MHz
+		- Power: Auto or manual (150 mW recommended)
+		- Receive Mode: UART to Ground Station
+	- Sensor Configuration:
+		- Disable video streaming ("no video required")
+		- Enable telemetry packages for sensors
 
 QGroundControl (Cross-platform)
-	Flight Mode → Configure Radio Links → Add ELRS connection
-	Telemetry Display:
-		Show sensor data streams in real-time panel
-		Set update rate to ~1–10 Hz (sufficient for environmental monitoring)
+	- Flight Mode → Configure Radio Links → Add ELRS connection
+	- Telemetry Display:
+		- Show sensor data streams in real-time panel
+		- Set update rate to ~1–10 Hz (sufficient for environmental monitoring)
 
 MAVLink Bridge Alternative
-	If Mission Planner/QGC don't support direct ELRS, use UDP bridge software on ground PC
-	Ground station → UDP socket → pymavlink decoder → Display console output
+	- If Mission Planner/QGC don't support direct ELRS, use UDP bridge software on ground PC
+	- Ground station → UDP socket → pymavlink decoder → Display console output
 
 ---
 
 Hardware Procurement Specifications
 
-Component: Companion Computer
-	Recommended Model: Banana Pi M4 Zero
-	Part Number/Notes: BM4Z-2018
-	Quantity: 1x
-	Rationale: ARM Cortex-A72, 1 GB RAM sufficient for sensors + OS
+Companion Computer
+	- Recommended Model: Banana Pi M4 Zero
+	- Part Number/Notes: BM4Z-2018
+	- Quantity: 1x
+	- Rationale: ARM Cortex-A72, 1 GB RAM sufficient for sensors + OS
 
-Component: Flight Controller
-	Recommended Model: ATOMRC F405 NAVI
-	Part Number/Notes: ATOMRC-F405-Navi
-	Quantity: 1x
-	Rationale: ArduPilot optimized, proven stability
+Flight Controller
+	- Recommended Model: ATOMRC F405 NAVI
+	- Part Number/Notes: ATOMRC-F405-Navi
+	- Quantity: 1x
+	- Rationale: ArduPilot optimized, proven stability
 
-Component: ELRS Air Module
-	Recommended Model: BetaFPV SuperP
-	Part Number/Notes: BETA-SuperP
-	Quantity: 1x
-	Rationale: USB-C power, built-in antenna, 2.4 GHz
+ELRS Air Module
+	- Recommended Model: BetaFPV SuperP
+	- Part Number/Notes: BETA-SuperP
+	- Quantity: 1x
+	- Rationale: USB-C power, built-in antenna, 2.4 GHz
 
-Component: ELRS Ground Module
-	Recommended Model: BetaFPV Nano TX
-	Part Number/Notes: BETA-NanoTX
-	Quantity: 1x
-	Rationale: Plug-and-play USB connection to PC
+ELRS Ground Module
+	- Recommended Model: BetaFPV Nano TX
+	- Part Number/Notes: BETA-NanoTX
+	- Quantity: 1x
+	- Rationale: Plug-and-play USB connection to PC
 
-Component: RC Transmitter
-	Recommended Model: Radiomaster Pocket Hall Gimbal ELRS
-	Part Number/Notes: RMT-Pocket-Hall-ELRS
-	Quantity: 1x
-	Rationale: Manual backup control, lightweight
+RC Transmitter
+	- Recommended Model: Radiomaster Pocket Hall Gimbal ELRS
+	- Part Number/Notes: RMT-Pocket-Hall-ELRS
+	- Quantity: 1x
+	- Rationale: Manual backup control, lightweight
 
-Component: Antennas
-	Recommended Model: Dipole/T-Antenna (included)
-	Part Number/Notes: Standard
-	Quantity: Included
-	Rationale: Line-of-sight for 3 km range
-
+Antennas
+	- Recommended Model: Dipole/T-Antenna (included)
+	- Part Number/Notes: Standard
+	- Quantity: Included
+	- Rationale: Line-of-sight for 3 km range
 
 _(ALL RECOMMENDED HARDWARE SHOULD BE DOUBLE CHECKED!)_
---- 
 
-Flight requirements
+---
+
+Flight Requirements
 
 Operational Envelope
-	Flight radius: ≤3 km diameter (~1.5 km from launch point)
-	Maximum altitude: ≤100 m Above ground
-	Mission duration: 10–20 minutes per flight
-	Payload capacity: Sensor's data & remote controller commands
+	- Flight radius: ≤3 km diameter (~1.5 km from launch point)
+	- Maximum altitude: ≤100 m Above ground
+	- Mission duration: 10–20 minutes per flight
+	- Payload capacity: Sensor's data & remote controller commands
 
 Primary Objectives
-	Real-time environmental monitoring via sensor suite
-	Automated telemetry transmission to ground station
-	Manual backup control capability for autonomous recovery
+	- Real-time environmental monitoring via sensor suite
+	- Automated telemetry transmission to ground station
+	- Manual backup control capability for autonomous recovery
 
 ---
 
 Companion Computer Options Comparison
 
-Platform: Banana Pi M4 Zero
-	Advantages: ARM Cortex-A72, sufficient RAM for sensor libraries, GPIO headers
-	Constraints: Limited USB ports
-	Recommended Use Case: Primary telemetry computer
+Banana Pi M4 Zero
+	- Advantages: ARM Cortex-A72, sufficient RAM for sensor libraries, GPIO headers
+	- Constraints: Limited USB ports
+	- Recommended Use Case: Primary telemetry computer
 
-Platform: Orange Pi Zero 3
-	Advantages: Dual-core Cortex-A53, cost-effective
-	Constraints: USB-C power requirements only
-	Recommended Use Case: Budget option
+Orange Pi Zero 3
+	- Advantages: Dual-core Cortex-A53, cost-effective
+	- Constraints: USB-C power requirements only
+	- Recommended Use Case: Budget option
 
-Platform: ESP32-S3/C6
-	Advantages: Ultra-low power, built-in WiFi/BT (if cellular backup needed)
-	Constraints: Limited GPIO pins for sensors
-	Recommended Use Case: Backup or lightweight option
+ESP32-S3/C6
+	- Advantages: Ultra-low power, built-in WiFi/BT (if cellular backup needed)
+	- Constraints: Limited GPIO pins for sensors
+	- Recommended Use Case: Backup or lightweight option
 
-Platform: Odroid N2+
-	Advantages: High-performance ARM Cortex-A57/A53
-	Constraints: Higher power consumption, bulkier
-	Recommended Use Case: Mission-critical applications
+Odroid N2+
+	- Advantages: High-performance ARM Cortex-A57/A53
+	- Constraints: Higher power consumption, bulkier
+	- Recommended Use Case: Mission-critical applications
