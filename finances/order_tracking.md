@@ -26,7 +26,7 @@ Track all purchases here. Add a row as soon as you order something.
 | Thick CA glue ~20g | 5,90€ | Gero | Arrived | [amazon.de](https://www.amazon.de/-/en/dp/B0C6R9G4ZW) · hw-list #8 — Lab ID 9884 not found |
 | M3 heat-set inserts (×13) | 4,99€ | Gero | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B0CYH466PM) · hw-list #11 |
 | M3 screws + nuts assorted | 8,99€ | Gero | Arrived | [amazon.de](https://www.amazon.de/-/en/dp/B0DPWZ53X4) · hw-list #12–13 — Lab ID 9881 not found |
-| Polyester hinges 20×30mm (×11) | 10,26€ | Gero | Ordered | [amazon.de](https://www.amazon.de/dp/B00MJU1UKI) · hw-list #14 |
+| Polyester hinges 20×30mm (×11) | (10,26€ + 17,05€) = 27,31€ | Gero | Ordered | [amazon.de](https://www.amazon.de/dp/B00MJU1UKI) · hw-list #14 |
 | Servo extension cables 30cm (×3) | 9,99€ | Gero | Arrived | [amazon.de](https://www.amazon.de/-/en/dp/B082Y4QK9J) · hw-list #17 |
 | Sandpaper set | 4,99€ | Konstantin | Ordered | [amazon.de](https://www.amazon.de/-/en/gp/product/B0DJSNKDFD) |
 | **Steel wire ~1m** | — | Konstantin | ✅ Received (Lab) | Lab ID 9863 — taken from CPS lab |
