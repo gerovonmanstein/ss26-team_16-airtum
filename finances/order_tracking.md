@@ -40,7 +40,7 @@ Track all purchases here. Add a row as soon as you order something.
 | Gravity | 65,29€ | Ilinca | ✅ Received | https://openelab.de/products/gravity-geigerzahler-modul-ionisierende-strahlungsdetektor?srsltid=AfmBOooWoIG1cV7X2SokuFyt8xqsu0PZSTIefiA5G4lxy6j3SrvMGZf2 | 
 | Flight Controller | 50$ | Nicolas | ✅ Received | https://shopify.com/37730517125/account/orders/dc1bbdf974e5a0e9c503d354c603361d?buyer_token_attempted=1&locale=en-DE |
 | Magnets | 2.99 | Konstantin | Ordered | https://www.amazon.de/-/en/dp/B0CQ4H2MQ2?psc=1&smid=AQA9FD3JPUO97 |
-| Propeller | - | Konstantin | To Order | TBD |
+| Propeller | 12.73 | Konstantin | To Order | https://www.mhm-modellbau.de/part-KR-72070.php |
 
 ---
 
