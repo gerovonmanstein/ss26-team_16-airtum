@@ -41,6 +41,8 @@ Track all purchases here. Add a row as soon as you order something.
 | Flight Controller | 50$ | Nicolas | ✅ Received | https://shopify.com/37730517125/account/orders/dc1bbdf974e5a0e9c503d354c603361d?buyer_token_attempted=1&locale=en-DE |
 | Magnets | 2.99 | Konstantin | Ordered | https://www.amazon.de/-/en/dp/B0CQ4H2MQ2?psc=1&smid=AQA9FD3JPUO97 |
 | Propeller | 12.73 | Konstantin | To Order | https://www.mhm-modellbau.de/part-KR-72070.php |
+| Radiomaster Boxer ELRS | 160.99 | Iman Zukic | ✅ Purchased, delivery late | https://www.rotorama.de/product/radiomaster-boxer-elrs |
+| Radiomaster ELRS 2.4GHz RP1 V2 Nano | 22.49 | Iman Zukic | ✅ Purchased, delivery late | https://www.rotorama.de/product/radiomaster-rp1-nano-elrs-2-4ghz |
 
 ---
 
