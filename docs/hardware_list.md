@@ -114,7 +114,7 @@
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | 38 | **Sensirion SPS30** — Particulate Matter Sensor | PM1.0, PM2.5, PM4, PM10 (µg/m³), particle count | 1 | 🔲 Buy | [amazon.de/s?k=Sensirion+SPS30](https://www.amazon.de/s?k=Sensirion+SPS30) | ~35–45 € |
 | 39 | **Sensirion SCD41** — CO₂ + T/RH Sensor | CO₂ (ppm), Temperature (°C), Humidity (%) | 1 | 🔲 Buy | [amazon.de/s?k=Sensirion+SCD41+CO2](https://www.amazon.de/s?k=Sensirion+SCD41+CO2) | ~18–28 € |
-| 40 | **Bosch BME688** — Environmental Sensor | Temperature, Humidity, Pressure (hPa), VOC index | 1 | 🔲 Buy | [amazon.de/s?k=BME688+Breakout](https://www.amazon.de/s?k=BME688+Breakout) | ~12–18 € |
+| 40 | **Bosch BME680** — Environmental Sensor (renamed from BME688, see Change Log) | Temperature, Humidity, Pressure (hPa), VOC index | 1 | 🔲 Buy | [amazon.de/s?k=BME680+Breakout](https://www.amazon.de/s?k=BME680+Breakout) | ~12–18 € |
 | 41 | **Sensirion SGP41** — VOC + NOx Sensor | VOC index, NOx index | 1 | 🔲 Buy | [amazon.de/s?k=Sensirion+SGP41](https://www.amazon.de/s?k=Sensirion+SGP41) | ~12–18 € |
 | 42 | **Seeed XIAO ESP32-S3** — Payload MCU | (sensor aggregator + MAVLink encoder) | 1 | 🔲 Buy | [amazon.de/s?k=Seeed+XIAO+ESP32-S3](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) | ~8–12 € |
 | 43 | Small perfboard 50×30mm (final build) | (sensor wiring) | 1 | 🔲 Buy | Lab ID 9974 — breadboard not available · [amazon.de/s?k=Lochrasterplatine+50x30mm](https://www.amazon.de/s?k=Lochrasterplatine+50x30mm) | ~3–5 € |
@@ -138,8 +138,8 @@
 | Sensirion SCD41 | CO₂ | 400–5000 ppm | ±40 ppm | I²C | 3.3 V |
 | Sensirion SCD41 | Temperature | -10–60 °C | ±0.8 °C | I²C | 3.3 V |
 | Sensirion SCD41 | Humidity | 0–100 % RH | ±6 % RH | I²C | 3.3 V |
-| Bosch BME688 | Pressure | 300–1100 hPa | ±1 hPa | I²C | 3.3 V |
-| Bosch BME688 | VOC index | 0–500 | qualitative | I²C | 3.3 V |
+| Bosch BME680 | Pressure | 300–1100 hPa | ±1 hPa | I²C | 3.3 V |
+| Bosch BME680 | VOC index | 0–500 | qualitative | I²C | 3.3 V |
 | Sensirion SGP41 | VOC index | 0–500 | qualitative | I²C | 3.3 V |
 | Sensirion SGP41 | NOx index | 0–500 | qualitative | I²C | 3.3 V |
 
@@ -196,6 +196,12 @@ AtomRC F405 https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405
 
 1. **First:** Filaments + carbon tubes → start printing immediately
 2. **Second:** AtomRC F405-NAVI + Matek GPS → configure ArduPlane on the bench
-3. **Third:** Sensor payload (SPS30, SCD41, BME688, SGP41, XIAO ESP32-S3) → develop firmware in parallel
+3. **Third:** Sensor payload (SPS30, SCD41, BME680, SGP41, XIAO ESP32-S3) → develop firmware in parallel
 4. **Fourth:** Motor + ESC + servos + battery → complete airframe assembly
 5. **Fifth:** SiK radio + ELRS RX → configure telemetry and RC link
+
+---
+
+## Change Log
+
+- **2026-07-04** — Sensor rename: BME688 → **BME680** (item #40 and Sensor Summary Table). Flagged for the hardware team to confirm against the physical part — full reasoning in `docs/architecture.md`'s Change Log.

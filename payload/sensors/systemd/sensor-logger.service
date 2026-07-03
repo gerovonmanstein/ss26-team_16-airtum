@@ -1,0 +1,17 @@
+[Unit]
+Description=AirTUM sensor logger (SPS30 + Geiger) — starts automatically on boot
+After=sensor-diagnostic.service
+Wants=sensor-diagnostic.service
+
+[Service]
+Type=simple
+User=air
+WorkingDirectory=/home/air/airtum/payload/sensors
+ExecStart=/usr/bin/python3 /home/air/airtum/payload/sensors/sensor_logger.py --csv /home/air/sensor_data/log.csv
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

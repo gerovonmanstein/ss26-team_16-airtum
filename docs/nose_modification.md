@@ -89,7 +89,7 @@ Top view of sensor tray (58 × 38 mm):
 │  └──────────────────────────────────┘    │
 │                                          │
 │  ┌──────┐  ┌──────┐  ┌──────┐           │
-│  │SCD41 │  │BME688│  │SGP41 │           │
+│  │SCD41 │  │BME680│  │SGP41 │           │
 │  │(I²C) │  │(I²C) │  │(I²C) │           │
 │  └──────┘  └──────┘  └──────┘           │
 │                                          │
@@ -101,7 +101,7 @@ Top view of sensor tray (58 × 38 mm):
                  ▲ FORWARD (nose tip)
 ```
 
-> **Note:** Orient the SPS30 so its fan inlet faces the air inlet ports. The SCD41, BME688, and SGP41 should be positioned away from the SPS30 fan exhaust to avoid recirculation.
+> **Note:** Orient the SPS30 so its fan inlet faces the air inlet ports. The SCD41, BME680, and SGP41 should be positioned away from the SPS30 fan exhaust to avoid recirculation. (BME680 renamed from BME688 — see Change Log at the bottom of this file.)
 
 ---
 
@@ -155,7 +155,7 @@ Top view of sensor tray (58 × 38 mm):
 1. Install sensors on tray
    ├── SPS30: M2×5 screws × 2
    ├── SCD41: double-sided foam tape (3 mm)
-   ├── BME688: double-sided foam tape (3 mm)
+   ├── BME680: double-sided foam tape (3 mm)
    └── SGP41: double-sided foam tape (3 mm)
 
 2. Solder / connect sensor wiring to XIAO ESP32-S3 breakout PCB
@@ -179,7 +179,7 @@ Top view of sensor tray (58 × 38 mm):
 
 The inlet ports are placed at **30 mm aft of the nose tip** and on the **sides** (not top/bottom) for two reasons:
 
-1. **Avoid stagnation point:** The nose tip is the stagnation point at cruise speed. Static pressure there is elevated by ~½ρv² ≈ 120 Pa at 14 m/s, which would bias the BME688 pressure reading and force high-velocity air into the SPS30 (exceeding its 0.1 m/s max inlet velocity spec).
+1. **Avoid stagnation point:** The nose tip is the stagnation point at cruise speed. Static pressure there is elevated by ~½ρv² ≈ 120 Pa at 14 m/s, which would bias the BME680 pressure reading and force high-velocity air into the SPS30 (exceeding its 0.1 m/s max inlet velocity spec).
 
 2. **Avoid prop wash:** The bottom of the nose is in the prop wash zone. Side inlets sample cleaner freestream air.
 
@@ -235,3 +235,9 @@ Compensate by moving the battery **4–5 mm rearward** from the stock position. 
 | `assembly.step` | Full assembly for reference |
 
 > **Note:** CAD files will be added to this repository once the design is finalised after the first test print iteration.
+
+---
+
+## Change Log
+
+- **2026-07-04** — Sensor rename: BME688 → **BME680** (sensor tray diagram and placement note). Flagged for the hardware team to confirm against the physical part — full reasoning in `docs/architecture.md`'s Change Log.

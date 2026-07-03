@@ -48,7 +48,7 @@ we are Team 16 (AirTUM) from the Cyber-Physical Systems & Robotics course (SS 20
    Is any perfboard available in the lab, or should we purchase it?
 
 4. JST-SH 4-pin cables
-   Our I2C sensors (SCD41, BME688, SGP41) use JST-SH 1.0 mm 4-pin connectors. The inventory lists JST-PH 2-pin connectors — that is a different format.
+   Our I2C sensors (SCD41, BME680, SGP41) use JST-SH 1.0 mm 4-pin connectors. The inventory lists JST-PH 2-pin connectors — that is a different format.
    Are any JST-SH 1.0 mm 4-pin cables or connectors available in the lab?
 
 
@@ -59,3 +59,9 @@ Gero von Manstein
 
 Team 16 — AirTUM
 TUM Campus Heilbronn, Cyber-Physical Systems & Robotics, SS 2026
+
+---
+
+## Change Log
+
+- **2026-07-04** — Sensor rename: BME688 → **BME680** in question 4. Note: if this email was already sent to the tutors with "BME688," this edit only corrects the repo copy — it doesn't resend anything. Full reasoning in `docs/architecture.md`'s Change Log.

@@ -29,8 +29,7 @@ ss26-team_16-airtum/
 │   ├── hardware_list.md             ← Full BOM with prices, Amazon links & lab availability
 │   ├── lab_availability.md          ← Ranked CPS lab asset analysis (relevance, availability, cost saved)
 │   ├── architecture.md              ← Wiring, UART assignments, MAVLink setup
-│   ├── nose_modification.md         ← CAD & print guide for the sensor-bay nose
-│   └── preflight_checklist.md       ← Pre-flight safety checklist
+│   └── nose_modification.md         ← CAD & print guide for the sensor-bay nose
 ├── 3d_models/
 │   ├── STL/                         ← Print-ready STL files (fuselage, wings, tail, nose variants)
 │   └── STEP/                        ← Editable STEP files for CAD modifications
@@ -76,7 +75,7 @@ ss26-team_16-airtum/
 | Sensor MCU | Seeed XIAO ESP32-S3 |
 | PM sensor | Sensirion SPS30 (PM1/2.5/4/10) |
 | CO₂ sensor | Sensirion SCD41 (CO₂, T, RH) |
-| Environmental | Bosch BME688 (T, RH, pressure, VOC) |
+| Environmental | Bosch BME680 (T, RH, pressure, VOC) — renamed from BME688, see Change Log |
 | VOC/NOx | Sensirion SGP41 |
 | Battery | 4S LiPo 5000 mAh (~50 min endurance) |
 
@@ -148,7 +147,7 @@ The nose bay houses all sensors on a removable tray. The XIAO ESP32-S3 reads the
 |---|---|---|
 | Sensirion SPS30 | PM1.0, PM2.5, PM4, PM10 (µg/m³) | UART (5 V) |
 | Sensirion SCD41 | CO₂ (ppm), T (°C), RH (%) | I²C (3.3 V) |
-| Bosch BME688 | T, RH, pressure (hPa), VOC index | I²C (3.3 V) |
+| Bosch BME680 | T, RH, pressure (hPa), VOC index | I²C (3.3 V) |
 | Sensirion SGP41 | VOC index, NOx index | I²C (3.3 V) |
 
 Nose design details → [`docs/nose_modification.md`](docs/nose_modification.md)
@@ -162,7 +161,8 @@ Nose design details → [`docs/nose_modification.md`](docs/nose_modification.md)
 - MTOW ~720 g → Open Category, A1/A3 — requires EU UAS operator registration
 - Always maintain visual line of sight; have a safety observer present
 - Set a geofence in Mission Planner before every flight
-- Complete the pre-flight checklist → [`docs/preflight_checklist.md`](docs/preflight_checklist.md)
+<!-- docs/preflight_checklist.md removed 2026-07-04: the file was never created, this was a dead link. See Change Log at the bottom of this file. -->
+
 
 ---
 
@@ -171,3 +171,10 @@ Nose design details → [`docs/nose_modification.md`](docs/nose_modification.md)
 - Firmware & scripts: **MIT**
 - Hardware design files: **CC BY-SA 4.0**
 - Flightory Lark airframe © Flightory (open-source)
+
+---
+
+## Change Log
+
+- **2026-07-04** — Removed the `docs/preflight_checklist.md` link (repo tree + Safety & Legal section): the file was never created, so the README pointed at a dead link.
+- **2026-07-04** — Sensor rename: BME688 → **BME680**. Flagged for the hardware team to confirm against the physical part — full reasoning in `docs/architecture.md`'s Change Log.

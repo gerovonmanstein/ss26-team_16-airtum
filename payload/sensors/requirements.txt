@@ -1,0 +1,10 @@
+# AirTUM — Pi 5 sensor payload dependencies (on-Pi, not the ground-side
+# payload/scripts/requirements.txt, which is for post-flight analysis)
+
+gpiozero>=2.0
+lgpio>=0.2.2.0        # required on Raspberry Pi 5 — old RPi.GPIO does not
+                       # support the Pi 5's RP1 GPIO chip; gpiozero needs this
+                       # as its pin factory or GPIO access silently fails
+smbus2>=0.4            # I2C bus scanning for diagnostic.py
+sensirion-i2c-driver>=1.0
+sensirion-i2c-sps30>=1.0

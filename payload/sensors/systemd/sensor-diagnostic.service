@@ -1,0 +1,17 @@
+[Unit]
+Description=AirTUM boot-time sensor diagnostic (runs once before the logger)
+After=multi-user.target
+
+[Service]
+Type=oneshot
+User=air
+WorkingDirectory=/home/air/airtum/payload/sensors
+ExecStart=/usr/bin/python3 /home/air/airtum/payload/sensors/diagnostic.py
+# Diagnostic failing does not block boot — sensor-logger.service still starts
+# and will simply log read errors. Ground-side "don't fly on failure" gating
+# is a separate, not-yet-built workflow — see repo issues.
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -7,17 +7,15 @@ Track all purchases here. Add a row as soon as you order something.
 | Flightory Lark plane design (STL files) | 19.19 | Konstantin | ✅ Received | https://flightory.com/product/lark/ |
 | PETG 1.75mm 1kg | 15.99 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/ANYCUBIC-Filament-Dimensional-Accuracy-Packaging/dp/B0CDR91LBS) |
 | LW-PLA 1.75mm 1kg | 2 x 34.95 = 69,90€ | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/dp/B09H2SC1CX?psc=1&smid=A3JWKAKR8XB7XF) |
-| AtomRC F405-NAVI FC | — | — | 🔲 To order | [atomrc.com](https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405-navi?variant=40563895500933) · ~40 € · hw-list #31 |
 | Matek M10Q-5883 GPS | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Matek+M10Q+5883+GPS) |
 | T-Motor F90 2806.5 1300KV | 29.95 + 4.95 | Konstantin | ✅ Received | https://n-factory.de/T-Motor-F90-28065-Long-Range-1300KV |
 | BLHeli-S 40A ESC | 14.25 | Konstantin | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B0DB8HXK7S?psc=1&smid=A28EUSYNSD1OHK) |
 | EMAX ES08MA II servo (×4) | 21.69 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/Gearbox-Analogue-Shockproof-Machine-Compatible/dp/B0DK253LFD/) |
 | 4S LiPo 5000mAh | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) |
-| ExpressLRS receiver | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz) |
 | SiK 915MHz telemetry radio pair | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink) |
 | Sensirion SPS30 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sensirion+SPS30) |
 | Sensirion SCD41 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sensirion+SCD41+CO2) |
-| Bosch BME688 breakout | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=BME688+Breakout) |
+| Bosch BME680 breakout | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=BME680+Breakout) |
 | Sensirion SGP41 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sensirion+SGP41) |
 | Seeed XIAO ESP32-S3 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Seeed+XIAO+ESP32-S3) |
 | Carbon tubes (assorted) | Konstantin | TBA | 🔲 To order | See [docs/hardware_list.md](../docs/hardware_list.md) items 3–7 |
@@ -38,11 +36,11 @@ Track all purchases here. Add a row as soon as you order something.
 | **Heat shrink tubing (×3)** | — | Konstantin | ✅ Received (Lab) | Lab ID 9890 — taken from CPS lab |
 | Air Sensor | 61,75€ | Nicolas | ✅ Received | https://botland.de/luftreinheitssensoren/15062-staub-luftreinheitssensor-pm10-pm25-pm4-pm10-sps30-uart-i2c-sparkfun-sen-15103-5904422366094.html#extra-gpsr |
 | Gravity | 65,29€ | Ilinca | ✅ Received | https://openelab.de/products/gravity-geigerzahler-modul-ionisierende-strahlungsdetektor?srsltid=AfmBOooWoIG1cV7X2SokuFyt8xqsu0PZSTIefiA5G4lxy6j3SrvMGZf2 | 
-| Flight Controller | 50$ | Nicolas | ✅ Received | https://shopify.com/37730517125/account/orders/dc1bbdf974e5a0e9c503d354c603361d?buyer_token_attempted=1&locale=en-DE |
+| AtomRC F405-NAVI FC (Flight Controller) | 50$ | Nicolas | ✅ Received | https://shopify.com/37730517125/account/orders/dc1bbdf974e5a0e9c503d354c603361d?buyer_token_attempted=1&locale=en-DE · hw-list #31 (merged with duplicate "AtomRC F405-NAVI FC" row — see Change Log) |
 | Magnets | 2.99 | Konstantin | Ordered | https://www.amazon.de/-/en/dp/B0CQ4H2MQ2?psc=1&smid=AQA9FD3JPUO97 |
 | Propeller | 12.73 | Konstantin | To Order | https://www.mhm-modellbau.de/part-KR-72070.php |
 | Radiomaster Boxer ELRS | 160.99 | Iman Zukic | ✅ Purchased, delivery late | https://www.rotorama.de/product/radiomaster-boxer-elrs |
-| Radiomaster ELRS 2.4GHz RP1 V2 Nano | 22.49 | Iman Zukic | ✅ Purchased, delivery late | https://www.rotorama.de/product/radiomaster-rp1-nano-elrs-2-4ghz |
+| ExpressLRS receiver — Radiomaster ELRS 2.4GHz RP1 V2 Nano | 22.49 | Iman Zukic | ✅ Purchased, delivery late | https://www.rotorama.de/product/radiomaster-rp1-nano-elrs-2-4ghz (merged with duplicate "ExpressLRS receiver" row — see Change Log) |
 
 ---
 
@@ -51,3 +49,11 @@ Track all purchases here. Add a row as soon as you order something.
 Full BOM with prices and links → [`docs/hardware_list.md`](../docs/hardware_list.md)
 
 Receipts → [`finances/receipts/`](receipts/)
+
+---
+
+## Change Log
+
+- **2026-07-04** — Sensor rename: BME688 → **BME680**. Flagged for the hardware team to confirm against the physical part — full reasoning in `docs/architecture.md`'s Change Log.
+- **2026-07-04** — Merged duplicate rows: "AtomRC F405-NAVI FC" (🔲 To order) and "Flight Controller" (✅ Received) were the same physical item — the BOM (`docs/hardware_list.md`) only specifies one flight controller in the whole design, and no other FC purchase exists anywhere in this file. Kept the confirmed "Received" row, added the model name and hw-list reference to it, deleted the placeholder row.
+- **2026-07-04** — Merged duplicate rows: "ExpressLRS receiver" (🔲 To order, generic Amazon search link) and "Radiomaster ELRS 2.4GHz RP1 V2 Nano" (✅ Purchased) were the same physical item — only one ELRS RX slot exists in the whole BOM. Kept the confirmed "Purchased" row, added the generic category name to it, deleted the placeholder row.

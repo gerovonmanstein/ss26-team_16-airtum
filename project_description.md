@@ -59,8 +59,8 @@ Full wiring and configuration details → [`docs/architecture.md`](docs/architec
 |---|---|---|
 | Sensirion SPS30 | PM1/2.5/4/10 | Laser scattering, size-binned, self-cleaning fan, widely used in research |
 | Sensirion SCD41 | CO₂, T, RH | Photoacoustic NDIR, tiny, low power, integrated T/RH compensation |
-| Bosch BME688 | T, RH, pressure, VOC | 4-in-1, 3×3 mm, pressure cross-checks GPS altitude |
-| Sensirion SGP41 | VOC + NOx index | Dedicated MOX sensor; cross-validates BME688 VOC channel |
+| Bosch BME680 (renamed from BME688, see Change Log) | T, RH, pressure, VOC | 4-in-1, 3×3 mm, pressure cross-checks GPS altitude |
+| Sensirion SGP41 | VOC + NOx index | Dedicated MOX sensor; cross-validates BME680 VOC channel |
 
 ---
 
@@ -108,3 +108,9 @@ Full design and print guide → [`docs/nose_modification.md`](docs/nose_modifica
 2. Geo-tagged datasets of PM2.5, CO₂, VOC, T/RH at multiple altitudes
 3. Interactive pollution heatmaps of the survey area
 4. Open-source hardware (nose STL) and firmware published in this repository
+
+---
+
+## Change Log
+
+- **2026-07-04** — Sensor rename: BME688 → **BME680** in the Sensor Choices table. Flagged for the hardware team to confirm against the physical part — full reasoning in `docs/architecture.md`'s Change Log.
