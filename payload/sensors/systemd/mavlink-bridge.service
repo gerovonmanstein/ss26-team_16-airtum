@@ -1,0 +1,17 @@
+[Unit]
+Description=AirTUM MAVLink bridge (Pi 5 sensor data -> FC UART2) — starts automatically on boot
+After=sensor-logger.service
+Wants=sensor-logger.service
+
+[Service]
+Type=simple
+User=air
+WorkingDirectory=/home/air/airtum/payload/sensors
+ExecStart=/usr/bin/python3 /home/air/airtum/payload/sensors/mavlink_bridge.py --csv /home/air/sensor_data/log.csv
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

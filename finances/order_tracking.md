@@ -12,7 +12,7 @@ Track all purchases here. Add a row as soon as you order something.
 | BLHeli-S 40A ESC | 14.25 | Konstantin | Ordered | [amazon.de](https://www.amazon.de/-/en/dp/B0DB8HXK7S?psc=1&smid=A28EUSYNSD1OHK) |
 | EMAX ES08MA II servo (×4) | 21.69 | Konstantin | ✅ Received | [amazon.de](https://www.amazon.de/-/en/Gearbox-Analogue-Shockproof-Machine-Compatible/dp/B0DK253LFD/) |
 | 4S LiPo 5000mAh | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) |
-| SiK 915MHz telemetry radio pair | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink) |
+| ~~SiK 915MHz telemetry radio pair~~ | 0 | — | ❌ Cancelled (2026-07-09) | Not needed — ELRS MAVLink mode carries telemetry on the RC link; 915 MHz also not license-free in DE. See Change Log + `docs/hardware_list.md` #37 |
 | Sensirion SPS30 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sensirion+SPS30) |
 | Sensirion SCD41 | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=Sensirion+SCD41+CO2) |
 | Bosch BME680 breakout | — | — | 🔲 To order | [amazon.de](https://www.amazon.de/s?k=BME680+Breakout) |
@@ -39,8 +39,8 @@ Track all purchases here. Add a row as soon as you order something.
 | AtomRC F405-NAVI FC (Flight Controller) | 50$ | Nicolas | ✅ Received | https://shopify.com/37730517125/account/orders/dc1bbdf974e5a0e9c503d354c603361d?buyer_token_attempted=1&locale=en-DE · hw-list #31 (merged with duplicate "AtomRC F405-NAVI FC" row — see Change Log) |
 | Magnets | 2.99 | Konstantin | Ordered | https://www.amazon.de/-/en/dp/B0CQ4H2MQ2?psc=1&smid=AQA9FD3JPUO97 |
 | Propeller | 12.73 | Konstantin | To Order | https://www.mhm-modellbau.de/part-KR-72070.php |
-| Radiomaster Boxer ELRS | 160.99 | Iman Zukic | ✅ Purchased, delivery late | https://www.rotorama.de/product/radiomaster-boxer-elrs |
-| ExpressLRS receiver — Radiomaster ELRS 2.4GHz RP1 V2 Nano | 22.49 | Iman Zukic | ✅ Purchased, delivery late | https://www.rotorama.de/product/radiomaster-rp1-nano-elrs-2-4ghz (merged with duplicate "ExpressLRS receiver" row — see Change Log) |
+| Radiomaster Boxer ELRS | 160.99 | Iman Zukic | ✅ Received (2026-07-09) | https://www.rotorama.de/product/radiomaster-boxer-elrs |
+| ExpressLRS receiver — Radiomaster ELRS 2.4GHz RP1 V2 Nano | 22.49 | Iman Zukic | ✅ Received (2026-07-09) | https://www.rotorama.de/product/radiomaster-rp1-nano-elrs-2-4ghz (merged with duplicate "ExpressLRS receiver" row — see Change Log) |
 
 ---
 
@@ -54,6 +54,7 @@ Receipts → [`finances/receipts/`](receipts/)
 
 ## Change Log
 
+- **2026-07-09** — SiK 915 MHz telemetry radio pair: 🔲 To order → ❌ Cancelled. The ELRS RC link (Boxer + RP1 V2 Nano) carries full MAVLink telemetry via ExpressLRS MAVLink mode, so a separate telemetry radio is redundant; the 915 MHz band is also not license-free in Germany. Reasoning: `docs/drone-telemetry-&-drone-to-ground-comms.md` Change Log. Also: Radiomaster Boxer ELRS and RP1 V2 Nano rows updated from "Purchased, delivery late" to **Received** — both arrived 2026-07-09.
 - **2026-07-04** — Sensor rename: BME688 → **BME680**. Flagged for the hardware team to confirm against the physical part — full reasoning in `docs/architecture.md`'s Change Log.
 - **2026-07-04** — Merged duplicate rows: "AtomRC F405-NAVI FC" (🔲 To order) and "Flight Controller" (✅ Received) were the same physical item — the BOM (`docs/hardware_list.md`) only specifies one flight controller in the whole design, and no other FC purchase exists anywhere in this file. Kept the confirmed "Received" row, added the model name and hw-list reference to it, deleted the placeholder row.
 - **2026-07-04** — Merged duplicate rows: "ExpressLRS receiver" (🔲 To order, generic Amazon search link) and "Radiomaster ELRS 2.4GHz RP1 V2 Nano" (✅ Purchased) were the same physical item — only one ELRS RX slot exists in the whole BOM. Kept the confirmed "Purchased" row, added the generic category name to it, deleted the placeholder row.

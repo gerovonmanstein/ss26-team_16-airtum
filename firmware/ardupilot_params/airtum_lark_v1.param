@@ -1,6 +1,6 @@
 # AirTUM Lark v1 — ArduPlane Parameter File
 # Load via Mission Planner: Full Parameter List → Load from file
-# Last updated: 2026-05
+# Last updated: 2026-07 (ELRS MAVLink mode — see Change Log at bottom)
 # Based on Flightory Lark manual: cruise 50-60 km/h, CG 66mm from LE
 
 # --- Frame ---
@@ -42,8 +42,36 @@ LOG_BITMASK,176126          # IMU, GPS, RC, NAMED_VALUE_FLOAT
 # --- Serial / MAVLink ---
 SERIAL1_PROTOCOL,5          # UART1 → GPS
 SERIAL1_BAUD,115            # 115200
-SERIAL2_PROTOCOL,2          # UART2 → Payload MCU (MAVLink2)
-SERIAL2_BAUD,115            # 115200
-SERIAL3_PROTOCOL,23         # UART3 → ELRS RX (CRSF)
-SERIAL4_PROTOCOL,1          # UART4 → SiK telemetry radio (MAVLink1)
-SERIAL4_BAUD,57             # 57600
+SERIAL2_PROTOCOL,2          # UART2 → Companion computer, Raspberry Pi 5 (MAVLink2)
+SERIAL2_BAUD,115            # 115200 — ArduPilot's Pi-companion docs recommend 921600;
+# one-line change (SERIAL2_BAUD,921) held for team sign-off — see
+# PI5_SENSOR_SETUP_SESSION.md open items
+SERIAL3_PROTOCOL,2          # UART3 → ELRS RX in MAVLink mode (was 23/CRSF — see Change Log)
+SERIAL3_BAUD,460            # 460800 — fixed rate for ELRS MAVLink mode
+SERIAL4_PROTOCOL,-1         # UART4 → free (was 1/SiK MAVLink1 — SiK radio dropped, see Change Log)
+
+# --- ELRS MAVLink mode (RC + telemetry over one link) ---
+RSSI_TYPE,5                 # Link quality reported via MAVLink (RADIO_STATUS)
+# Stream rates on the ELRS link, per ExpressLRS MAVLink docs:
+# all SR3_* = 1 except ADSB/PARAMS/RAW_CTRL = 0 (GCS connect issues otherwise)
+SR3_ADSB,0
+SR3_EXT_STAT,1
+SR3_EXTRA1,1
+SR3_EXTRA2,1
+SR3_EXTRA3,1
+SR3_PARAMS,0
+SR3_POSITION,1
+SR3_RAW_CTRL,0
+SR3_RAW_SENS,1
+SR3_RC_CHAN,1
+
+# --- Change Log ---
+# 2026-07-09 — ELRS MAVLink mode: SERIAL3 switched from CRSF (23) to MAVLink2 (2)
+#   at 460800 baud, RSSI_TYPE=5, SR3_* stream rates added. The Radiomaster RP1 V2
+#   Nano + Boxer (both received) run ExpressLRS >=3.5 "MAVLink mode", which carries
+#   RC control AND full bidirectional MAVLink telemetry over the single 2.4 GHz
+#   link — replacing the planned separate SiK radio entirely. SERIAL4 freed
+#   (SiK dropped: redundant, and the planned 915 MHz band is a US ISM band, not
+#   license-free in Germany). Requires ELRS TX/RX firmware >=3.5.0 (EU-LBT domain,
+#   100 mW max) and TX Backpack >=1.5.0. Full setup: ground_station/README.md;
+#   rationale: docs/drone-telemetry-&-drone-to-ground-comms.md (2026-07-09 update).

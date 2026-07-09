@@ -98,7 +98,7 @@
 | 34 | BLHeli-S 40A single ESC | 1 | 🔲 Buy | [amazon.de/s?k=BLHeli-S+40A+ESC+Single](https://www.amazon.de/s?k=BLHeli-S+40A+ESC+Single) | ~15–25 € |
 | 35 | 4S LiPo 5000mAh or 4S Li-Ion pack | 1 | 🔲 Buy | [amazon.de/s?k=4S+LiPo+5000mAh+RC](https://www.amazon.de/s?k=4S+LiPo+5000mAh+RC) | ~30–65 € |
 | 36 | ExpressLRS receiver (e.g. BetaFPV ELRS Nano or Matek R24-D) | 1 | 🔲 Buy | [amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz](https://www.amazon.de/s?k=ExpressLRS+Empf%C3%A4nger+2.4GHz) | ~12–20 € |
-| 37 | SiK telemetry radio 915MHz USB pair (e.g. HolyBro SiK V3) | 1 pair | 🔲 Buy | [amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink](https://www.amazon.de/s?k=SiK+Telemetrie+Radio+915MHz+MAVLink) | ~25–40 € |
+| 37 | ~~SiK telemetry radio 915MHz USB pair (e.g. HolyBro SiK V3)~~ | — | ❌ Not needed | **Dropped 2026-07-09** — ELRS MAVLink mode carries telemetry on the RC link (see Change Log). Note: 915 MHz would also not have been license-free in Germany (EU SiK = 433/868 MHz) | ~~25–40 €~~ 0 € |
 
 > **AtomRC F405-NAVI** — ArduPlane target `AtomRCF405NAVI`, STM32F405, 6 UARTs (we need 4), onboard baro + SD card, 5V BEC. Matek H743-Wing V3 was considered but costs >100 € — not viable.
 
@@ -186,9 +186,9 @@ AtomRC F405 https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405
 | Electronics — Sensor Payload | 85 € | 126 € | Resistors, caps, jumper wires, breadboard (proto) |
 | **TOTAL (to purchase)** | **~400 €** | **~613 €** | **~25–35 € saved from lab** |
 
-> **Realistic mid-range total: ~460–500 €** with a standard 4S LiPo, SiK telemetry radio, and assuming M3/M2 screws are available in the lab kit. The sensor payload adds approximately ~100–130 € to the base airframe cost. FPV is not required for this project — autonomous missions are monitored via MAVLink telemetry in Mission Planner.
+> **Realistic mid-range total: ~430–470 €** with a standard 4S LiPo and assuming M3/M2 screws are available in the lab kit (revised 2026-07-09: SiK radio removed, −25/40 €). The sensor payload adds approximately ~100–130 € to the base airframe cost. FPV is not required for this project — autonomous missions are monitored via MAVLink telemetry in Mission Planner.
 
-> **Budget tip:** The SiK telemetry radio (~30 €) is strongly recommended for live sensor monitoring — without it you can only analyse data post-flight from the SD card log.
+> **Budget tip (updated 2026-07-09):** Live sensor monitoring no longer needs a separate telemetry radio — the ELRS RC link carries full MAVLink telemetry in MAVLink mode (see `docs/drone-telemetry-&-drone-to-ground-comms.md`). Optional insurance purchases only: a spare ELRS RX (~17 €, e.g. Radiomaster RP2 EU-LBT) and/or a standalone USB ELRS TX module (~30–60 €) as a backup ground radio — German stock at FPV24.com, FlyingMachines.de, n-Factory.de.
 
 ***
 
@@ -204,4 +204,5 @@ AtomRC F405 https://atomrc.com/products/atomrc-fixed-wing-flight-controller-f405
 
 ## Change Log
 
+- **2026-07-09** — SiK telemetry radio (item #37) dropped, totals and budget tip updated (−25/40 €). The ELRS 2.4 GHz RC link now carries full MAVLink telemetry via ExpressLRS MAVLink mode, making a separate telemetry radio redundant; the listed 915 MHz variant would additionally not have been license-free in Germany. Full reasoning: `docs/drone-telemetry-&-drone-to-ground-comms.md` Change Log; parameters: `firmware/ardupilot_params/airtum_lark_v1.param`.
 - **2026-07-04** — Sensor rename: BME688 → **BME680** (item #40 and Sensor Summary Table). Flagged for the hardware team to confirm against the physical part — full reasoning in `docs/architecture.md`'s Change Log.

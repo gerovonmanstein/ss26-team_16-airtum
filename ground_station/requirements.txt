@@ -1,0 +1,6 @@
+# AirTUM — ground-station (laptop) dependencies. On-Pi deps live in
+# payload/sensors/requirements.txt; post-flight analysis deps in
+# payload/scripts/requirements.txt.
+
+pymavlink>=2.4        # live_csv_adapter.py + any custom visualizer reading UDP 14552
+MAVProxy>=1.8         # start_telemetry.sh/.bat fan-out (14550 → 14551/14552)

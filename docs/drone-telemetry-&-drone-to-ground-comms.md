@@ -1,5 +1,53 @@
 Goal: Connect & control sensors (SPS30, Geiger counter, BME680) and establish telemetry communication between drone and ground
 
+> **⚠️ DECISION UPDATE (2026-07-09):** The open questions in this document are now resolved — see
+> **"Decided Architecture (2026-07-09)"** below. Summary: the ELRS 2.4 GHz link does BOTH manual
+> RC control and full MAVLink telemetry natively via ExpressLRS **MAVLink mode** (firmware ≥3.5).
+> The "MAVLink ↔ CRSF conversion on the companion computer" concept described further down is
+> **obsolete** — no conversion code is needed. The SiK radio idea is also dropped. The original
+> text is kept below unedited for traceability; where it conflicts with the decided architecture,
+> the decided architecture wins. Reasoning in this file's Change Log (bottom).
+
+---
+
+Decided Architecture (2026-07-09):
+
+1. One Shared ELRS 2.4 GHz Link for RC Control AND Telemetry
+	- ExpressLRS "MAVLink mode" (TX/RX firmware ≥3.5.0, current 4.0.1) provides RC control uplink and full bidirectional MAVLink telemetry over the single link — officially "a complete replacement for traditional telemetry radios while maintaining RC control functionality" (expresslrs.org/software/mavlink)
+	- RC packets keep priority; telemetry rides the return slots at a fixed 1:2 telemetry ratio. Manual takeover latency is unchanged; existing failsafes (FS_SHORT_ACTN=0, FS_LONG_ACTN=1 → RTL) stay valid
+	- Verified for our exact hardware: Radiomaster Boxer ELRS (internal ESP module + TX Backpack — both received 2026-07) and Radiomaster RP1 V2 Nano (ESP-based, received 2026-07)
+
+2. No Companion-Side Protocol Conversion
+	- The ELRS RX's serial protocol switches to MAVLink; ArduPlane treats it as a normal MAVLink2 serial port (SERIAL3_PROTOCOL=2, SERIAL3_BAUD=460, RSSI_TYPE=5, SR3_* stream rates — see firmware/ardupilot_params/airtum_lark_v1.param)
+	- The Raspberry Pi 5 sends plain MAVLink NAMED_VALUE_FLOAT to the FC (UART2); the FC routes it down the ELRS link automatically. The custom "MAVLink → CRSF byte packing" routine planned below is not needed and will not be built
+
+3. SiK Telemetry Radio — Dropped
+	- Redundant once the ELRS link carries telemetry (saves ~25–40 €, ~15 g airside, one UART, one antenna)
+	- The planned 915 MHz band is a US ISM band and is not license-free in Germany (EU SiK variants are 433/868 MHz) — dropping SiK also removes that compliance problem
+	- FC UART4 is now free (SERIAL4_PROTOCOL=-1)
+
+4. Ground Side — Boxer TX Backpack WiFi, No Cables
+	- The Boxer's built-in TX Backpack (firmware ≥1.5.0) forwards MAVLink over WiFi as UDP port 14550
+	- Laptop joins the `ExpressLRS TX Backpack XXXXXX` AP (password `expresslrs`) or a shared phone hotspot (Backpack "Home WiFi" STA mode)
+	- MAVProxy fans the stream out locally: UDP 14551 → Mission Planner, UDP 14552 → custom visualization scripts. Only one process can bind 14550, hence the fan-out
+	- Setup, verification checklist, and field guide: [`ground_station/README.md`](../ground_station/README.md)
+
+5. Regulatory (Germany/EU)
+	- ELRS firmware regulatory domain: **EU-LBT 2.4 GHz**, TX power ≤ **100 mW EIRP**
+	- The "100–250 mW" range suggested below is wrong for Germany — 250 mW is not legal here. 100 mW at 333Hz Full packet rate comfortably covers the ≤1.5 km mission radius
+
+6. Data Available Live on the Ground Laptop
+	- Sensor channels (1 Hz): PM1_0, PM2_5, PM4_0, PM10, CO2_PPM, TEMP_C, RH_PCT, PRESSURE, VOC_IDX, NOX_IDX, GEIGER_CPM (NAMED_VALUE_FLOAT)
+	- FC state: GPS position/alt, attitude, groundspeed, battery V/A/mAh, flight mode, armed state, EKF status, current waypoint
+	- Link health: RSSI/LQ (RSSI_TYPE=5) + packet/drop counters on the Backpack WebUI (http://10.0.0.1)
+	- STATUSTEXT messages — including the Pi's boot diagnostic verdict (closes the "pre-flight gate to ground" open issue; see payload/sensors/mavlink_bridge.py)
+	- Uplink also works: parameter edits, mission upload, mode changes from Mission Planner
+
+7. Logging — Three Redundant Tiers
+	- FC SD card `.bin` (source of truth, incl. NVAL) → existing post-flight pipeline `payload/scripts/parse_log.py` → `heatmap.py`, unchanged
+	- Pi 5 local CSV + rotating logs (`payload/sensors/sensor_logger.py`) — survives radio/FC failure; extractable post-landing via `ground_station/fetch_flight.sh`
+	- Ground: Mission Planner `.tlog` + `ground_station/live_csv_adapter.py` writing the same CSV schema as `parse_log.py`, so visualizers consume one format live or post-flight
+
 Flight Controller: 
 	- ATOMRC F405 NAVI (runs ArduPilot, real-time stabilization, PWM outputs)
 
@@ -246,7 +294,7 @@ Primary Objectives
 
 ---
 
-Companion Computer Options Comparison
+Companion Computer Options Comparison (superseded — Raspberry Pi 5 confirmed 2026-07-03, see `PI5_SENSOR_SETUP_SESSION.md`)
 
 Banana Pi M4 Zero
 	- Advantages: ARM Cortex-A72, sufficient RAM for sensor libraries, GPIO headers
@@ -267,3 +315,18 @@ Odroid N2+
 	- Advantages: High-performance ARM Cortex-A57/A53
 	- Constraints: Higher power consumption, bulkier
 	- Recommended Use Case: Mission-critical applications
+
+---
+
+Reference links (Decided Architecture)
+	- ExpressLRS MAVLink mode (https://www.expresslrs.org/software/mavlink/) — requirements, FC params, packet rates, Backpack WiFi/UDP, standalone telemetry-radio mode
+	- ArduPilot: Crossfire and ELRS RC systems (https://ardupilot.org/plane/docs/common-tbs-rc.html) — "MAVLink protocol for telemetry and embedded RC control"
+	- ExpressLRS TX Backpack setup (https://www.expresslrs.org/hardware/backpack/backpack-tx-setup/)
+	- [`ground_station/README.md`](../ground_station/README.md) — ground-side setup, fan-out, verification checklist
+	- [`payload/sensors/README.md`](../payload/sensors/README.md) — Pi-side MAVLink bridge
+
+---
+
+## Change Log
+
+- **2026-07-09** — Added the "Decided Architecture" section resolving this document's open questions (all previously marked TO BE DISCUSSED): the shared ELRS 2.4 GHz link carries both RC control and MAVLink telemetry via ExpressLRS MAVLink mode — verified against the official ExpressLRS documentation and ArduPilot wiki, and possible with the exact hardware already purchased (Boxer + RP1 V2 Nano, both received). Consequences: the "MAVLink ↔ CRSF conversion on the companion computer" plan (sections 6/8 below) is obsolete and will not be built — ELRS speaks MAVLink natively since 3.5.0 (the original plan predates awareness of this feature); the SiK radio is dropped (redundant + the planned 915 MHz band is not license-free in Germany); the hardware recommendations for BetaFPV air/ground modules are superseded by the already-purchased Radiomaster equivalents. Original text intentionally left unedited below the marker for traceability. Implementation: `firmware/ardupilot_params/airtum_lark_v1.param`, `payload/sensors/mavlink_bridge.py`, `ground_station/`.
