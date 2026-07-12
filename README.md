@@ -1,8 +1,8 @@
-# 🛩️ AirTUM — Autonomous Aerial Air Quality Monitor
+# AirTUM - Autonomous Aerial Air Quality Monitor
 
-**TU München · Cyber-Physical Systems & Robotics · SS 2026 · Team 16**
+**TUM Campus Heilbronn · Cyber-Physical Systems & Robotics · SS 2026 · Team 16**
 
-AirTUM is a 3D-printed fixed-wing UAV that flies autonomous survey missions while measuring air quality (PM2.5/PM10, CO₂, VOC, NOx, T/RH/pressure). It is built on the open-source [Flightory Lark](https://flightory.com/product/lark/) airframe with a custom sensor-bay nose, running ArduPlane for autonomous flight.
+AirTUM is a 3D-printed, fixed-wing UAV that flies autonomous survey missions while measuring air quality (PM2.5/PM10, CO₂, VOC, NOx, T/RH/pressure). It is built on the [Flightory Lark](https://flightory.com/product/lark/) airframe with a custom sensor-bay nose, running ArduPlane for autonomous flight.
 
 ---
 
@@ -183,7 +183,7 @@ Nose design details → [`docs/nose_modification.md`](docs/nose_modification.md)
 
 - Firmware & scripts: **MIT**
 - Hardware design files: **CC BY-SA 4.0**
-- Flightory Lark airframe © Flightory (open-source)
+- Flightory Lark airframe © Flightory
 
 ---
 
