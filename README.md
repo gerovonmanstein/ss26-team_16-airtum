@@ -159,9 +159,8 @@ The nose bay houses all sensors on a removable tray. The Raspberry Pi 5 reads th
 | Sensor | Measures | Interface |
 |---|---|---|
 | Sensirion SPS30 | PM1.0, PM2.5, PM4, PM10 (µg/m³) | UART (5 V) |
-| Sensirion SCD41 | CO₂ (ppm), T (°C), RH (%) | I²C (3.3 V) |
+| Gravity Geiger counter | Ionizing radiation (CPM) | GPIO pulse, 3.3 V |
 | Bosch BME680 | T, RH, pressure (hPa), VOC index | I²C (3.3 V) |
-| Sensirion SGP41 | VOC index, NOx index | I²C (3.3 V) |
 
 Nose design details → [`docs/nose_modification.md`](docs/nose_modification.md)
 
