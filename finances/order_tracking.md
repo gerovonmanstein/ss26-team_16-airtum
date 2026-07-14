@@ -41,6 +41,16 @@ Track all purchases here. Add a row as soon as you order something.
 | Propeller | 12.73 | Konstantin | To Order | https://www.mhm-modellbau.de/part-KR-72070.php |
 | Radiomaster Boxer ELRS | 160.99 | Iman Zukic | ✅ Received (2026-07-09) | https://www.rotorama.de/product/radiomaster-boxer-elrs |
 | ExpressLRS receiver — Radiomaster ELRS 2.4GHz RP1 V2 Nano | 22.49 | Iman Zukic | ✅ Received (2026-07-09) | https://www.rotorama.de/product/radiomaster-rp1-nano-elrs-2-4ghz (merged with duplicate "ExpressLRS receiver" row — see Change Log) |
+| Padarsey XT60 Connector Female/Male W/Housing 10 cm Silicone Wire 14AWG 2 Pairs | 7 | Nicolas Manasia | ✅ Received | https://www.amazon.de/-/en/dp/B07BF8154S?ref_=ppx_printOD_title_dt_b_fed_asin_title_0_0 |
+| RIIEYOCA XT60 Parallel Battery Connector Adapter Dual Extension XT60 Y Splitter 1 Male to 2 Female 14AWG Cable for RC Mode Helicopter Quadcopter | 17.98 | Nicolas Manasia | ✅ Received | https://www.amazon.de/dp/B09L7VXYJS?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1 |
+| Wiederaufladbare 3.7V Akku 2 Stück, 3300mAh Batterie | 18 | Nicolas Manasia | ✅ Received | https://www.amazon.de/dp/B0FD9P77X5?ref=ppx_yo2ov_dt_b_fed_asin_title |
+| Radiomaster RP1 2.4GHz ExpressLRS Nano Receiver with 65mm UFL T Antenna | 26.59 | Nicolas Manasia | ✅ Received | https://www.amazon.de/dp/B0FGJG4DZB?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1 |
+| Create idea UBEC 3A 5V Mini BEC DC Converte | 13.49 | Nicolas Manasia | ✅ Received | https://www.amazon.de/dp/B08JLTJBWZ?ref=ppx_yo2ov_dt_b_fed_asin_title |
+| XT60 Parallel Battery Connector Adapter Dual Extension | 9 | Nicolas Manasia | ✅ Received | https://www.amazon.de/dp/B09L7VP4FV?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1 |
+| AZDelivery Jumper Wire Cable 40 Pieces | 3.19 | Nicolas Manasia | ✅ Received | https://www.amazon.de/dp/B07KYHBVR7?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1 | 
+| BN-880 GPS Module with HMC5883 Compass | 37.99 | Nicolas Manasia | ✅ Received | https://www.amazon.de/dp/B078Y6323W?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1 |
+| Tattu 4S LiPo Battery 3700 mAh 14.8 V 45C Lipo Battery | 52.99 | Nicolas Manasia | ✅ Received | https://www.amazon.de/dp/B017GRB82S?ref=ppx_yo2ov_dt_b_fed_asin_title |
+| Matek F405 WMO Flight Controller | 56.80 | Ilinca Velciu | ✅ Received | https://www.premium-modellbau.de/matek-f405-wmo-flight-controller-ardupilot-inav-f405-wmo |
 
 ---
 
