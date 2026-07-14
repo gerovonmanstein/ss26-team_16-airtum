@@ -73,14 +73,12 @@ ss26-team_16-airtum/
 | CG | 66 mm from wing leading edge |
 | Cruise speed | 50–60 km/h (13.9–16.7 m/s) |
 | Flight Controller | AtomRC F405-NAVI — ArduPlane |
-| GPS | Matek M10Q-5883 |
+| GPS | Beitian BN-880 |
 | Motor / ESC | T-Motor F90 1300KV + BLHeli-S 40A |
 | RC Link + Telemetry | ExpressLRS 2.4 GHz **MAVLink mode** — one shared link for RC control and MAVLink telemetry (Radiomaster Boxer + RP1 V2 Nano; SiK radio dropped 2026-07-09) |
 | Companion Computer | Raspberry Pi 5 (replaced XIAO ESP32-S3 — see `PI5_SENSOR_SETUP_SESSION.md`) |
 | PM sensor | Sensirion SPS30 (PM1/2.5/4/10) |
-| CO₂ sensor | Sensirion SCD41 (CO₂, T, RH) |
 | Environmental | Bosch BME680 (T, RH, pressure, VOC) — renamed from BME688, see Change Log |
-| VOC/NOx | Sensirion SGP41 |
 | Battery | 4S LiPo 5000 mAh (~50 min endurance) |
 
 Full BOM with prices → [`docs/hardware_list.md`](docs/hardware_list.md)
