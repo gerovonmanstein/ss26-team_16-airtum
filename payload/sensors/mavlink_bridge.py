@@ -5,7 +5,8 @@ AirTUM — MAVLink Bridge (Raspberry Pi 5 → Flight Controller)
 Replaces the MAVLink job of the retired XIAO ESP32-S3 firmware
 (payload/firmware/src/main.cpp): reads the latest sensor values and injects
 them into the ArduPlane flight controller as NAMED_VALUE_FLOAT messages at
-1 Hz, over the Pi's UART (GPIO14/15 → FC UART2, SERIAL2_PROTOCOL=2).
+1 Hz, over the Pi's UART (GPIO14/15 → FC USART1 pads T1/R1, SERIAL1_PROTOCOL=2
+— as-built wiring 2026-07-16, see the param file Change Log).
 
 From the FC onward the data flows automatically: into the .bin SD log (NVAL
 messages, consumed post-flight by payload/scripts/parse_log.py) and — since
@@ -41,7 +42,7 @@ Usage:
     python3 mavlink_bridge.py --csv /home/air/sensor_data/log.csv
 
 Baud note: default 460800 (team decision 2026-07-16) matches
-SERIAL2_BAUD,460 in firmware/ardupilot_params/airtum_lark_v1.param — the
+SERIAL1_BAUD,460 in firmware/ardupilot_params/airtum_lark_v1.param — the
 FC side MUST be set to the same rate or nothing flows. (Not to be confused
 with the ELRS RX on SERIAL3, which is independently fixed at 460800.)
 """

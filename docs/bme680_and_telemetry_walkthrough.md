@@ -133,13 +133,21 @@ Note: `diagnostic.py` still also expects SCD41 (0x62) and SGP41 (0x59), which ar
 
 ### Wiring (3 wires, 3.3 V logic on both sides — no level shifter)
 
+> ⚠️ **Corrected 2026-07-16** against the official ArduPilot AtomRC F405-NAVI page, then updated to the **as-built** wiring: on this board SERIAL2/RX2 sits behind the SBUS inverter (RC-input path — wire nothing there) and USART3 is normally the GPS port. As wired on the aircraft: **Pi → USART1 (T1/R1 pads, SERIAL1)**, **ELRS RX → USART3 (SERIAL3)**, **GPS → UART4 (T4/R4 pads, SERIAL4)**. Known trade-off: USART1 is the only DMA-capable UART and ExpressLRS recommends DMA for its RC+telemetry link — if the Backpack WebUI ever shows drops/buffer overflows, swap the Pi and ELRS connections at the pads AND swap the SERIAL1/SERIAL3 params.
+
 | Raspberry Pi | signal | ATOMRC F405 NAVI |
 |---|---|---|
-| **Pin 8** (GPIO14, TXD) | Pi transmits → | UART2 **RX** pad (R2) |
-| **Pin 10** (GPIO15, RXD) | ← FC transmits | UART2 **TX** pad (T2) |
-| Any free GND (pin 34 or 39) | common ground | GND pad next to UART2 |
+| **Pin 8** (GPIO14, TXD) | Pi transmits → | pad **R1** (USART1 RX) |
+| **Pin 10** (GPIO15, RXD) | ← FC transmits | pad **T1** (USART1 TX) |
+| Any free GND (pin 34 or 39) | common ground | GND pad next to T1/R1 |
 
 TX crosses to RX. If the bridge later logs nothing coming back, swap the two signal wires — it's the classic mistake and harmless.
+
+Safety rules (a Pi has already been wounded on this project — read these):
+
+- Only ever THREE wires between Pi and FC: TX, RX, GND. **Never** join their 5 V rails; each board keeps its own supply.
+- The FC's battery input is 6–30 V. No wire from the FC's power side may ever reach a Pi pin.
+- Verify pads with a multimeter before connecting the Pi: FC powered alone, `V⎓ 20` — a genuine UART TX pad idles at ~3.3 V. A pad showing 5 V or battery voltage is the wrong pad. Note: most 5 V pads on this FC are dead on USB power and only live on battery — re-check on battery too.
 
 ### Enable the Pi UART
 
@@ -155,7 +163,7 @@ ls -l /dev/serial0  # must exist (on the Pi 5 it points at ttyAMA10 — fine, al
 
 Already in `firmware/ardupilot_params/airtum_lark_v1.param` — load it via Mission Planner → Full Parameter List → Load from file. The relevant lines:
 
-- `SERIAL2_PROTOCOL = 2` (MAVLink2), `SERIAL2_BAUD = 460` (460800 — team decision 2026-07-16; the Pi side defaults to the same rate)
+- `SERIAL1_PROTOCOL = 2` (MAVLink2), `SERIAL1_BAUD = 460` (460800 — team decision 2026-07-16; the Pi side defaults to the same rate; SERIAL1 = the T1/R1 pads, as built)
 - `LOG_BITMASK` already includes NAMED_VALUE_FLOAT → sensor data also lands in the FC's SD `.bin` log (post-flight fallback)
 
 ### Test the bridge
@@ -179,7 +187,7 @@ One-time setup. This is what your teammate on the ArduPilot laptop is working on
    - Boxer internal TX module: ELRS **4.x** (≥3.5.0 minimum), target *RadioMaster Internal*, regulatory domain **EU-LBT** (Germany — do not flash FCC)
    - TX Backpack: **≥1.5.0** (required for MAVLink-over-WiFi)
    - RP1 V2 Nano RX: same ELRS 4.x, EU-LBT, **same binding phrase**
-2. **Wire the RP1 to FC UART3**: RP1 TX → R3, RP1 RX → T3, 5 V, GND. (Params already set: `SERIAL3_PROTOCOL=2`, `SERIAL3_BAUD=460`, `RSSI_TYPE=5`, `SR3_*` rates.)
+2. **Wire the RP1 to FC USART3** (as built 2026-07-16): RP1 TX → USART3 RX, RP1 RX → USART3 TX, 5 V, GND. Params already set: `SERIAL3_PROTOCOL=2`, `SERIAL3_BAUD=460`, `RSSI_TYPE=5`, `SR3_*` rates. (DMA caveat: see the warning box in Part 3 — swap with the Pi's USART1 if the link shows drops.)
 3. **Bind & switch link mode** (ELRS Lua script on the Boxer):
    - Confirm the **"C"** flag top-right (TX and RX connected)
    - **Power the RX off** (link mode can't change while connected) → main menu → `Link Mode` = **MAVLink**. On ELRS 4.x the RX serial protocol switches to MAVLink automatically when it reconnects
