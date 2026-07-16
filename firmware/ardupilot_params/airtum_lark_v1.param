@@ -43,9 +43,8 @@ LOG_BITMASK,176126          # IMU, GPS, RC, NAMED_VALUE_FLOAT
 SERIAL1_PROTOCOL,5          # UART1 → GPS
 SERIAL1_BAUD,115            # 115200
 SERIAL2_PROTOCOL,2          # UART2 → Companion computer, Raspberry Pi 5 (MAVLink2)
-SERIAL2_BAUD,115            # 115200 — ArduPilot's Pi-companion docs recommend 921600;
-# one-line change (SERIAL2_BAUD,921) held for team sign-off — see
-# PI5_SENSOR_SETUP_SESSION.md open items
+SERIAL2_BAUD,460            # 460800 — team decision 2026-07-16; must match the Pi's
+# mavlink_bridge.py --baud 460800 (systemd unit already passes it)
 SERIAL3_PROTOCOL,2          # UART3 → ELRS RX in MAVLink mode (was 23/CRSF — see Change Log)
 SERIAL3_BAUD,460            # 460800 — fixed rate for ELRS MAVLink mode
 SERIAL4_PROTOCOL,-1         # UART4 → free (was 1/SiK MAVLink1 — SiK radio dropped, see Change Log)
@@ -66,6 +65,9 @@ SR3_RAW_SENS,1
 SR3_RC_CHAN,1
 
 # --- Change Log ---
+# 2026-07-16 — SERIAL2_BAUD 115 → 460 (460800): Pi 5 ↔ FC companion link now runs
+#   at 460800, matching the Pi-side default in payload/sensors/mavlink_bridge.py
+#   and its systemd unit. Both sides must always change together.
 # 2026-07-09 — ELRS MAVLink mode: SERIAL3 switched from CRSF (23) to MAVLink2 (2)
 #   at 460800 baud, RSSI_TYPE=5, SR3_* stream rates added. The Radiomaster RP1 V2
 #   Nano + Boxer (both received) run ExpressLRS >=3.5 "MAVLink mode", which carries

@@ -2,20 +2,27 @@
 """
 AirTUM — Sensor Logger (Raspberry Pi 5)
 
-Reads the SPS30 (PM sensor, I2C) and the Geiger counter (GPIO pulse output)
-and logs both to a CSV file, with console + rotating-file logging.
+Reads the SPS30 (PM, I2C), BME680 (T/RH/P/gas, I2C) and the Geiger counter
+(GPIO pulse) and logs everything to one CSV, with console + rotating-file
+logging. mavlink_bridge.py tails this CSV and forwards the values to the FC.
 
 Hardware: Raspberry Pi 5
   SPS30   — I2C1 (SDA=GPIO2/pin3, SCL=GPIO3/pin5), address 0x69
-            SEL pin: leave unconnected (I2C mode is the driver default over
-            /dev/i2c-1 — do NOT ground SEL, see docs/architecture.md Change Log)
-  Geiger  — GPIO24 (pin 18), digital pulse output
+            SEL pin GROUNDED (pin 9) — per the Sensirion datasheet SEL->GND
+            selects I2C, floating selects UART. (An earlier note here said
+            the opposite; the flying wiring grounds SEL and is correct.)
+  BME680  — same I2C1 bus, address 0x76 (SDO->GND) or 0x77 (auto-detected)
+            VCC->pin 1 (3.3V!), GND->pin 14, SDA->pin 3, SCL->pin 5
+  Geiger  — GPIO24 (pin 18), digital pulse output; 3.3V on pin 17, GND pin 20
 
-Note: this script was described as "delivered" in PI5_SENSOR_SETUP_SESSION.md
-from the 2026-07-03 bring-up session, but was never actually committed to the
-repo. This is a from-scratch reconstruction matching that session's documented
-interface (SPS30 driver, CSV columns, --geiger-pulse-high / -v flags) — treat
-it as a first working version, not a byte-for-byte recovery of the original.
+Design rules:
+  - A missing/failed aux sensor must NEVER kill the logger: its columns are
+    left empty for that row and the loop keeps running.
+  - This process is the single owner of the I2C bus (bridge reads the CSV).
+  - CSV columns temp_c / rh_pct / pressure_hpa / gas_res_ohm match
+    mavlink_bridge.py's CSV_TO_MAVLINK map, so the bridge needs no changes.
+  - VOC *index* needs Bosch's proprietary BSEC library — we log raw gas
+    resistance (ohm) instead; voc_idx stays absent until BSEC/SGP41 exists.
 
 Usage:
     python3 sensor_logger.py --csv /home/air/sensor_data/log.csv
@@ -36,14 +43,20 @@ from threading import Lock
 
 DEFAULT_CSV = Path.home() / "sensor_data" / "log.csv"
 DEFAULT_LOG = Path.home() / "sensor_data" / "sensor_logger.log"
-CPM_WINDOW_S = 60  # rolling window for counts-per-minute
+CPM_WINDOW_S = 60          # rolling window for counts-per-minute
 READ_INTERVAL_S = 1.0
+SPS30_I2C_PORT = "/dev/i2c-1"
+SPS30_MAX_CONSECUTIVE_ERRORS = 5   # reconnect after this many failed reads
 
 CSV_COLUMNS = [
     "timestamp_utc",
+    # SPS30
     "pm1_0_ugm3", "pm2_5_ugm3", "pm4_0_ugm3", "pm10_ugm3",
     "nc0_5", "nc1_0", "nc2_5", "nc4_0", "nc10_0",
     "typical_particle_size_nm",
+    # BME680 (names match mavlink_bridge.CSV_TO_MAVLINK)
+    "temp_c", "rh_pct", "pressure_hpa", "gas_res_ohm",
+    # Geiger
     "geiger_counts", "geiger_cpm",
 ]
 
@@ -52,8 +65,7 @@ log = logging.getLogger("sensor_logger")
 
 def setup_logging(log_path: Path, verbose: bool) -> None:
     log_path.parent.mkdir(parents=True, exist_ok=True)
-    level = logging.DEBUG if verbose else logging.INFO
-    log.setLevel(level)
+    log.setLevel(logging.DEBUG if verbose else logging.INFO)
 
     fmt = logging.Formatter("%(asctime)s [%(levelname)s] %(message)s")
 
@@ -69,28 +81,21 @@ def setup_logging(log_path: Path, verbose: bool) -> None:
 
 
 class GeigerCounter:
-    """Counts pulses on a GPIO pin and reports a rolling counts-per-minute.
+    """Counts pulses on a GPIO pin, reports a rolling counts-per-minute.
 
-    Raspberry Pi 5 note: gpiozero needs the `lgpio` pin factory on the Pi 5
-    (the RP1 southbridge chip isn't supported by the old RPi.GPIO backend).
-    Install `lgpio` — see requirements.txt. If gpiozero can't find a working
-    pin factory it raises at import/construction time, which is exactly the
-    kind of thing the diagnostic check (diagnostic.py) should catch before
-    flight, not discover mid-flight.
+    Pi 5: gpiozero needs the `lgpio` pin factory (RP1 southbridge — the old
+    RPi.GPIO backend does not work). See requirements.txt.
     """
 
     def __init__(self, pin: int, pulse_high: bool, verbose: bool):
-        from gpiozero import Button  # imported here so --help works without hardware
+        from gpiozero import Button  # here so --help works without hardware
 
         self._lock = Lock()
         self._timestamps: deque = deque()
         self._total = 0
         self._verbose = verbose
 
-        # pulse_high=True: sensor pulls the pin HIGH on a detection.
-        # gpiozero's Button treats "pressed" as the pin going to its active
-        # state; pull_up=False + active_state control which edge counts.
-        self._button = Button(pin, pull_up=not pulse_high)
+        self._button = Button(pin, pull_up=not pulse_high, bounce_time=0.0002)
         self._button.when_pressed = self._on_pulse
 
     def _on_pulse(self) -> None:
@@ -109,52 +114,166 @@ class GeigerCounter:
                 self._timestamps.popleft()
             window_count = len(self._timestamps)
             total = self._total
-        elapsed = min(now, CPM_WINDOW_S)
-        cpm = window_count * (60.0 / CPM_WINDOW_S) if elapsed > 0 else 0.0
+        cpm = window_count * (60.0 / CPM_WINDOW_S)
         return total, cpm
 
 
-def read_sps30():
-    """Reads one measurement from the SPS30 over I2C.
+class Sps30Reader:
+    """Persistent SPS30 connection: open the bus once, start measurement once
+    (required before reads), read every interval, auto-reconnect on repeated
+    failures. This mirrors the proven 2026-07-03 bring-up approach instead of
+    reopening the bus per read."""
 
-    Uses Sensirion's official sensirion-i2c-sps30 driver, per
-    PI5_SENSOR_SETUP_SESSION.md. Returns a dict of the fields we log, or
-    None on read failure (logged, not raised — one bad read shouldn't kill
-    the logger).
-    """
-    try:
-        from sensirion_i2c_driver import I2cConnection, LinuxI2cTransceiver
-        from sensirion_i2c_sps30.i2c import Sps30I2cDevice
-    except ImportError:
-        log.error(
-            "sensirion-i2c-sps30 / sensirion-i2c-driver not installed — "
-            "see payload/sensors/requirements.txt"
+    def __init__(self, i2c_port: str = SPS30_I2C_PORT):
+        self._port = i2c_port
+        self._transceiver = None
+        self._sensor = None
+        self._consecutive_errors = 0
+        self.available = False
+        self._connect()
+
+    def _connect(self) -> None:
+        from sensirion_i2c_driver import (
+            CrcCalculator, I2cConnection, LinuxI2cTransceiver,
         )
-        return None
+        from sensirion_driver_adapters.i2c_adapter.i2c_channel import I2cChannel
+        from sensirion_i2c_sps30.device import Sps30Device
+        from sensirion_i2c_sps30.commands import OutputFormat
 
-    try:
-        with LinuxI2cTransceiver("/dev/i2c-1") as transceiver:
-            device = Sps30I2cDevice(I2cConnection(transceiver))
-            values = device.read_measured_values()
+        self.close()
+        try:
+            self._transceiver = LinuxI2cTransceiver(self._port)
+            self._transceiver.__enter__()
+            channel = I2cChannel(
+                I2cConnection(self._transceiver),
+                slave_address=0x69,
+                crc=CrcCalculator(8, 0x31, 0xFF, 0x0),
+            )
+            sensor = Sps30Device(channel)
+            try:
+                sensor.stop_measurement()  # clear any prior state
+            except BaseException:
+                pass
+            serial_number = sensor.read_serial_number()
+            sensor.start_measurement(OutputFormat(1280))  # uint16 format
+            self._sensor = sensor
+            self._consecutive_errors = 0
+            self.available = True
+            log.info("SPS30 found (serial=%s) — measurement started, "
+                     "readings stabilize in ~8-30 s", serial_number)
+        except BaseException as exc:  # noqa: BLE001
+            self.close()
+            self.available = False
+            log.warning("SPS30 not available: %s — PM columns will be empty", exc)
+
+    def read(self) -> dict | None:
+        """One measurement as a dict of CSV fields, or None on failure."""
+        if not self.available:
+            return None
+        try:
+            (mc_1p0, mc_2p5, mc_4p0, mc_10p0,
+             nc_0p5, nc_1p0, nc_2p5, nc_4p0, nc_10p0,
+             tps) = self._sensor.read_measurement_values_uint16()
+            self._consecutive_errors = 0
             return {
-                "pm1_0_ugm3": values.mass_concentration_pm1p0.value,
-                "pm2_5_ugm3": values.mass_concentration_pm2p5.value,
-                "pm4_0_ugm3": values.mass_concentration_pm4p0.value,
-                "pm10_ugm3": values.mass_concentration_pm10p0.value,
-                "nc0_5": values.number_concentration_pm0p5.value,
-                "nc1_0": values.number_concentration_pm1p0.value,
-                "nc2_5": values.number_concentration_pm2p5.value,
-                "nc4_0": values.number_concentration_pm4p0.value,
-                "nc10_0": values.number_concentration_pm10p0.value,
-                "typical_particle_size_nm": values.typical_particle_size.value,
+                "pm1_0_ugm3": mc_1p0, "pm2_5_ugm3": mc_2p5,
+                "pm4_0_ugm3": mc_4p0, "pm10_ugm3": mc_10p0,
+                "nc0_5": nc_0p5, "nc1_0": nc_1p0, "nc2_5": nc_2p5,
+                "nc4_0": nc_4p0, "nc10_0": nc_10p0,
+                "typical_particle_size_nm": tps,
             }
-    except Exception as exc:  # noqa: BLE001 — log and continue, don't crash the logger
-        log.warning("SPS30 read failed: %s", exc)
-        return None
+        except BaseException as exc:  # noqa: BLE001
+            self._consecutive_errors += 1
+            log.warning("SPS30 read failed (%d consecutive): %s",
+                        self._consecutive_errors, exc)
+            if self._consecutive_errors >= SPS30_MAX_CONSECUTIVE_ERRORS:
+                log.warning("SPS30: %d consecutive failures — reconnecting",
+                            self._consecutive_errors)
+                self._connect()
+            return None
+
+    def close(self) -> None:
+        if self._sensor is not None:
+            try:
+                self._sensor.stop_measurement()
+            except BaseException:
+                pass
+            self._sensor = None
+        if self._transceiver is not None:
+            try:
+                self._transceiver.__exit__(None, None, None)
+            except BaseException:
+                pass
+            self._transceiver = None
+
+
+class Bme680Reader:
+    """BME680 over the shared I2C1 bus via the Pimoroni `bme680` library.
+
+    Auto-detects the address (0x76 = SDO grounded / most GY boards,
+    0x77 = Adafruit default). Gas heater: 320 C / 150 ms, the library's
+    recommended profile; gas readings are only logged once `heat_stable`.
+    """
+
+    def __init__(self):
+        self.available = False
+        self._sensor = None
+        try:
+            import bme680
+            from smbus2 import SMBus
+        except ImportError:
+            log.warning("bme680/smbus2 not installed (pip3 install bme680 "
+                        "smbus2) — BME680 columns will be empty")
+            return
+
+        for addr in (bme680.I2C_ADDR_PRIMARY, bme680.I2C_ADDR_SECONDARY):
+            try:
+                self._sensor = bme680.BME680(addr, SMBus(1))
+                log.info("BME680 found at 0x%02x", addr)
+                break
+            except (RuntimeError, OSError) as exc:
+                log.debug("No BME680 at 0x%02x: %s", addr, exc)
+        else:
+            log.warning("BME680 not found at 0x76/0x77 — columns will be "
+                        "empty. Check wiring (VCC->pin1 3.3V, GND->pin14, "
+                        "SDA->pin3, SCL->pin5) and run `i2cdetect -y 1`")
+            return
+
+        s = self._sensor
+        s.set_humidity_oversample(bme680.OS_2X)
+        s.set_pressure_oversample(bme680.OS_4X)
+        s.set_temperature_oversample(bme680.OS_8X)
+        s.set_filter(bme680.FILTER_SIZE_3)
+        s.set_gas_status(bme680.ENABLE_GAS_MEAS)
+        s.set_gas_heater_temperature(320)
+        s.set_gas_heater_duration(150)
+        s.select_gas_heater_profile(0)
+        self.available = True
+
+    def read(self) -> dict | None:
+        """Latest T/RH/P (+gas once the heater is stable), or None."""
+        if not self.available:
+            return None
+        try:
+            if not self._sensor.get_sensor_data():
+                return None
+            d = self._sensor.data
+            out = {
+                "temp_c": round(d.temperature, 2),
+                "rh_pct": round(d.humidity, 2),
+                "pressure_hpa": round(d.pressure, 2),
+            }
+            if d.heat_stable:
+                out["gas_res_ohm"] = round(d.gas_resistance, 1)
+            return out
+        except (RuntimeError, OSError) as exc:
+            log.warning("BME680 read failed: %s", exc)
+            return None
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="AirTUM sensor logger (SPS30 + Geiger)")
+    parser = argparse.ArgumentParser(
+        description="AirTUM sensor logger (SPS30 + BME680 + Geiger)")
     parser.add_argument("--csv", type=Path, default=DEFAULT_CSV, help="Output CSV path")
     parser.add_argument("--log-file", type=Path, default=DEFAULT_LOG, help="Log file path")
     parser.add_argument("--geiger-pin", type=int, default=24, help="Geiger GPIO pin (BCM numbering)")
@@ -169,14 +288,20 @@ def main() -> int:
     log.info("AirTUM sensor logger starting — csv=%s", args.csv)
 
     args.csv.parent.mkdir(parents=True, exist_ok=True)
-    write_header = not args.csv.exists()
+    write_header = not args.csv.exists() or args.csv.stat().st_size == 0
 
+    # The Geiger counter is the only sensor whose init failure is fatal:
+    # it failing means GPIO itself is broken (lgpio missing / permission),
+    # which the diagnostic should have caught — nothing else will work either.
     try:
         geiger = GeigerCounter(args.geiger_pin, args.geiger_pulse_high, args.verbose)
     except Exception as exc:  # noqa: BLE001
         log.error("Geiger counter init failed on GPIO%d: %s", args.geiger_pin, exc)
         log.error("On a Pi 5, make sure `lgpio` is installed — see requirements.txt")
         return 1
+
+    sps30 = Sps30Reader()
+    bme = Bme680Reader()
 
     running = True
 
@@ -195,40 +320,51 @@ def main() -> int:
             f.flush()
 
         row_count = 0
-        error_count = 0
+        sps_errors = 0
+        bme_errors = 0
 
         while running:
             loop_start = time.monotonic()
-            timestamp = datetime.now(timezone.utc).isoformat()
 
-            sps = read_sps30()
+            row = {col: "" for col in CSV_COLUMNS}
+            row["timestamp_utc"] = datetime.now(timezone.utc).isoformat()
+
+            sps_values = sps30.read()
+            if sps_values is not None:
+                row.update(sps_values)
+            elif sps30.available:
+                sps_errors += 1
+
+            bme_values = bme.read()
+            if bme_values is not None:
+                row.update(bme_values)
+            elif bme.available:
+                bme_errors += 1
+
             total, cpm = geiger.snapshot()
-
-            row = {"timestamp_utc": timestamp, "geiger_counts": total, "geiger_cpm": round(cpm, 2)}
-            if sps is not None:
-                row.update({k: round(v, 3) if isinstance(v, float) else v for k, v in sps.items()})
-            else:
-                error_count += 1
-                for col in CSV_COLUMNS:
-                    row.setdefault(col, "")
+            row["geiger_counts"] = total
+            row["geiger_cpm"] = round(cpm, 2)
 
             writer.writerow(row)
             f.flush()
             row_count += 1
 
-            if sps is not None:
-                log.info(
-                    "PM1.0=%.1f PM2.5=%.1f PM10=%.1f ug/m3 | Geiger CPM=%.1f (total=%d)",
-                    row.get("pm1_0_ugm3", 0), row.get("pm2_5_ugm3", 0),
-                    row.get("pm10_ugm3", 0), cpm, total,
-                )
+            log.info(
+                "PM2.5=%s PM10=%s ug/m3 | T=%s C RH=%s %% P=%s hPa gas=%s ohm "
+                "| Geiger CPM=%.1f (total=%d)",
+                row["pm2_5_ugm3"], row["pm10_ugm3"], row["temp_c"],
+                row["rh_pct"], row["pressure_hpa"], row["gas_res_ohm"],
+                cpm, total,
+            )
 
             if row_count % 60 == 0:
-                log.info("Rows written: %d, SPS30 read errors: %d", row_count, error_count)
+                log.info("Rows: %d | SPS30 read errors: %d | BME680 read errors: %d",
+                         row_count, sps_errors, bme_errors)
 
             elapsed = time.monotonic() - loop_start
             time.sleep(max(0.0, READ_INTERVAL_S - elapsed))
 
+    sps30.close()
     log.info("Stopped. Rows written: %d", row_count)
     return 0
 

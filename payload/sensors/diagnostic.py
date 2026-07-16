@@ -35,10 +35,11 @@ DEFAULT_STATUS_FILE = Path.home() / "sensor_data" / "diagnostic.json"
 GEIGER_PIN = 24
 
 # I2C addresses currently documented in docs/architecture.md
+# Value may be a single address or a tuple of acceptable addresses.
 EXPECTED_I2C = {
     "SPS30": 0x69,
     "SCD41": 0x62,
-    "BME680": 0x76,  # renamed from BME688 — see docs/architecture.md Change Log
+    "BME680": (0x76, 0x77),  # 0x76 = SDO->GND (GY boards), 0x77 = Adafruit default
     "SGP41": 0x59,
 }
 
@@ -118,10 +119,12 @@ def main() -> int:
     results = {}
     all_ok = True
     for name, addr in EXPECTED_I2C.items():
-        ok = addr in present
-        results[name] = {"address": hex(addr), "detected": ok}
+        addrs = addr if isinstance(addr, tuple) else (addr,)
+        ok = any(a in present for a in addrs)
+        addr_str = "/".join(hex(a) for a in addrs)
+        results[name] = {"address": addr_str, "detected": ok}
         all_ok = all_ok and ok
-        print(f"[{'OK' if ok else 'FAIL'}] {name} at {hex(addr)} on I2C bus {args.i2c_bus}")
+        print(f"[{'OK' if ok else 'FAIL'}] {name} at {addr_str} on I2C bus {args.i2c_bus}")
 
     geiger_ok, geiger_msg = check_geiger_gpio(GEIGER_PIN)
     results["Geiger"] = {"gpio_pin": GEIGER_PIN, "gpio_claimable": geiger_ok, "detail": geiger_msg}

@@ -10,3 +10,5 @@ sensirion-i2c-driver>=1.0
 sensirion-i2c-sps30>=1.0
 pymavlink>=2.4         # mavlink_bridge.py — NAMED_VALUE_FLOAT / HEARTBEAT /
                        # STATUSTEXT to the FC over UART (added 2026-07-09)
+bme680>=1.1            # BME680 T/RH/pressure/gas over the shared I2C1 bus
+                       # (Pimoroni driver; uses smbus2 above). Added 2026-07-16
