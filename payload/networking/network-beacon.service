@@ -1,0 +1,15 @@
+[Unit]
+Description=AirTUM network discovery beacon (UDP broadcast of hostname + IPs)
+After=network.target
+
+[Service]
+Type=simple
+User=air
+ExecStart=/usr/bin/python3 __SCRIPT_DIR__/beacon.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

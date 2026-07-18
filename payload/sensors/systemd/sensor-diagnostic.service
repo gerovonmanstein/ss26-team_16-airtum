@@ -1,6 +1,8 @@
 [Unit]
 Description=AirTUM boot-time sensor diagnostic (runs once before the logger)
-After=multi-user.target
+# After=multi-user.target caused an ordering cycle (logger is WantedBy=multi-user.target
+# but After= this unit) — systemd silently dropped the logger from boot. Fixed 2026-07-16.
+After=local-fs.target
 
 [Service]
 Type=oneshot

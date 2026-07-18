@@ -4,7 +4,7 @@ Goal: Get every byte of telemetry — flight state AND the Pi 5's air-quality se
 
 Hardware (all received, nothing to buy):
 	- Ground: Radiomaster Boxer ELRS — internal ESP ELRS module + built-in TX Backpack (WiFi)
-	- Air: Radiomaster RP1 V2 Nano ELRS RX on FC UART3
+	- Air: Radiomaster RP1 V2 Nano ELRS RX on FC USART3 (SERIAL3, as wired 2026-07-16; the Pi companion took USART1/T1-R1, GPS moves to UART4 — see param file Change Log entries 2 & 3 for the full mapping story and the DMA caveat)
 	- Laptop: any machine with WiFi — no cables, no USB radio, no external antenna
 
 ---
@@ -44,7 +44,7 @@ One-Time Setup (bench):
 	- TX power 100 mW; packet rate F1000 for bench/param work, 333Hz Full for flying
 
 3. Flight controller (already in `firmware/ardupilot_params/airtum_lark_v1.param`)
-	- `SERIAL3_PROTOCOL=2`, `SERIAL3_BAUD=460`, `RSSI_TYPE=5`, `SR3_*` stream rates
+	- `SERIAL3_PROTOCOL=2`, `SERIAL3_BAUD=460`, `RSSI_TYPE=5`, `SR3_*` stream rates (matches the as-built wiring — see param file Change Log)
 	- RC calibration in Mission Planner after switching (sticks now arrive via MAVLink)
 
 4. Laptop Python environment

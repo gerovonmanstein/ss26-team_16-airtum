@@ -5,7 +5,8 @@ AirTUM — MAVLink Bridge (Raspberry Pi 5 → Flight Controller)
 Replaces the MAVLink job of the retired XIAO ESP32-S3 firmware
 (payload/firmware/src/main.cpp): reads the latest sensor values and injects
 them into the ArduPlane flight controller as NAMED_VALUE_FLOAT messages at
-1 Hz, over the Pi's UART (GPIO14/15 → FC UART2, SERIAL2_PROTOCOL=2).
+1 Hz, over the Pi's UART (GPIO14/15 → FC USART1 pads T1/R1, SERIAL1_PROTOCOL=2
+— as-built wiring 2026-07-16, see the param file Change Log).
 
 From the FC onward the data flows automatically: into the .bin SD log (NVAL
 messages, consumed post-flight by payload/scripts/parse_log.py) and — since
@@ -40,10 +41,10 @@ Usage:
     python3 mavlink_bridge.py --port /dev/serial0 --baud 115200 -v
     python3 mavlink_bridge.py --csv /home/air/sensor_data/log.csv
 
-Baud note: default 115200 matches SERIAL2_BAUD,115 in
-firmware/ardupilot_params/airtum_lark_v1.param. ArduPilot's Pi-companion
-docs recommend 921600 — if the team signs off on that pending change, pass
---baud 921600 (and update the .param + systemd unit together).
+Baud note: default 460800 (team decision 2026-07-16) matches
+SERIAL1_BAUD,460 in firmware/ardupilot_params/airtum_lark_v1.param — the
+FC side MUST be set to the same rate or nothing flows. (Not to be confused
+with the ELRS RX on SERIAL3, which is independently fixed at 460800.)
 """
 
 import argparse
@@ -60,7 +61,7 @@ DEFAULT_CSV = Path.home() / "sensor_data" / "log.csv"
 DEFAULT_DIAG = Path.home() / "sensor_data" / "diagnostic.json"
 DEFAULT_LOG = Path.home() / "sensor_data" / "mavlink_bridge.log"
 DEFAULT_PORT = "/dev/serial0"
-DEFAULT_BAUD = 115200
+DEFAULT_BAUD = 460800  # must match SERIAL2_BAUD,460 on the FC (2026-07-16)
 SEND_INTERVAL_S = 1.0
 
 # CSV column (sensor_logger.py schema) → MAVLink NAMED_VALUE_FLOAT name.
@@ -72,10 +73,11 @@ CSV_TO_MAVLINK = {
     "pm4_0_ugm3": "PM4_0",
     "pm10_ugm3": "PM10",
     "co2_ppm": "CO2_PPM",        # SCD41 — column appears once wired in
-    "temp_c": "TEMP_C",          # SCD41
-    "rh_pct": "RH_PCT",          # SCD41
+    "temp_c": "TEMP_C",          # BME680 (wired 2026-07-16; SCD41 later)
+    "rh_pct": "RH_PCT",          # BME680
     "pressure_hpa": "PRESSURE",  # BME680
-    "voc_idx": "VOC_IDX",        # SGP41 (or BME680 IAQ — pending part confirm)
+    "gas_res_ohm": "GAS_OHM",    # BME680 raw gas resistance (no BSEC yet)
+    "voc_idx": "VOC_IDX",        # needs Bosch BSEC or SGP41 — not logged yet
     "nox_idx": "NOX_IDX",        # SGP41
     "geiger_cpm": "GEIGER_CPM",
 }
@@ -211,7 +213,7 @@ def main() -> int:
     )
     parser.add_argument("--port", default=DEFAULT_PORT, help="Serial port to the FC")
     parser.add_argument("--baud", type=int, default=DEFAULT_BAUD,
-                        help="Baud rate (115200 = SERIAL2_BAUD,115; 921600 pending team sign-off)")
+                        help="Baud rate (default 460800 = SERIAL2_BAUD,460 on the FC)")
     parser.add_argument("--csv", type=Path, default=DEFAULT_CSV,
                         help="sensor_logger.py CSV to read values from")
     parser.add_argument("--diag-file", type=Path, default=DEFAULT_DIAG,

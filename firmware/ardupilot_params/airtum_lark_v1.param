@@ -40,17 +40,29 @@ LOG_DISARMED,1              # Log from power-on (captures sensor warm-up)
 LOG_BITMASK,176126          # IMU, GPS, RC, NAMED_VALUE_FLOAT
 
 # --- Serial / MAVLink ---
-SERIAL1_PROTOCOL,5          # UART1 → GPS
-SERIAL1_BAUD,115            # 115200
-SERIAL2_PROTOCOL,2          # UART2 → Companion computer, Raspberry Pi 5 (MAVLink2)
-SERIAL2_BAUD,115            # 115200 — ArduPilot's Pi-companion docs recommend 921600;
-# one-line change (SERIAL2_BAUD,921) held for team sign-off — see
-# PI5_SENSOR_SETUP_SESSION.md open items
-SERIAL3_PROTOCOL,2          # UART3 → ELRS RX in MAVLink mode (was 23/CRSF — see Change Log)
+# ⚠️ Corrected 2026-07-16 against the official ArduPilot AtomRC F405-NAVI docs
+# (ardupilot.org/plane/docs/common-atomrcf405-navi.html). On THIS board:
+#   SERIAL1 = USART1 (T1/R1 pads, the only DMA-capable UART)
+#   SERIAL2 = USART2 (RX2 behind SBUS inverter — RC input path, NOT a normal UART)
+#   SERIAL3 = USART3 = the GPS JST connector
+#   SERIAL4 = UART4 (T4/R4 "GPS2" pads)
+# Earlier revisions of this file assumed SERIAL1=GPS / SERIAL2=Pi / SERIAL3=ELRS,
+# which does not match this hardware.
+SERIAL1_PROTOCOL,2          # USART1 (T1/R1) → Raspberry Pi 5 companion (MAVLink2)
+                            # — AS WIRED on the aircraft 2026-07-16. Note: USART1 is the
+                            # only DMA UART; the "textbook" assignment would put ELRS here
+                            # instead. Kept as physically wired; swap both if the ELRS link
+                            # shows drops/overflows on the Backpack WebUI.
+SERIAL1_BAUD,460            # 460800 — must match the Pi's mavlink_bridge --baud 460800
+SERIAL2_PROTOCOL,-1         # USART2 = SBUS/RC-input path — unused (RC arrives via ELRS
+                            # MAVLink); wire NOTHING to SBUS/RX2
+SERIAL3_PROTOCOL,2          # USART3 → ELRS RP1 V2 Nano in MAVLink mode (as wired)
 SERIAL3_BAUD,460            # 460800 — fixed rate for ELRS MAVLink mode
-SERIAL4_PROTOCOL,-1         # UART4 → free (was 1/SiK MAVLink1 — SiK radio dropped, see Change Log)
+SERIAL4_PROTOCOL,5          # UART4 (T4/R4 "GPS2" pads) → GPS (USART3's connector is
+                            # occupied by the ELRS RX)
+SERIAL4_BAUD,230            # GPS driver auto-detects; 230400 typical for u-blox
 
-# --- ELRS MAVLink mode (RC + telemetry over one link) ---
+# --- ELRS MAVLink mode (RC + telemetry over one link, on SERIAL3 as wired) ---
 RSSI_TYPE,5                 # Link quality reported via MAVLink (RADIO_STATUS)
 # Stream rates on the ELRS link, per ExpressLRS MAVLink docs:
 # all SR3_* = 1 except ADSB/PARAMS/RAW_CTRL = 0 (GCS connect issues otherwise)
@@ -66,6 +78,21 @@ SR3_RAW_SENS,1
 SR3_RC_CHAN,1
 
 # --- Change Log ---
+# 2026-07-16 (3) — Updated to match the AS-BUILT wiring: Pi on SERIAL1 (T1/R1),
+#   ELRS on SERIAL3, GPS on SERIAL4; SR1_* → SR3_* (stream rates follow the ELRS
+#   port). Deviation from the recommendation in entry (2): ELRS is not on the DMA
+#   UART. Accepted for now — verified working on the bench; swap ELRS↔Pi at the
+#   pads AND in these params if the Backpack WebUI shows drops/buffer overflows.
+# 2026-07-16 (2) — SERIAL MAPPING CORRECTED for the real AtomRC F405-NAVI hardware
+#   (verified against ardupilot.org/plane/docs/common-atomrcf405-navi.html):
+#   ELRS moved SERIAL3→SERIAL1 (USART1 T1/R1 is the DMA-capable UART, and SERIAL3
+#   is physically the GPS connector on this board); GPS moved SERIAL1→SERIAL3;
+#   Pi companion moved SERIAL2→SERIAL4 (T4/R4 pads — SERIAL2's RX2 sits behind the
+#   SBUS inverter and is not a general-purpose UART); SR3_* → SR1_*.
+#   Wiring: Pi pin8→R4, pin10→T4, GND↔GND; RP1 TX→R1, RX→T1, 5V+GND.
+# 2026-07-16 — SERIAL2_BAUD 115 → 460 (460800): Pi 5 ↔ FC companion link now runs
+#   at 460800, matching the Pi-side default in payload/sensors/mavlink_bridge.py
+#   and its systemd unit. Both sides must always change together.
 # 2026-07-09 — ELRS MAVLink mode: SERIAL3 switched from CRSF (23) to MAVLink2 (2)
 #   at 460800 baud, RSSI_TYPE=5, SR3_* stream rates added. The Radiomaster RP1 V2
 #   Nano + Boxer (both received) run ExpressLRS >=3.5 "MAVLink mode", which carries
